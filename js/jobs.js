@@ -39,14 +39,12 @@ function cardHTML(j) {
 }
 
 const listEl = document.getElementById("job-list");
-const pagerEl = document.getElementById("pagination");
 const form = document.getElementById("search-form");
 const bar = document.getElementById("search-bar");
 const mqTablet = window.matchMedia("(min-width: 768px)");
 
 let allJobs = [];   // data/jobs.json 的全部職缺（已依頁排好，這裡攤平）
 let results = [];   // 目前搜尋條件的結果
-let page = 1;
 
 // 依目前表單內容篩選（只在按「找工作」時呼叫）
 function search() {
@@ -59,27 +57,45 @@ function search() {
       (loc === "全部地區" || j.cities.includes(loc)) &&
       (time === "全部時段" || j.shifts.includes(time))
   );
-  page = 1;
   render();
 }
 
+const totalPages = () => Math.max(1, Math.ceil(results.length / PAGE_SIZE));
+const loaded = new Set(); // 已載入列表的頁（換頁是接在下面繼續滾，不清掉舊的）
+
+// 重新建立列表：只放第 1 頁
 function render() {
-  const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
-  page = Math.min(page, pages);
-  const rows = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  listEl.innerHTML = rows.length
-    ? rows.map(cardHTML).join("")
-    : '<p class="job-empty">找不到符合條件的職缺，換個關鍵字試試吧！</p>';
-  renderPager(pages);
+  loaded.clear();
+  listEl.innerHTML = results.length ? "" : '<p class="job-empty">找不到符合條件的職缺，換個關鍵字試試吧！</p>';
+  if (results.length) addPage(1);
+}
+
+// 把某一頁的 30 筆接到列表裡（依頁碼順序插入），每一頁底下各自有一排頁碼；回傳該頁區塊
+function addPage(n) {
+  let group = listEl.querySelector(`.job-group[data-page="${n}"]`);
+  if (group) return group;
+  group = document.createElement("div");
+  group.className = "job-group";
+  group.dataset.page = n;
+  group.innerHTML =
+    results.slice((n - 1) * PAGE_SIZE, n * PAGE_SIZE).map(cardHTML).join("") +
+    '<nav class="pagination" aria-label="職缺頁碼"></nav>';
+  const next = [...listEl.querySelectorAll(".job-group")].find((g) => Number(g.dataset.page) > n);
+  listEl.insertBefore(group, next || null);
+  loaded.add(n);
+  renderPager(group.querySelector(".pagination"), n);
   // 卡片是動態產生的，產生後交給捲動特效，依序出現
-  if (window.scrollAnim) scrollAnim.observe(listEl.querySelectorAll("[data-anim]"));
+  if (window.scrollAnim) scrollAnim.observe(group.querySelectorAll("[data-anim]"));
+  return group;
 }
 
 // 頁碼（Figma：平板/桌機 7 格「1 2 3 4 5 … 12」，手機 5 格「1 2 3 … 12」）
 const mqPagerWide = window.matchMedia("(min-width: 768px)");
-mqPagerWide.addEventListener("change", () => render());
+mqPagerWide.addEventListener("change", () =>
+  listEl.querySelectorAll(".job-group").forEach((g) => renderPager(g.querySelector(".pagination"), Number(g.dataset.page)))
+);
 
-function pageSlots(pages) {
+function pageSlots(pages, page) {
   const S = mqPagerWide.matches ? 7 : 5; // 頁碼格數（含「…」與最後一頁）
   if (pages <= S) return Array.from({ length: pages }, (_, i) => i + 1);
   const run = (from, n) => Array.from({ length: n }, (_, i) => from + i);
@@ -89,9 +105,10 @@ function pageSlots(pages) {
   return [1, "…", ...run(page - side, S - 4), "…", pages];
 }
 
-function renderPager(pages) {
-  if (pages <= 1) { pagerEl.innerHTML = ""; return; }
-  const nums = pageSlots(pages);
+function renderPager(el, page) {
+  const pages = totalPages();
+  if (pages <= 1) { el.innerHTML = ""; return; }
+  const nums = pageSlots(pages, page);
   const ctl = (to, label, icon, off) =>
     `<button class="page-ctl" type="button" data-page="${to}" aria-label="${label}" ${off ? "disabled" : ""}><img src="${ICON}pg-${icon}.svg" alt="" /></button>`;
   let html = ctl(1, "第一頁", "first", page === 1) + ctl(page - 1, "上一頁", "back", page === 1);
@@ -101,15 +118,15 @@ function renderPager(pages) {
       : `<button class="page-btn${n === page ? " is-active" : ""}" type="button" data-page="${n}" aria-label="第 ${n} 頁" ${n === page ? 'aria-current="page"' : ""}>${n}</button>`;
   });
   html += ctl(page + 1, "下一頁", "next", page === pages) + ctl(pages, "最末頁", "last", page === pages);
-  pagerEl.innerHTML = html;
+  el.innerHTML = html;
 }
 
-pagerEl.addEventListener("click", (e) => {
+// 點頁碼：該頁接在下面（已載入的頁就直接跳到那裡），原本的頁會保留
+listEl.addEventListener("click", (e) => {
   const btn = e.target.closest(".page-btn, .page-ctl");
   if (!btn || btn.disabled || !btn.dataset.page) return;
-  page = Number(btn.dataset.page);
-  render();
-  const top = listEl.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 70;
+  const group = addPage(Number(btn.dataset.page));
+  const top = group.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 70;
   window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
 });
 

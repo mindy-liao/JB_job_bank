@@ -412,3 +412,7 @@ body.select-open .search-bar { z-index: 320; } /* 讓底部彈出選單蓋過遮
   .job-list { padding: 16px 32px 0; }
   .pagination { padding: 8px 32px 16px; }
 }
+
+/* 每一頁底下各自的頁碼（換頁是接在下面繼續滾） */
+.job-group > .pagination { padding: 8px 0; }
+.job-group:last-child > .pagination { padding-bottom: 16px; }
