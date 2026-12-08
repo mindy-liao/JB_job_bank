@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>傑報人力銀行｜職缺詳細</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/detail.css" />
+  </head>
+  <body>
+    <!-- 共用頁首（partials/header.html） -->
+    <div data-include="partials/header.html"></div>
+
+    <!-- 職缺詳細（由 js/detail.js 依網址 ?id= 從 data/jobs.json 渲染） -->
+    <main class="detail" id="detail" aria-live="polite"></main>
+
+    <!-- 共用頁尾（partials/footer.html） -->
+    <div data-include="partials/footer.html"></div>
+
+    <!-- 手機版底部固定列 -->
+    <div class="d-bar" id="d-bar" hidden></div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="js/include.js"></script>
+    <script src="js/detail.js"></script>
+  </body>
+</html>

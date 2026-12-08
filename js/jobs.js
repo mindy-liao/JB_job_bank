@@ -19,7 +19,7 @@ function cardHTML(j) {
   return `
   <article class="job-card" data-anim="fadeIn">
     <div class="job-card__head">
-      <h3 class="job-card__title"><a href="${esc(j.url)}" target="_blank" rel="noopener" title="${esc(j.title)}">${esc(j.title)}</a></h3>
+      <h3 class="job-card__title"><a href="${esc(j.url)}" title="${esc(j.title)}">${esc(j.title)}</a></h3>
       <span class="job-card__date">${j.date}</span>
     </div>
     <ul class="job-card__info">
@@ -32,7 +32,7 @@ function cardHTML(j) {
       <a class="agent" href="#"><img class="agent__avatar" src="assets/images/avatar/a${j.avatar}.png" alt="" />LINE 聯絡專員</a>
       <div class="job-card__actions">
         <button class="btn-save" type="button" aria-label="儲存職缺"><img src="${ICON}star-m.svg" alt="" /><span class="lbl">儲存</span></button>
-        <button class="btn-apply" type="button"><img src="${ICON}envelope.svg" alt="" />我要應徵</button>
+        <a class="btn-apply" href="${esc(j.url)}"><img src="${ICON}envelope.svg" alt="" />我要應徵</a>
       </div>
     </div>
   </article>`;
