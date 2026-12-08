@@ -1,0 +1,123 @@
+/* ===== 卡片：精選職缺卡片 / 熱門職缺卡片 ===== */
+
+/* 共用：標題最多兩行 */
+.card-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  height: 44px;
+  max-height: 44px;
+  line-height: 22px;
+  overflow: hidden;
+  color: var(--color-black);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.9px;
+}
+
+/* 精選職缺卡片：default / hover */
+.card-featured {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-white);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-card);
+  transition: box-shadow 0.2s;
+}
+.card-featured:hover {
+  box-shadow: var(--shadow-card);
+}
+.card-featured .card-image {
+  background: var(--color-gray-3);
+  aspect-ratio: 1 / 1;
+}
+.card-featured .card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-featured .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+}
+.card-price {
+  color: var(--color-blue-1);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* 熱門職缺卡片：default / hover（手機為清單樣式） */
+.card-hot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-divider);
+  transition: box-shadow 0.2s;
+}
+.card-hot:last-child {
+  border-bottom: 0;
+}
+.card-hot:hover {
+  box-shadow: var(--shadow-card);
+}
+
+.card-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tag-shift {
+  padding: 4px 12px;
+  border-radius: var(--radius-tag);
+  background: var(--color-gray-3);
+  color: var(--color-gray-1);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.card-info li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-blue-1);
+  font-size: 16px;
+  font-weight: 700;
+  min-width: 0;
+}
+.card-info img {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.card-info span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 平板 / 桌機 */
+@media (min-width: 768px) {
+  .card-featured .card-body {
+    gap: 8px;
+    padding: 16px;
+  }
+  .card-hot {
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-card);
+  }
+  .card-hot:last-child {
+    border-bottom: 1px solid var(--color-divider);
+  }
+}

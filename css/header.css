@@ -1,0 +1,120 @@
+/* ===== 導覽列 ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-white);
+  box-shadow: var(--shadow-header);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  padding: 15px 10px;
+}
+
+/* Logo：圖形 + 文字 */
+.logo {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 180px;
+  height: 29.5px;
+}
+.logo-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26.71px;
+  height: 29.5px;
+}
+.logo-text {
+  position: absolute;
+  left: 31.6px;
+  top: 3.33px;
+  width: 148.4px;
+  height: 22.83px;
+}
+
+/* 桌機選單 */
+.nav {
+  display: none;
+}
+.nav-list {
+  display: flex;
+  align-items: flex-end;
+}
+.nav-link {
+  display: block;
+  height: 16px;
+  padding: 0 10px;
+  border-left: 2px solid var(--color-gray-1);
+  color: var(--color-gray-1);
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: 0.96px;
+  white-space: nowrap;
+}
+.nav-link:hover {
+  color: var(--color-primary);
+  border-left-color: var(--color-primary);
+}
+.header-login {
+  display: none;
+}
+
+/* 平板 / 手機：漢堡選單 */
+.menu-toggle {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+.menu-toggle img {
+  width: 27.5px;
+  height: 19px;
+}
+
+.mobile-menu {
+  display: none;
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-white);
+}
+.mobile-menu.is-open {
+  display: block;
+}
+.mobile-menu .nav-link {
+  height: auto;
+  padding: 14px 16px;
+  border-left: 0;
+  border-bottom: 1px solid var(--color-divider);
+  line-height: normal;
+}
+.mobile-menu .btn-outline {
+  margin: 16px;
+  width: calc(100% - 32px);
+}
+
+/* 桌機 ≥1200 */
+@media (min-width: 1200px) {
+  .header-inner {
+    max-width: 1024px;
+    height: 60px;
+    margin: 0 auto;
+    padding: 10px 40px;
+    gap: 20px;
+  }
+  .nav {
+    display: block;
+    flex: 1;
+  }
+  .header-login {
+    display: inline-flex;
+  }
+  .menu-toggle,
+  .mobile-menu {
+    display: none !important;
+  }
+}

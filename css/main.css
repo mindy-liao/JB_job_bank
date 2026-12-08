@@ -1,0 +1,205 @@
+/* ===== 主樣式入口：引入各模組 + 頁面版面 ===== */
+@import url("reset.css");
+@import url("variables.css");
+@import url("font.css");
+@import url("button.css");
+@import url("header.css");
+@import url("search.css");
+@import url("carousel.css");
+@import url("card.css");
+@import url("footer.css");
+
+body {
+  min-width: var(--min-page-width);
+  background: var(--color-white);
+}
+
+/* 手機優先：橫幅 */
+.banner {
+  display: flex;
+  justify-content: center;
+  padding: 16px 40px;
+}
+.banner picture {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1 / 1;
+}
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* hover 放大 5% */
+.banner picture {
+  transition: transform 0.3s ease;
+}
+.banner picture:hover {
+  transform: scale(1.05);
+}
+
+/* 區塊（精選 / 熱門） */
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+}
+.section-inner {
+  width: 100%;
+  max-width: var(--max-narrow);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  color: var(--color-primary);
+}
+.section-title img {
+  width: 32px;
+  height: 32px;
+}
+
+/* 精選職缺：手機 2 欄 x 3 列 */
+.featured-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.featured-row .arrow {
+  display: none;
+}
+.featured-list {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+.featured-list .card-featured:nth-child(n + 7) {
+  display: none;
+}
+
+/* 熱門職缺：手機單欄清單 */
+.hot-list {
+  display: flex;
+  flex-direction: column;
+}
+.more-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+/* 平板 ≥768 */
+@media (min-width: 768px) {
+  .banner {
+    padding: 24px 40px;
+  }
+  .banner picture {
+    max-width: 600px;
+    aspect-ratio: 1920 / 400;
+    max-height: 125px;
+  }
+
+  .section {
+    padding: 24px 40px;
+  }
+  .section-inner {
+    max-width: var(--max-mid);
+  }
+  .section-title {
+    padding-bottom: 16px;
+  }
+
+  .featured-row .arrow {
+    display: block;
+  }
+  .featured-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: calc((100% - 32px) / 3);
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 20px; /* 預留 hover 光暈空間（陰影 16px，避免被捲動容器切到） */
+    margin: -20px;
+    scroll-padding: 0 20px;
+  }
+  .featured-row .arrow {
+    position: relative;
+    z-index: 1;
+  }
+  .featured-list::-webkit-scrollbar {
+    display: none;
+  }
+  .featured-list .card-featured {
+    scroll-snap-align: start;
+  }
+  .featured-list .card-featured:nth-child(n + 7) {
+    display: flex;
+  }
+
+  .hot-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .more-wrap {
+    padding-top: 16px;
+  }
+}
+
+/* 桌機 ≥1200 */
+@media (min-width: 1200px) {
+  .banner {
+    padding: 24px 100px;
+  }
+  .banner picture {
+    max-width: 800px;
+    max-height: 166.67px;
+  }
+
+  .section {
+    padding: 24px 100px;
+  }
+  .section-inner {
+    max-width: var(--max-wide);
+  }
+  .section-title {
+    gap: 8px;
+    padding-bottom: 24px;
+  }
+  .section-title img {
+    width: 40px;
+    height: 40px;
+  }
+  .section-title h2 {
+    font-size: 28px;
+    letter-spacing: 1.4px;
+  }
+
+  .featured-list {
+    grid-auto-columns: calc((100% - 72px) / 4);
+    gap: 24px;
+  }
+  .hot-list {
+    gap: 24px;
+  }
+}
+
+/* 捲動特效：進場前先隱藏，播放時由 animate.css 淡入 */
+.anim-ready [data-anim]:not(.is-in) {
+  opacity: 0;
+}
+
+/* 標題圖示以中心為軸左右鐘擺 */
+.section-title img.animate__swing {
+  transform-origin: center;
+}

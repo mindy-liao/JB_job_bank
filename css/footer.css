@@ -1,0 +1,68 @@
+/* ===== 頁尾 ===== */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.footer-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 24px;
+}
+.footer-logo { width: 180px; height: 29px; }
+.footer-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+.footer-body { display: flex; flex-direction: column; gap: 16px; }
+
+/* 連結：2 欄 */
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  gap: 8px;
+  font-size: 16px;
+}
+.footer-links a:hover { text-decoration: underline; }
+/* 第二欄：集團官網 / Facebook */
+.footer-links li:nth-child(n + 5) { grid-column: 2; }
+.footer-links li:nth-child(5) { grid-row: 1; }
+.footer-links li:nth-child(6) { grid-row: 2; }
+
+/* 各地區 LINE */
+.footer-areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+.footer-area { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 16px; }
+
+.footer-copy {
+  width: 100%;
+  padding: 16px;
+  border-top: 1px solid var(--color-white);
+  text-align: center;
+  font-size: 14px;
+}
+
+/* 平板：連結與地區並排 */
+@media (min-width: 768px) {
+  .footer-body { flex-direction: row; gap: 16px; }
+  .footer-links, .footer-areas { flex: 1; min-width: 0; }
+}
+
+/* 桌機：logo / 連結 / 地區三欄 */
+@media (min-width: 1200px) {
+  .footer-main { flex-direction: row; max-width: 1200px; padding: 24px 32px; }
+  .footer-logo-wrap { flex: 1; }
+  .footer-body { flex: 2; }
+  .footer-copy { padding: 16px 32px; }
+}

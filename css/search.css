@@ -1,0 +1,220 @@
+/* ===== 關鍵字搜尋區 ===== */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 16px;
+  background: var(--color-hero-bg);
+}
+
+/* 搜尋框外框 */
+.search-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 767px;
+}
+
+/* 手機：地區 / 時段一列，關鍵字 + 按鈕一列 */
+.search-selects {
+  display: flex;
+  background: var(--color-white);
+  border-radius: 50px;
+  padding: 8px 0;
+}
+.search-keyword-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-white);
+  border-radius: 50px;
+  padding: 8px 12px;
+}
+.search-keyword-row .btn-search { height: 40px; min-width: 80px; padding: 10px 21px; font-size: 14px; }
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+  padding: 8px 12px;
+}
+.field > img { width: 24px; height: 24px; flex-shrink: 0; }
+.field .chevron { width: 20px; height: 20px; pointer-events: none; }
+.field-select + .field-select, .field + .field { border-left: 0; }
+.field-location { border-right: 1px solid var(--color-divider); }
+
+.field input,
+.select-trigger {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-black);
+  font-size: 16px;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+.field input::placeholder { color: var(--color-disabled); }
+.select-trigger { cursor: pointer; overflow: hidden; white-space: nowrap; }
+/* 讓整個欄位（含圖示、箭頭）都能點擊展開 */
+.select-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.field .chevron { transition: transform 0.2s; }
+.field.is-open .chevron { transform: rotate(180deg); }
+
+/* ===== 下拉選單：手機為底部彈出（預設） ===== */
+.select-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0, 0, 0, 0.4);
+}
+.select-overlay[hidden] { display: none; }
+body.select-open { overflow: hidden; }
+
+.select-menu {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 310;
+  max-height: 70vh;
+  padding: 8px 0 24px;
+  overflow-y: auto;
+  background: var(--color-white);
+  border-radius: 16px 16px 0 0;
+  visibility: hidden;
+  transform: translateY(100%);
+  transition: transform 0.3s ease, visibility 0.3s;
+}
+.field.is-open .select-menu {
+  visibility: visible;
+  transform: translateY(0);
+}
+.select-title {
+  padding: 12px 16px;
+  color: var(--color-black);
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+}
+.select-option {
+  padding: 14px 16px;
+  color: var(--color-gray-1);
+  font-size: 16px;
+  cursor: pointer;
+  outline: 0;
+}
+.select-option:hover,
+.select-option:focus-visible {
+  background: var(--color-yellow-1);
+  color: var(--color-white);
+}
+.select-option[aria-selected="true"] { color: var(--color-primary); font-weight: 700; }
+.select-option[aria-selected="true"]:hover,
+.select-option[aria-selected="true"]:focus-visible { color: var(--color-white); }
+
+/* 熱門搜尋標籤 */
+.hot-keywords { display: none; }
+
+/* 吉祥物（平板以上才顯示） */
+.mascot {
+  display: none;
+  position: absolute;
+  bottom: -26px;
+  width: 102px;
+  height: 125px;
+  cursor: pointer;
+  clip-path: inset(-200px -200px 26px -200px); /* 只裁掉超出搜尋區底部的部分 */
+}
+.mascot-anim {
+  position: absolute;
+  width: 105.15%;
+  height: 114.4%;
+  left: -2.94%;
+  top: -8%;
+  max-width: none;
+}
+
+/* 往上指動畫：canvas 畫精靈圖（12 欄 x 10 列、120 格）；平時停在第 1 格，hover 由 mascot.js 逐格播放 */
+.mascot-anim {
+  width: 131.4%; /* 每格比原圖寬 25%，容納舉高的手 */
+}
+
+/* 平板 / 桌機：單列搜尋 */
+@media (min-width: 768px) {
+  /* 下拉選單：依 Figma 160px 寬、圓角 8、區塊陰影、option 高 33 */
+  .select-overlay { display: none !important; }
+  body.select-open { overflow: auto; }
+  .select-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: auto;
+    bottom: auto;
+    z-index: 50;
+    width: 160px;
+    max-height: none;
+    padding: 8px 0;
+    overflow: visible;
+    border-radius: 8px;
+    box-shadow: var(--shadow-block);
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .field.is-open .select-menu { opacity: 1; }
+  .select-title { display: none; }
+  .select-option[aria-selected="true"] { color: var(--color-gray-1); font-weight: 400; }
+  .select-option[aria-selected="true"]:hover,
+  .select-option[aria-selected="true"]:focus-visible { color: var(--color-white); }
+  .select-option {
+    padding: 8px 0 8px 16px;
+    font-size: 14px;
+  }
+  .hero { gap: 10px; padding: 48px 40px; }
+  .search-box {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    max-width: var(--max-mid);
+    padding: 8px 16px;
+    background: var(--color-white);
+    border-radius: 50px;
+  }
+  .search-selects,
+  .search-keyword-row { display: contents; }
+  .field-keyword { order: 1; flex: 1; border-right: 1px solid var(--color-divider); }
+  .field-location { order: 2; flex: 0 0 160px; min-width: 160px; }
+  .field-time { order: 3; flex: 0 0 160px; min-width: 160px; }
+  .search-keyword-row .btn-search { order: 4; height: 45px; min-width: 96px; padding: 10px 16px; font-size: 16px; }
+  .hot-keywords {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    max-width: var(--max-mid);
+    padding: 8px;
+    color: var(--color-white);
+    font-size: 14px;
+  }
+  .mascot { display: block; right: 40px; }
+}
+
+@media (min-width: 1200px) {
+  .hero { padding: 48px 100px; }
+  .search-box { max-width: 1200px; }
+  .hot-keywords { max-width: 1200px; justify-content: center; }
+  .mascot { right: auto; left: calc(50% + 398px); }
+}

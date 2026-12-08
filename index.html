@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>傑報人力銀行｜首頁</title>
+    <meta name="claude:search" content="傑報人力銀行的首頁網頁設計。頁面有職缺搜尋區、可自動輪播與拖曳的圖片輪播、防詐宣導橫幅、精選職缺與熱門職缺卡片，以及頁尾，支援手機、平板與桌機版面，捲動時會有進場動畫。" />
+    <!-- 字體：Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+    <!-- 捲動特效：animate.css（animate.style）+ js/scroll-anim.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  </head>
+  <body>
+    <!-- 導覽列 -->
+    <header class="header">
+      <div class="header-inner">
+        <a class="logo" href="#" aria-label="傑報人力銀行">
+          <img
+            class="logo-mark"
+            src="assets/icons/brand/logo-mark.svg"
+            alt=""
+          />
+          <img
+            class="logo-text"
+            src="assets/icons/brand/logo-text.svg"
+            alt="傑報人力銀行"
+          />
+        </a>
+
+        <!-- 桌機選單 -->
+        <nav class="nav" aria-label="主選單">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="#">關於我們</a></li>
+            <li><a class="nav-link" href="#">QA</a></li>
+            <li><a class="nav-link" href="#">員工專區</a></li>
+            <li><a class="nav-link" href="#">我要報班</a></li>
+            <li><a class="nav-link" href="#">我的履歷</a></li>
+            <li><a class="nav-link" href="#">工作管理</a></li>
+            <li><a class="nav-link" href="#">會員管理</a></li>
+          </ul>
+        </nav>
+        <button class="btn-outline header-login" type="button">
+          登入/註冊
+        </button>
+
+        <!-- 平板、手機：漢堡選單 -->
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="開啟選單"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <img src="assets/icons/ui/menu.svg" alt="" />
+        </button>
+      </div>
+
+      <nav class="mobile-menu" id="mobile-menu" aria-label="行動版選單">
+        <a class="nav-link" href="#">關於我們</a>
+        <a class="nav-link" href="#">QA</a>
+        <a class="nav-link" href="#">員工專區</a>
+        <a class="nav-link" href="#">我要報班</a>
+        <a class="nav-link" href="#">我的履歷</a>
+        <a class="nav-link" href="#">工作管理</a>
+        <a class="nav-link" href="#">會員管理</a>
+        <button class="btn-outline" type="button">登入/註冊</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 關鍵字搜尋區 -->
+      <section class="hero" aria-label="職缺搜尋">
+        <form class="search-box" id="search-form">
+          <div class="search-selects">
+            <!-- 自訂下拉選單：選項由 js/dropdown.js 依 js/data.js 產生 -->
+            <div class="field field-select field-location" data-select="location" data-title="選擇地區">
+              <img src="assets/icons/ui/map-pin.svg" alt="" />
+              <button class="select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="地區">
+                <span class="select-value">全部地區</span>
+              </button>
+              <img class="chevron" src="assets/icons/ui/chevron-down.svg" alt="" />
+              <input type="hidden" name="location" value="全部地區" />
+              <ul class="select-menu" role="listbox" aria-label="地區"></ul>
+            </div>
+            <div class="field field-select field-time" data-select="time" data-title="選擇時段">
+              <img src="assets/icons/ui/clock.svg" alt="" />
+              <button class="select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="時段">
+                <span class="select-value">全部時段</span>
+              </button>
+              <img class="chevron" src="assets/icons/ui/chevron-down.svg" alt="" />
+              <input type="hidden" name="time" value="全部時段" />
+              <ul class="select-menu" role="listbox" aria-label="時段"></ul>
+            </div>
+          </div>
+          <div class="search-keyword-row">
+            <label class="field field-keyword">
+              <img src="assets/icons/ui/search.svg" alt="" />
+              <input
+                type="text"
+                name="keyword"
+                id="keyword"
+                placeholder="關鍵字(例:作業、倉管、包裝.....)"
+              />
+            </label>
+            <button class="btn-search" type="submit" onclick="location.href='jobs.html'">搜尋</button>
+          </div>
+        </form>
+        <div class="select-overlay" hidden></div>
+
+        <!-- 熱門關鍵字（平板以上顯示） -->
+        <div class="hot-keywords">
+          <span>熱門：</span>
+          <button class="tag-keyword" type="button">作業員</button>
+          <button class="tag-keyword" type="button">倉管</button>
+          <button class="tag-keyword" type="button">包裝</button>
+          <button class="tag-keyword" type="button">長派</button>
+          <button class="tag-keyword" type="button">日領</button>
+          <button class="tag-keyword" type="button">時薪</button>
+          <button class="tag-keyword" type="button">蝦皮</button>
+          <button class="tag-keyword" type="button">電子廠</button>
+        </div>
+
+        <div class="mascot">
+          <canvas class="mascot-anim" width="270" height="288" aria-hidden="true"></canvas>
+        </div>
+      </section>
+
+      <!-- 輪播 -->
+      <section class="carousel-section" aria-label="活動輪播" id="carousel">
+        <div class="carousel-row">
+          <button
+            class="arrow arrow-prev"
+            type="button"
+            aria-label="上一張"
+          ></button>
+          <div class="carousel-track">
+            <div class="slide" data-pos="center">
+              <div class="slide-card"><img src="assets/images/carousel/carousel-1.jpg" alt="輪播圖 1" /></div>
+            </div>
+            <div class="slide" data-pos="right">
+              <div class="slide-card"><img src="assets/images/carousel/carousel-2.jpg" alt="輪播圖 2" /></div>
+            </div>
+            <div class="slide" data-pos="far-right">
+              <div class="slide-card"><img src="assets/images/carousel/carousel-3.jpg" alt="輪播圖 3" /></div>
+            </div>
+            <div class="slide" data-pos="far-left">
+              <div class="slide-card"><img src="assets/images/carousel/carousel-4.jpg" alt="輪播圖 4" /></div>
+            </div>
+            <div class="slide" data-pos="left">
+              <div class="slide-card"><img src="assets/images/carousel/carousel-5.jpg" alt="輪播圖 5" /></div>
+            </div>
+          </div>
+          <button
+            class="arrow arrow-next"
+            type="button"
+            aria-label="下一張"
+          ></button>
+        </div>
+        <div class="carousel-dots" role="tablist" aria-label="輪播頁碼">
+          <button
+            class="dot is-active"
+            type="button"
+            aria-label="第 1 張"
+          ></button>
+          <button class="dot" type="button" aria-label="第 2 張"></button>
+          <button class="dot" type="button" aria-label="第 3 張"></button>
+          <button class="dot" type="button" aria-label="第 4 張"></button>
+          <button class="dot" type="button" aria-label="第 5 張"></button>
+        </div>
+      </section>
+
+      <!-- 橫幅 -->
+      <section class="banner" data-anim="fadeInUp" data-anim-once aria-label="防詐宣導">
+        <picture>
+          <source
+            media="(min-width: 1200px)"
+            srcset="assets/images/banner/banner-desktop.png"
+          />
+          <source
+            media="(min-width: 768px)"
+            srcset="assets/images/banner/banner-tablet.png"
+          />
+          <img
+            src="assets/images/banner/banner-mobile.png"
+            alt="不會要求繳聘任合約、支付保證金、交證件資料"
+          />
+        </picture>
+      </section>
+
+      <!-- 精選職缺 -->
+      <section class="section" aria-labelledby="featured-title">
+        <div class="section-inner">
+          <div class="section-title" data-anim="fadeIn" data-anim-icon="swing">
+            <img src="assets/icons/ui/title-featured.svg" alt="" />
+            <h2 class="text-h2" id="featured-title">精選職缺</h2>
+          </div>
+          <div class="featured-row">
+            <button
+              class="arrow arrow-prev"
+              type="button"
+              aria-label="上一頁"
+              data-scroll="-1"
+            ></button>
+            <div class="featured-list" id="featured-list"></div>
+            <button
+              class="arrow arrow-next"
+              type="button"
+              aria-label="下一頁"
+              data-scroll="1"
+            ></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 熱門職缺 -->
+      <section class="section" aria-labelledby="hot-title">
+        <div class="section-inner">
+          <div class="section-title" data-anim="fadeIn" data-anim-icon="swing">
+            <img src="assets/icons/ui/title-hot.svg" alt="" />
+            <h2 class="text-h2" id="hot-title">熱門職缺</h2>
+          </div>
+          <div class="hot-list" id="hot-list"></div>
+          <div class="more-wrap" data-anim="fadeInDown">
+            <button class="btn-more" type="button" onclick="location.href='jobs.html'">
+              <img
+                class="icon-dark"
+                src="assets/icons/ui/angles-right-dark.svg"
+                alt=""
+              />
+              <img
+                class="icon-white"
+                src="assets/icons/ui/angles-right-white.svg"
+                alt=""
+              />
+              更多職缺
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="footer" data-anim="fadeIn">
+      <div class="footer-main">
+        <div class="footer-logo-wrap">
+          <div class="footer-logo">
+            <img
+              src="assets/images/brand/logo-footer-white.png"
+              alt="傑報人力資源服務集團"
+            />
+          </div>
+        </div>
+        <div class="footer-body">
+          <ul class="footer-links">
+            <li><a href="#">關於傑報</a></li>
+            <li><a href="#">服務據點</a></li>
+            <li><a href="#">隱私權政策</a></li>
+            <li><a href="#">新手/員工須知</a></li>
+            <li><a href="#">傑報集團官網</a></li>
+            <li><a href="#">Facebook</a></li>
+          </ul>
+          <div class="footer-areas">
+            <div class="footer-area">
+              台北地區
+              <a class="btn-line" href="#"
+                ><img src="assets/icons/ui/line.svg" alt="" />加入好友</a
+              >
+            </div>
+            <div class="footer-area">
+              桃園地區
+              <a class="btn-line" href="#"
+                ><img src="assets/icons/ui/line.svg" alt="" />加入好友</a
+              >
+            </div>
+            <div class="footer-area">
+              新竹地區
+              <a class="btn-line" href="#"
+                ><img src="assets/icons/ui/line.svg" alt="" />加入好友</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 傑報人力資源服務集團版權所有</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/dropdown.js"></script>
+    <script src="js/mascot.js"></script>
+    <script src="js/scroll-anim.js"></script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>傑報人力銀行｜找工作</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/jobs.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  </head>
+  <body>
+    <!-- 共用頁首（partials/header.html） -->
+    <div data-include="partials/header.html"></div>
+
+    <!-- 搜尋欄 -->
+    <section class="search-bar" id="search-bar" aria-label="職缺搜尋">
+      <form class="search-bar__inner" id="search-form" role="search">
+        <div class="search-row">
+          <label class="field">
+            <input type="text" name="keyword" placeholder="關鍵字(職稱、公司、班別...)" autocomplete="off" />
+            <img class="field__icon" src="assets/icons/list/search-blue.svg" alt="" />
+          </label>
+        </div>
+        <div class="search-filters">
+          <div class="field field--select" data-select="location" data-title="選擇地區">
+            <button class="select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="地點"><span class="select-value">全部地區</span></button>
+            <img class="chevron" src="assets/icons/list/arrow-down.svg" alt="" />
+            <input type="hidden" name="location" value="全部地區" />
+            <ul class="select-menu" role="listbox" aria-label="地點"></ul>
+          </div>
+          <div class="field field--select" data-select="time" data-title="選擇時段">
+            <button class="select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="時段"><span class="select-value">全部時段</span></button>
+            <img class="chevron" src="assets/icons/list/arrow-down.svg" alt="" />
+            <input type="hidden" name="time" value="全部時段" />
+            <ul class="select-menu" role="listbox" aria-label="時段"></ul>
+          </div>
+          <button class="btn-find" type="submit">
+            <img src="assets/icons/list/search-white.svg" alt="" />找工作
+          </button>
+        </div>
+      </form>
+    </section>
+    <div class="select-overlay" hidden></div>
+
+    <!-- 職缺列表（由 js/jobs.js 渲染） -->
+    <main class="job-list" id="job-list" aria-live="polite"></main>
+    <nav class="pagination" id="pagination" aria-label="職缺頁碼"></nav>
+
+    <!-- 共用頁尾（partials/footer.html） -->
+    <div data-include="partials/footer.html"></div>
+
+    <button class="to-top" id="to-top" type="button" aria-label="回到頂端">
+      <img src="assets/icons/list/totop.svg" alt="" />top
+    </button>
+
+    <script src="js/include.js"></script>
+    <script src="js/jobs.js"></script>
+    <script src="js/dropdown.js"></script>
+    <script src="js/scroll-anim.js"></script>
+  </body>
+</html>

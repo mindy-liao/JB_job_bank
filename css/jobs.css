@@ -1,0 +1,414 @@
+/* ===== 找工作（職缺列表）頁｜總經理室版本 =====
+   斷點：<768 手機（設計稿 576）、≥768 平板、≥1200 桌機 */
+@import url("reset.css");
+@import url("variables.css");
+@import url("font.css");
+@import url("layout.css");
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  min-width: 375px;
+  background: #fff;
+  color: var(--color-black);
+  font-family: "Noto Sans TC", "Noto Sans", sans-serif;
+  font-size: 16px;
+}
+button { font-family: inherit; cursor: pointer; }
+img { display: block; }
+
+/* ───────── 搜尋欄 ───────── */
+.search-bar {
+  position: sticky;
+  top: 70px;
+  z-index: 40;
+  background: var(--color-blue-3);
+  border-bottom: 1px solid var(--color-divider);
+  transition: top 0.3s ease;
+}
+body.header-hidden .search-bar { top: 0; }
+
+.search-bar__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 1136px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.search-row { display: flex; gap: 8px; align-items: center; }
+.search-filters { display: none; flex-wrap: wrap; gap: 8px; }
+.search-filters .field--select { flex: 1 1 140px; }
+.search-filters .btn-find { flex: 1 1 100%; }
+.search-bar.is-open .search-filters { display: flex; }
+
+.field {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  height: 45px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid var(--color-divider);
+  border-radius: 10px;
+}
+.field:focus-within { border-color: var(--color-blue-1); }
+.field input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: 16px;
+  color: var(--color-black);
+}
+.field input::placeholder { color: var(--color-gray-1); }
+.field__icon { width: 24px; height: 24px; flex: none; }
+
+.btn-find {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 96px;
+  height: 45px;
+  padding: 10px 16px;
+  background: var(--color-primary);
+  border: 0;
+  border-radius: 16px;
+  color: #fff;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.btn-find:hover { background: var(--color-blue-deep); }
+.btn-find img { width: 24px; height: 24px; }
+
+/* ───────── 職缺列表 ───────── */
+.job-list {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 60vh;
+}
+.job-empty {
+  padding: 64px 16px;
+  text-align: center;
+  color: var(--color-gray-2);
+}
+
+.job-card {
+  position: relative;
+  padding: 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--color-divider);
+}
+.job-card__head { display: flex; gap: 16px; align-items: flex-start; }
+.job-card__title {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-bottom: 4px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.9px;
+  color: var(--color-black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.job-card__title a:hover { color: var(--color-blue-1); }
+.job-card__date { flex: none; font-size: 14px; color: var(--color-gray-2); line-height: 27px; }
+
+.job-card__info { display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; }
+.job-card__info li {
+  display: flex;
+  gap: 4px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: var(--color-blue-1);
+}
+.job-card__info img { width: 24px; height: 24px; flex: none; }
+.job-card__info span { align-self: center; }
+
+.job-card__desc { display: none; }
+
+.job-card__tags { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 16px; }
+.tag {
+  padding: 4px 12px;
+  background: var(--color-blue-3);
+  border: 1px solid var(--color-blue-2);
+  border-radius: 8px;
+  color: var(--color-blue-1);
+  font-size: 14px;
+  line-height: normal;
+}
+
+.job-card__foot { display: flex; align-items: center; justify-content: space-between; }
+.agent { display: flex; align-items: center; gap: 8px; color: var(--color-line); font-size: 14px; }
+.agent__avatar {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-line);
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+  overflow: hidden;
+}
+.agent:hover { text-decoration: underline; }
+
+.job-card__actions { display: flex; gap: 12px; align-items: center; }
+.btn-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.btn-save img { width: 24px; height: 24px; }
+.btn-save .lbl, .btn-apply { display: none; }
+.btn-save.is-saved img { filter: invert(55%) sepia(95%) saturate(900%) hue-rotate(10deg); }
+
+/* ───────── 回到頂端 ───────── */
+.to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  background: var(--color-blue-2);
+  border: 3px solid #fff;
+  border-radius: 114px;
+  box-shadow: 2px 2px 8px rgba(145, 147, 150, 0.3), 6px 6px 15px rgba(204, 207, 210, 0.6);
+  color: var(--color-black);
+  font-size: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0.25s;
+}
+.to-top.is-show { opacity: 1; visibility: visible; }
+.to-top img { width: 18px; height: 20px; }
+
+/* ───────── 平板 ≥768 ───────── */
+@media (min-width: 768px) {
+  .search-bar__inner { padding: 16px; }
+  .search-filters { display: flex; flex-wrap: nowrap; }
+  .search-filters .field--select { flex: 1 1 0; }
+  .search-filters .btn-find { flex: none; }
+  .search-bar.is-open .search-filters { display: flex; }
+
+  .job-list { padding: 16px; }
+  .job-card {
+    margin-bottom: 16px;
+    border: 1px solid var(--color-divider);
+    border-radius: 16px;
+    filter: drop-shadow(5px 5px 5px rgba(189, 213, 234, 0.5));
+    transition: filter 0.2s, border-color 0.2s;
+  }
+  .job-card:hover { border-color: var(--color-blue-2); filter: drop-shadow(5px 5px 8px rgba(8, 110, 251, 0.3)); }
+  .job-card__info { padding-bottom: 12px; }
+  .job-card__desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 12px;
+    color: var(--color-gray-2);
+    line-height: 1.5;
+    word-break: break-all;
+  }
+  .job-card__tags { padding-bottom: 0; }
+  .tag { border-color: var(--color-blue-1); }
+  .job-card__foot { padding-top: 16px; }
+  .agent__avatar { width: 40px; height: 40px; }
+
+  .btn-save {
+    width: auto;
+    min-width: 44px;
+    height: 44px;
+    gap: 4px;
+    padding: 0 12px;
+    background: #fff;
+    border: 1px solid var(--color-gray-2);
+    border-radius: 16px;
+    color: var(--color-gray-2);
+    font-size: 16px;
+  }
+  .btn-save .lbl { display: inline; }
+  .btn-save img { width: 20px; height: 19px; }
+  .btn-save:hover { border-color: var(--color-blue-1); color: var(--color-blue-1); }
+  .btn-apply {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 96px;
+    padding: 10px 16px;
+    background: var(--color-blue-1);
+    border: 0;
+    border-radius: 16px;
+    color: #fff;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .btn-apply:hover { background: var(--color-primary); }
+  .btn-apply img { width: 24px; height: 24px; }
+
+  .to-top { right: 32px; bottom: 32px; width: 80px; height: 80px; }
+}
+
+/* ───────── 桌機 ≥1200 ───────── */
+@media (min-width: 1200px) {
+  .search-bar { top: 60px; }
+  body.header-hidden .search-bar { top: 0; }
+
+  .search-bar__inner { flex-direction: row; align-items: center; gap: 16px; padding: 16px 32px; }
+  .search-bar__inner > .search-row { flex: 1 1 0; }
+  .search-filters { flex: 1 1 0; gap: 16px; }
+}
+
+/* ───────── 搜尋欄下拉選單（與首頁相同，行為見 js/dropdown.js）───────── */
+.field--select { cursor: pointer; }
+.field .chevron { width: 18px; height: 18px; flex: none; pointer-events: none; transition: transform 0.2s; }
+.field.is-open .chevron { transform: rotate(180deg); }
+.select-trigger {
+  position: static;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--color-black);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.select-trigger::after { content: ""; position: absolute; inset: 0; }
+
+.select-overlay { position: fixed; inset: 0; z-index: 300; background: rgba(0, 0, 0, 0.4); }
+.select-overlay[hidden] { display: none; }
+body.select-open { overflow: hidden; }
+body.select-open .search-bar { z-index: 320; } /* 讓底部彈出選單蓋過遮罩 */
+
+.select-menu {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 310;
+  max-height: 70vh;
+  padding: 8px 0 24px;
+  overflow-y: auto;
+  background: var(--color-white);
+  border-radius: 16px 16px 0 0;
+  visibility: hidden;
+  transform: translateY(100%);
+  transition: transform 0.3s ease, visibility 0.3s;
+}
+.field.is-open .select-menu { visibility: visible; transform: translateY(0); }
+.select-title { padding: 12px 16px; color: var(--color-black); font-size: 18px; font-weight: 500; text-align: center; }
+.select-option { padding: 14px 16px; color: var(--color-gray-1); font-size: 16px; cursor: pointer; outline: 0; }
+.select-option:hover, .select-option:focus-visible { background: var(--color-yellow-1); color: var(--color-white); }
+.select-option[aria-selected="true"] { color: var(--color-primary); font-weight: 700; }
+.select-option[aria-selected="true"]:hover, .select-option[aria-selected="true"]:focus-visible { color: var(--color-white); }
+
+@media (min-width: 768px) {
+  .select-overlay { display: none !important; }
+  body.select-open { overflow: auto; }
+  .select-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+    bottom: auto;
+    z-index: 50;
+    width: auto; /* 與下拉欄位同寬 */
+    max-height: none;
+    padding: 8px 0;
+    overflow: visible;
+    border-radius: 8px;
+    box-shadow: var(--shadow-block);
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .field.is-open .select-menu { opacity: 1; }
+  .select-title { display: none; }
+  .select-option { padding: 8px 0 8px 16px; font-size: 14px; }
+  .select-option[aria-selected="true"] { color: var(--color-gray-1); font-weight: 400; }
+  .select-option[aria-selected="true"]:hover, .select-option[aria-selected="true"]:focus-visible { color: var(--color-white); }
+}
+
+/* ───────── 捲動特效：進場前先隱藏（js/scroll-anim.js + animate.css）───────── */
+.anim-ready [data-anim]:not(.is-in) { opacity: 0; }
+
+/* ───────── 頁碼（Figma：pagination / pagination page / pagination control）
+   全尺寸皆為 md：頁碼 36x36、圓角 8、元件間距 6；外框上下各 8（共 52 高），置中 ───────── */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 0;
+}
+.pagination:empty { display: none; }
+
+.page-btn,
+.page-ctl {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 8px 12px;
+  background: var(--color-white);
+  border: 0;
+  border-radius: 8px;
+  color: var(--color-black);
+  font-family: "Noto Sans", "Noto Sans TC", sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+}
+.page-btn { border: 1px solid var(--color-divider); }
+.page-ctl { min-width: 32px; padding: 8px; }
+.page-btn img, .page-ctl img { width: 16px; height: 16px; }
+
+.page-btn:hover:not(.is-active):not(.page-more),
+.page-ctl:hover:not(:disabled),
+.page-more:hover { background: var(--color-gray-3); }
+.page-btn.is-active { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-white); font-weight: 700; letter-spacing: 0; cursor: default; }
+.page-more { cursor: default; }
+.page-ctl:disabled { opacity: 0.3; cursor: not-allowed; }
+
+@media (min-width: 768px) {
+  .job-list { padding: 16px 16px 0; }
+  .pagination { padding: 8px 16px 16px; }
+}
+@media (min-width: 1200px) {
+  .job-list { padding: 16px 32px 0; }
+  .pagination { padding: 8px 32px 16px; }
+}

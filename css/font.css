@@ -1,0 +1,46 @@
+/* ===== 字體與文字樣式（對應 Figma Text Styles）===== */
+:root {
+  --font-main: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+  color: var(--color-black);
+}
+
+/* H1：32 Bold，字距 5% */
+.text-h1 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+/* H2：22 Bold，字距 5% */
+.text-h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+/* H3 標題文字：18 Medium，字距 5% */
+.text-h3 {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.9px;
+}
+/* 正文：16 Regular */
+.text-body {
+  font-size: 16px;
+  font-weight: 400;
+}
+/* 強調正文：16 Bold */
+.text-body-strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+/* 補充文字：14 Regular */
+.text-caption {
+  font-size: 14px;
+  font-weight: 400;
+}

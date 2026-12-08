@@ -1,0 +1,57 @@
+/* ===== 設計變數：顏色 / 陰影 / 圓角 / 尺寸（對應 Figma Styles）===== */
+:root {
+  /* ── 主色 ── */
+  --color-primary: #0054c7; /* 主色 */
+
+  /* ── 輔色：藍 ── */
+  --color-blue-1: #086efb; /* 輔色/blue1 */
+  --color-blue-2: #bdd5ea; /* 輔色/blue2 */
+  --color-blue-3: #eaf3fa; /* 輔色/blue3 */
+  --color-blue-deep: #004098; /* 輔色/blue deep */
+
+  /* ── 輔色：黃 ── */
+  --color-yellow-1: #f4cc1d; /* 輔色/yellow1（按鈕預設、hover） */
+  --color-yellow-2: #ffeb93; /* 輔色/yelllow2 */
+  --color-yellow-press: #d2ae0a; /* 輔色/yellow press（按鈕按下） */
+
+  /* ── 灰階 ── */
+  --color-black: #333333; /* 灰階/黑色 */
+  --color-gray-1: #666666; /* 灰階/灰階1 */
+  --color-gray-2: #919396; /* 灰階/灰階2 */
+  --color-gray-3: #f4f4f4; /* 灰階/灰階3 */
+  --color-disabled: #cccfd2; /* 灰階/禁用 */
+  --color-divider: #e5e8ec; /* 灰階/分隔線 */
+  --color-white: #ffffff; /* 灰階/White */
+
+  /* ── 狀態色 ── */
+  --color-danger-main: #ec221f; /* Danger/Main */
+  --color-danger-press: #c00f0c; /* Danger/Press */
+  --color-danger-secondary: #fdd3d0; /* Danger/Secondary */
+  --color-line: #00c300; /* Line 顏色 */
+
+  /* ── 未建立 Style 的顏色（設計稿直接填色）── */
+  --color-hero-bg: #0055d2; /* 搜尋區背景 */
+  --color-tag-glass: rgba(255, 255, 255, 0.2); /* 熱門關鍵字標籤底色 */
+  --color-header-shadow: rgba(0, 0, 0, 0.15); /* 導覽列陰影色 */
+
+  /* ── 陰影（Effect Styles）── */
+  --shadow-card: 0 0 16px rgba(8, 110, 251, 0.5); /* 卡片陰影 */
+  --shadow-block: 5px 5px 10px rgba(189, 213, 234, 0.5); /* 區塊陰影 */
+  --shadow-button:
+    6px 6px 15px rgba(204, 207, 210, 0.6), 2px 2px 8px rgba(145, 147, 150, 0.3); /* button shadow（箭頭） */
+  --shadow-btn-hover:
+    7px 7px 20px rgba(204, 207, 210, 0.5),
+    3px 3px 10px rgba(204, 207, 210, 0.25); /* Hover主色按鈕 */
+  --shadow-header: 0 3px 4px var(--color-header-shadow); /* 導覽列（無 Style） */
+
+  /* ── 圓角 ── */
+  --radius-card: 12px;
+  --radius-tag: 8px;
+  --radius-pill: 60px;
+
+  /* ── 版面尺寸 ── */
+  --min-page-width: 375px; /* 最小頁寬 */
+  --max-wide: 1440px; /* 桌機內容最大寬 */
+  --max-mid: 1000px; /* 平板內容最大寬 */
+  --max-narrow: 600px; /* 手機內容最大寬 */
+}

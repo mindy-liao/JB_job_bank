@@ -1,0 +1,232 @@
+/* ===== 輪播區塊 ===== */
+.carousel-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 16px;
+}
+
+.carousel-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  max-width: var(--max-wide);
+}
+
+/* 軌道：桌機比例 928:270 */
+.carousel-track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 160 / 90;
+  overflow: hidden;
+}
+
+/* 單張投影片（預設為手機：整張滿版，左右滑動） */
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition:
+    transform 0.6s ease,
+    opacity 0.6s ease;
+}
+/* 圖片卡：裁切、陰影、pulse 動畫都加在這層（避免蓋掉外層的位移 transform） */
+.slide-card {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-white);
+  transition: box-shadow 0.6s ease;
+}
+.carousel-track {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.carousel-track.is-dragging {
+  cursor: grabbing;
+}
+.slide img {
+  -webkit-user-drag: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slide[data-pos="center"] {
+  transform: translateX(0);
+  opacity: 1;
+  z-index: 2;
+}
+.slide[data-pos="right"] {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 1;
+}
+.slide[data-pos="left"] {
+  transform: translateX(-100%);
+  opacity: 1;
+  z-index: 1;
+}
+.slide[data-pos="far-right"] {
+  transform: translateX(100%);
+  opacity: 0;
+  z-index: 0;
+}
+.slide[data-pos="far-left"] {
+  transform: translateX(-100%);
+  opacity: 0;
+  z-index: 0;
+}
+
+/* 手機：箭頭浮在圖上（48px） */
+.carousel-row .arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  background: none;
+}
+.carousel-row .arrow::before {
+  content: "";
+  position: absolute;
+  inset: 0 -8.33% -18.75% 0;
+  background: no-repeat center / 100% 100%;
+}
+.carousel-row .arrow-prev {
+  left: 0;
+}
+.carousel-row .arrow-next {
+  right: 0;
+}
+.carousel-row .arrow-prev::before {
+  background-image: url("../assets/icons/arrow/prev-m.svg");
+}
+.carousel-row .arrow-next::before {
+  background-image: url("../assets/icons/arrow/next-m.svg");
+}
+.carousel-row .arrow-prev:hover::before {
+  background-image: url("../assets/icons/arrow/prev-m-hover.svg");
+  inset: 0;
+}
+.carousel-row .arrow-next:hover::before {
+  background-image: url("../assets/icons/arrow/next-m-hover.svg");
+  inset: 0;
+}
+
+/* 輪播點 */
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+/* 平板 / 桌機：三張並排，中間放大 */
+@media (min-width: 768px) {
+  .carousel-section {
+    padding: 24px 40px;
+  }
+  .carousel-row .arrow {
+    position: relative;
+    top: auto;
+    width: 32px;
+    height: 32px;
+    margin-top: 0;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+  .carousel-row .arrow::before {
+    display: none;
+  }
+  .carousel-row .arrow-prev {
+    background-image: url("../assets/icons/arrow/prev.svg");
+  }
+  .carousel-row .arrow-next {
+    background-image: url("../assets/icons/arrow/next.svg");
+  }
+  .carousel-row .arrow-prev:hover {
+    background-image: url("../assets/icons/arrow/prev-hover.svg");
+  }
+  .carousel-row .arrow-next:hover {
+    background-image: url("../assets/icons/arrow/next-hover.svg");
+  }
+
+  .carousel-track {
+    aspect-ratio: 928 / 270;
+    overflow: visible;
+  }
+  .slide {
+    top: 50%;
+    height: auto;
+    aspect-ratio: 160 / 90;
+    width: 32.19%;
+    transform: translateY(-50%);
+    transition:
+      left 0.6s ease,
+      width 0.6s ease,
+      opacity 0.6s ease;
+  }
+  .slide[data-pos="center"] {
+    left: 24.25%;
+    width: 51.5%;
+    transform: translateY(-50%);
+  }
+  /* hover 正中間圖片放大 5% */
+  .slide {
+    transition:
+      left 0.6s ease,
+      width 0.6s ease,
+      opacity 0.6s ease,
+      transform 0.3s ease;
+  }
+  /* 中間圖：區塊陰影；左右圖：半透明 */
+  .slide[data-pos="center"] .slide-card {
+    box-shadow: var(--shadow-block);
+  }
+  .slide[data-pos="left"],
+  .slide[data-pos="right"] {
+    opacity: 0.7;
+  }
+  .slide[data-pos="center"]:hover {
+    transform: translateY(-50%) scale(1.05);
+  }
+  .slide[data-pos="left"] {
+    left: 0;
+    transform: translateY(-50%);
+  }
+  .slide[data-pos="right"] {
+    left: 67.81%;
+    transform: translateY(-50%);
+  }
+  .slide[data-pos="far-left"] {
+    left: 24.25%;
+    width: 51.5%;
+    transform: translateY(-50%);
+    opacity: 0;
+  }
+  .slide[data-pos="far-right"] {
+    left: 24.25%;
+    width: 51.5%;
+    transform: translateY(-50%);
+    opacity: 0;
+  }
+
+  .carousel-dots {
+    gap: 16px;
+    padding: 16px 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .carousel-section {
+    padding: 24px 100px;
+  }
+}
