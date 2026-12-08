@@ -34,7 +34,7 @@
   color: var(--color-gray-1);
   cursor: pointer;
 }
-.menu-btn svg { width: 24px; height: 24px; }
+.menu-btn img { width: 27.5px; height: 19px; }
 
 .mobile-menu {
   display: none;
@@ -119,7 +119,7 @@
     padding: 10px 40px;
   }
   .menu-btn, .mobile-menu, .mobile-menu.is-open { display: none; }
-  .site-nav { display: flex; align-items: flex-end; width: 630px; height: 22px; }
+  .site-nav { display: flex; flex: 1; align-items: flex-end; height: 22px; }
   .site-nav a {
     display: flex;
     align-items: flex-end;
@@ -133,7 +133,6 @@
     letter-spacing: 0.96px;
     white-space: nowrap;
   }
-  .site-nav a:first-child { border-left-color: transparent; }
-  .site-nav a:hover { color: var(--color-primary); }
+  .site-nav a:hover { color: var(--color-primary); border-left-color: var(--color-primary); }
   .site-login { display: inline-flex; margin-left: auto; }
 }
