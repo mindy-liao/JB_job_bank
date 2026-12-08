@@ -24,7 +24,7 @@ function cardHTML(j) {
     </div>
     <ul class="job-card__info">
       <li><img src="${ICON}sack-dollar.svg" alt="" /><span>${j.salary}</span></li>
-      <li><img src="${ICON}location-dot.svg" alt="" /><span>${esc(j.place)}</span></li>
+      <li><img src="${ICON}location-dot.svg" alt="" /><span>${esc(j.address)}</span></li>
     </ul>
     <p class="job-card__desc">${esc(j.desc)}</p>
     <div class="job-card__tags">${j.shifts.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
@@ -49,13 +49,14 @@ let results = [];   // 目前搜尋條件的結果
 // 依目前表單內容篩選（只在按「找工作」時呼叫）
 function search() {
   const kw = form.keyword.value.trim().toLowerCase();
-  const loc = form.location.value;
-  const time = form.time.value;
+  // 地區、時段可多選（隱藏欄位以逗號分隔）；「全部…」代表不限
+  const locs = form.location.value.split(",").filter((v) => v !== "全部地區");
+  const times = form.time.value.split(",").filter((v) => v !== "全部時段");
   results = allJobs.filter(
     (j) =>
       (!kw || (j.title + j.desc + j.place).toLowerCase().includes(kw)) &&
-      (loc === "全部地區" || j.cities.includes(loc)) &&
-      (time === "全部時段" || j.shifts.includes(time))
+      (!locs.length || locs.some((c) => j.cities.includes(c))) &&
+      (!times.length || times.some((t) => j.shifts.includes(t)))
   );
   render();
 }
@@ -125,7 +126,10 @@ function renderPager(el, page) {
 listEl.addEventListener("click", (e) => {
   const btn = e.target.closest(".page-btn, .page-ctl");
   if (!btn || btn.disabled || !btn.dataset.page) return;
-  const group = addPage(Number(btn.dataset.page));
+  // 跳頁時把中間還沒載入的頁一起接上，列表維持 1、2、3… 連續，再捲到目標頁
+  const target = Number(btn.dataset.page);
+  for (let n = 1; n < target; n++) addPage(n);
+  const group = addPage(target);
   const top = group.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 70;
   window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
 });

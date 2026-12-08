@@ -10,6 +10,11 @@
     const value = sel.querySelector(".select-value");
     const input = sel.querySelector("input[type=hidden]");
     const menu = sel.querySelector(".select-menu");
+    // data-multiple：多選（選項前有勾選框，點選不關閉選單；第一項「全部…」代表不限）
+    const multi = sel.hasAttribute("data-multiple");
+    const allText = searchOptions[key][0];
+    const picked = new Set();
+    if (multi) menu.setAttribute("aria-multiselectable", "true");
 
     // 手機底部彈出的標題
     const title = document.createElement("li");
@@ -26,16 +31,30 @@
       li.tabIndex = -1;
       li.textContent = text;
       if (i === 0) li.setAttribute("aria-selected", "true");
-      li.addEventListener("click", () => choose(text, li));
+      li.addEventListener("click", () => (multi ? toggle(text) : choose(text, li)));
       li.addEventListener("keydown", e => {
         const opts = [...menu.querySelectorAll(".select-option")];
         const idx = opts.indexOf(li);
         if (e.key === "ArrowDown") { e.preventDefault(); (opts[idx + 1] || opts[0]).focus(); }
         if (e.key === "ArrowUp") { e.preventDefault(); (opts[idx - 1] || opts[opts.length - 1]).focus(); }
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(text, li); }
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); multi ? toggle(text) : choose(text, li); }
       });
       menu.append(li);
     });
+
+    // 多選：點「全部…」清空；點其他項目切換勾選；都沒勾就視為「全部」
+    function toggle(text) {
+      if (text === allText) picked.clear();
+      else if (picked.has(text)) picked.delete(text);
+      else picked.add(text);
+      const list = [...picked];
+      value.textContent = list.length === 0 ? allText : list.length === 1 ? list[0] : `${list[0]} +${list.length - 1}`;
+      input.value = list.length ? list.join(",") : allText;
+      menu.querySelectorAll(".select-option").forEach(o => {
+        const on = o.textContent === allText ? list.length === 0 : picked.has(o.textContent);
+        o.setAttribute("aria-selected", String(on));
+      });
+    }
 
     function choose(text, li) {
       value.textContent = text;

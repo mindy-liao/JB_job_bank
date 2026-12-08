@@ -416,3 +416,27 @@ body.select-open .search-bar { z-index: 320; } /* 讓底部彈出選單蓋過遮
 /* 每一頁底下各自的頁碼（換頁是接在下面繼續滾） */
 .job-group > .pagination { padding: 8px 0; }
 .job-group:last-child > .pagination { padding-bottom: 16px; }
+
+/* 多選下拉：選項前的勾選框 */
+.select-menu[aria-multiselectable] .select-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.select-menu[aria-multiselectable] .select-option::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border: 1px solid var(--color-gray-2);
+  border-radius: 4px;
+}
+.select-menu[aria-multiselectable] .select-option[aria-selected="true"]::before {
+  background: var(--color-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  border-color: var(--color-primary);
+}
+/* 多選時文字不因勾選而變色或加粗（勾選框已表示選取） */
+.select-menu[aria-multiselectable] .select-option[aria-selected="true"] { color: var(--color-gray-1); font-weight: 400; }
+.select-menu[aria-multiselectable] .select-option[aria-selected="true"]:hover,
+.select-menu[aria-multiselectable] .select-option[aria-selected="true"]:focus-visible { color: var(--color-white); }
