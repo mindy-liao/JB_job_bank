@@ -96,10 +96,10 @@ body[data-auth="staff"] .only-guest { display: none !important; }
   object-fit: cover;
 }
 
-/* 手機：頭貼 48px */
+/* 手機：頭貼 40px */
 @media (max-width: 767px) {
-  .hd-member__btn { width: 48px; height: 48px; padding: 0; }
-  .hd-member__avatar { width: 48px; height: 48px; }
+  .hd-member__btn { width: 40px; height: 40px; padding: 0; }
+  .hd-member__avatar { width: 40px; height: 40px; }
 }
 
 /* 下拉箭頭 12x7：預設灰、hover/展開為藍且向上、鎖定為淺灰 */
@@ -243,6 +243,8 @@ body[data-auth="staff"] .only-guest { display: none !important; }
 .drawer-overlay {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   z-index: 490;
   background: rgba(0, 0, 0, 0.5);
 }
@@ -251,9 +253,10 @@ body[data-auth="staff"] .only-guest { display: none !important; }
 .drawer {
   position: fixed;
   top: 0;
-  bottom: 0;
   left: 0;
   z-index: 500;
+  height: 100vh;
+  height: 100dvh; /* 手機網址列伸縮時仍滿版 */
   display: flex;
   flex-direction: column;
   width: 300px;

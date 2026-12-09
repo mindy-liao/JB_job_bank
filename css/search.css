@@ -23,17 +23,31 @@
   display: flex;
   background: var(--color-white);
   border-radius: 50px;
-  padding: 8px 0;
 }
 .search-keyword-row {
   display: flex;
   align-items: center;
   gap: 8px;
   background: var(--color-white);
-  border-radius: 50px;
-  padding: 8px 12px;
+  border-radius: 127px;
+  padding: 4px 6px;
 }
-.search-keyword-row .btn-search { height: 40px; min-width: 80px; padding: 10px 21px; font-size: 14px; }
+/* 手機：關鍵字無前置圖示，搜尋鈕為 32px 黃色圓形放大鏡 */
+.search-keyword-row .field-keyword { padding: 0 8px; }
+.search-keyword-row .field-keyword > img { display: none; }
+.search-keyword-row .btn-search {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  border-radius: 50px;
+  font-size: 0;
+  background: var(--color-yellow-1) url("../assets/icons/ui/search-btn.svg") center / 20px 20px no-repeat;
+}
+.search-keyword-row .btn-search:hover,
+.search-keyword-row .btn-search:active {
+  background: var(--color-yellow-press) url("../assets/icons/ui/search-btn.svg") center / 20px 20px no-repeat;
+}
 
 .field {
   position: relative;
@@ -197,7 +211,14 @@ body.select-open { overflow: hidden; }
   .field-keyword { order: 1; flex: 1; border-right: 1px solid var(--color-divider); }
   .field-location { order: 2; flex: 0 0 160px; min-width: 160px; }
   .field-time { order: 3; flex: 0 0 160px; min-width: 160px; }
-  .search-keyword-row .btn-search { order: 4; height: 45px; min-width: 96px; padding: 10px 16px; font-size: 16px; }
+  .search-keyword-row .field-keyword { padding: 8px 12px; }
+  .search-keyword-row .field-keyword > img { display: block; }
+  .search-keyword-row .btn-search {
+    order: 4; width: auto; height: 45px; min-width: 96px; padding: 10px 16px; font-size: 16px;
+    border-radius: 50px; background: var(--color-yellow-1);
+  }
+  .search-keyword-row .btn-search:hover,
+  .search-keyword-row .btn-search:active { background: var(--color-yellow-press); }
   .hot-keywords {
     display: flex;
     align-items: center;
