@@ -1,22 +1,132 @@
-<!-- 共用頁首：導覽列 + 手機選單（樣式 css/layout.css、行為 js/include.js） -->
+<!-- 共用頁首：導覽列 + 手機側邊選單 + 提示條 + 預覽狀態面板
+     樣式 css/header.css、行為 js/header.js（登入狀態：guest 登入前／member 已登入未面談／staff 已登入已面談） -->
 <header class="site-header" id="site-header">
-  <div class="site-header__inner">
-    <a class="site-logo" href="index.html" aria-label="傑報人力銀行">
-      <img class="site-logo__mark" src="assets/icons/list/logo-mark.svg" alt="" />
-      <img class="site-logo__text" src="assets/icons/list/logo-text.svg" alt="傑報人力銀行" />
+  <div class="hd-bar">
+    <!-- 平板、手機：漢堡選單 -->
+    <button class="hd-burger" id="hd-burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="drawer">
+      <img src="assets/icons/header/bars.svg" alt="" />
+    </button>
+
+    <a class="hd-logo" href="index.html" aria-label="傑報人力銀行">
+      <img class="hd-logo__mark hd-logo__mark--wide" src="assets/icons/header/logo-mark-1200.svg" alt="" />
+      <img class="hd-logo__text hd-logo__text--wide" src="assets/icons/header/logo-text-1200.svg" alt="傑報人力銀行" />
+      <img class="hd-logo__mark hd-logo__mark--narrow" src="assets/icons/header/logo-mark-375.svg" alt="" />
+      <img class="hd-logo__text hd-logo__text--narrow" src="assets/icons/header/logo-text-375.svg" alt="傑報人力銀行" />
     </a>
-    <nav class="site-nav" aria-label="主選單">
-      <a href="jobs.html">找工作</a>
-      <a href="#">新手/員工須知</a>
+
+    <!-- 桌機選單 -->
+    <nav class="hd-nav" aria-label="主選單">
+      <ul class="hd-nav__list">
+        <li><a class="nav-li" href="jobs.html">找工作</a></li>
+        <li><a class="nav-li" href="#">新手/員工須知</a></li>
+        <!-- 員工專區：需線下面談後開放 -->
+        <li class="hd-has-menu only-user" data-gate="staff" data-gate-title="員工專區尚未開放" data-gate-msg="需經過線下面談後才會開放">
+          <button class="nav-li nav-li--menu" type="button" aria-haspopup="true" aria-expanded="false">
+            員工專區<span class="nav-li__chev" aria-hidden="true"></span>
+          </button>
+          <ul class="hd-menu" role="menu">
+            <li role="none"><a role="menuitem" href="#">薪資查詢</a></li>
+            <li role="none"><a role="menuitem" href="#">員工公告</a></li>
+          </ul>
+        </li>
+        <!-- 我要報班：需完成履歷後開放 -->
+        <li class="hd-has-menu only-user" data-gate="staff" data-gate-title="我要報班尚未開放" data-gate-msg="請先完成履歷與面談後再使用">
+          <button class="nav-li nav-li--menu" type="button" aria-haspopup="true" aria-expanded="false">
+            我要報班<span class="nav-li__chev" aria-hidden="true"></span>
+          </button>
+          <ul class="hd-menu" role="menu">
+            <li role="none"><a role="menuitem" href="#">報班查詢</a></li>
+            <li role="none"><a role="menuitem" href="#">我的行事曆</a></li>
+            <li role="none"><a role="menuitem" href="#">報班紀錄</a></li>
+          </ul>
+        </li>
+      </ul>
     </nav>
-    <button class="login-btn site-login" type="button">登入/註冊</button>
-    <button class="menu-btn" id="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="mobile-menu">
-      <img src="assets/icons/ui/menu.svg" alt="" />
+
+    <!-- 右側：登入前＝登入/註冊；已登入＝會員管理（桌機顯示姓名、平板手機顯示頭貼） -->
+    <div class="hd-user">
+      <a class="hd-login only-guest" href="#" id="hd-login">
+        <span class="hd-login__icon" aria-hidden="true"></span>
+        <span class="hd-login__text">登入/註冊</span>
+      </a>
+      <div class="hd-has-menu hd-member only-user">
+        <button class="hd-member__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="會員管理">
+          <span class="hd-member__name">王小明</span>
+          <span class="nav-li__chev" aria-hidden="true"></span>
+          <img class="hd-member__avatar" src="assets/images/nav/avatar.png" alt="" />
+        </button>
+        <ul class="hd-menu hd-menu--right" role="menu">
+          <li role="none"><a role="menuitem" href="#">帳號管理</a></li>
+          <li role="none"><a role="menuitem" href="#">我的履歷</a></li>
+          <li role="none"><a role="menuitem" href="#">儲存工作</a></li>
+          <li role="none"><a role="menuitem" href="#">應徵紀錄</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 平板、手機：左側滑出選單（Figma：navbar_open） -->
+<div class="drawer-overlay" id="drawer-overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="行動版選單" aria-hidden="true">
+  <div class="drawer__art" aria-hidden="true">
+    <span class="drawer__paw drawer__paw--1"><img src="assets/images/nav/paw-1.svg" alt="" /></span>
+    <span class="drawer__paw drawer__paw--2"><img src="assets/images/nav/paw-2.svg" alt="" /></span>
+    <span class="drawer__paw drawer__paw--3"><img src="assets/images/nav/paw-3.svg" alt="" /></span>
+    <img class="drawer__wave drawer__wave--1" src="assets/images/nav/wave-1.svg" alt="" />
+    <img class="drawer__wave drawer__wave--2" src="assets/images/nav/wave-2.svg" alt="" />
+    <div class="drawer__mascot">
+      <img class="drawer__mascot-outline" src="assets/images/nav/mascot-outline.svg" alt="" />
+      <span class="drawer__mascot-img"><img src="assets/images/nav/mascot.png" alt="" /></span>
+      <span class="drawer__sparks"><img src="assets/images/nav/sparks.svg" alt="" /></span>
+    </div>
+    <img class="drawer__wave drawer__wave--3" src="assets/images/nav/wave-3.svg" alt="" />
+  </div>
+
+  <div class="drawer__top">
+    <button class="drawer__close" id="drawer-close" type="button" aria-label="關閉選單">
+      <img src="assets/icons/header/xmark.svg" alt="" />
     </button>
   </div>
-  <nav class="mobile-menu" id="mobile-menu" aria-label="行動版選單">
-    <a href="jobs.html">找工作</a>
-    <a href="#">新手/員工須知</a>
-    <button class="login-btn" type="button">登入/註冊</button>
-  </nav>
-</header>
+  <ul class="drawer__nav">
+    <li><a class="drawer-li" href="jobs.html">找工作</a></li>
+    <li><a class="drawer-li" href="#">新手/員工須知</a></li>
+    <li class="drawer-has-sub only-user" data-gate="staff" data-gate-title="員工專區尚未開放" data-gate-msg="需經過線下面談後才會開放">
+      <button class="drawer-li" type="button" aria-expanded="false">員工專區<span class="drawer-li__chev" aria-hidden="true"></span></button>
+      <ul class="drawer-sub">
+        <li><a href="#">薪資查詢</a></li>
+        <li><a href="#">員工公告</a></li>
+      </ul>
+    </li>
+    <li class="drawer-has-sub only-user" data-gate="staff" data-gate-title="我要報班尚未開放" data-gate-msg="請先完成履歷與面談後再使用">
+      <button class="drawer-li" type="button" aria-expanded="false">我要報班<span class="drawer-li__chev" aria-hidden="true"></span></button>
+      <ul class="drawer-sub">
+        <li><a href="#">報班查詢</a></li>
+        <li><a href="#">我的行事曆</a></li>
+        <li><a href="#">報班紀錄</a></li>
+      </ul>
+    </li>
+    <li class="drawer__app">
+      <a class="app-card" href="#">
+        <img class="app-card__icon" src="assets/images/nav/app-icon.png" alt="" />
+        <span class="app-card__text"><b>立即下載APP</b><span>更多獎勵等你拿</span></span>
+      </a>
+    </li>
+  </ul>
+</aside>
+
+<!-- 「尚未開放」提示條 -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <strong class="toast__title"></strong>
+  <span class="toast__msg"></span>
+</div>
+
+<!-- 預覽狀態面板（尚未串接後端時，用來切換登入狀態；正式串接後移除） -->
+<div class="state-panel" id="state-panel">
+  <button class="state-panel__toggle" type="button" aria-expanded="true">預覽狀態</button>
+  <div class="state-panel__body">
+    <button type="button" data-auth="guest">登入前</button>
+    <button type="button" data-auth="member">已登入・未面談</button>
+    <button type="button" data-auth="staff">已登入・已面談</button>
+  </div>
+</div>

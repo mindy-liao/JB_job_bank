@@ -213,7 +213,7 @@ body.has-bar { padding-bottom: 78px; }
 
   .d-head {
     position: sticky;
-    top: 70px;
+    top: var(--header-h, 60px);
     z-index: 30;
     padding: 32px 40px;
     border-radius: 16px;
@@ -239,7 +239,6 @@ body.has-bar { padding-bottom: 78px; }
 /* ───────── 桌機 ≥1200：標籤在上、內容在下 ───────── */
 @media (min-width: 1200px) {
   .detail { padding: 16px 32px 8px; }
-  .d-head { top: 60px; }
   .d-row { display: flex; flex-direction: column; gap: 8px; padding: 0 8px; }
   .d-row__label { color: var(--color-gray-2); font-size: 18px; font-weight: 500; letter-spacing: 0.9px; }
   .d-row__value { grid-column: auto; }

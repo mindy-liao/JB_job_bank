@@ -13,34 +13,8 @@
     }
   }
 
-  function bindHeader() {
-    const header = document.getElementById("site-header");
-    if (!header) return;
-    const menuBtn = document.getElementById("menu-btn");
-    const mobileMenu = document.getElementById("mobile-menu");
-
-    // 漢堡選單
-    menuBtn.addEventListener("click", () => {
-      const open = mobileMenu.classList.toggle("is-open");
-      menuBtn.setAttribute("aria-expanded", String(open));
-    });
-
-    // 往下捲 header 隱藏（body.header-hidden 讓頁面上的 sticky 區塊貼到頂端）、往上捲再顯示
-    let lastY = window.scrollY;
-    window.addEventListener("scroll", () => {
-      const y = window.scrollY;
-      if (y < lastY || y <= 120) {
-        header.classList.remove("is-hidden");
-        document.body.classList.remove("header-hidden");
-      } else if (y > lastY) {
-        header.classList.add("is-hidden");
-        document.body.classList.add("header-hidden");
-        mobileMenu.classList.remove("is-open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      }
-      lastY = y;
-    }, { passive: true });
-  }
+  // 頁首行為在 js/header.js（initHeader）
+  const bindHeader = () => window.initHeader && window.initHeader();
 
   window.layoutReady = Promise.all(slots.map(load)).then(bindHeader);
 })();

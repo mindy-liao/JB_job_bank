@@ -1,0 +1,33 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="69.2046" height="69.9064" viewBox="0 0 69.2046 69.9064" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Group 97">
+<g id="Polygon 1">
+<use xlink:href="#stroke0_0_13" fill="#F4CC1D"/>
+<mask id="stroke1_0_13" maskUnits="userSpaceOnUse" x="46.4814" y="-1.77706" width="26.1013" height="43.3614" fill="black">
+<rect fill="white" x="46.4814" y="-1.77706" width="26.1013" height="43.3614"/>
+<use xlink:href="#stroke0_0_13"/>
+</mask>
+<path d="M61.3422 4.05655L52.5639 6.77914C51.6609 7.0592 51.2444 8.33789 51.7055 9.41429L62.4243 34.4355C63.2055 36.2593 65.3404 35.5971 65.199 33.5749L63.2585 5.83111C63.1751 4.63758 62.2452 3.77649 61.3422 4.05655Z" stroke-width="8" stroke="white" mask="url(#stroke1_0_13)"/>
+</g>
+<g id="Polygon 2">
+<use xlink:href="#stroke2_0_13" fill="#F4CC1D"/>
+<mask id="stroke3_0_13" maskUnits="userSpaceOnUse" x="10.7616" y="6.76518" width="43.2287" height="44.3799" fill="black">
+<rect fill="white" x="10.7616" y="6.76518" width="43.2287" height="44.3799"/>
+<use xlink:href="#stroke2_0_13"/>
+</mask>
+<path d="M24.7023 14.9722L19.108 22.2643C18.5325 23.0144 18.9309 24.2989 19.9289 24.9113L43.1292 39.1487C44.8202 40.1864 46.1808 38.4129 44.8975 36.8437L27.2916 15.3143C26.5342 14.3881 25.2777 14.2221 24.7023 14.9722Z" stroke-width="8" stroke="white" mask="url(#stroke3_0_13)"/>
+</g>
+<g id="Polygon 3">
+<use xlink:href="#stroke4_0_13" fill="#F4CC1D"/>
+<mask id="stroke5_0_13" maskUnits="userSpaceOnUse" x="-3.97602" y="41.4241" width="45.7126" height="33.7716" fill="black">
+<rect fill="white" x="-3.97602" y="41.4241" width="45.7126" height="33.7716"/>
+<use xlink:href="#stroke4_0_13"/>
+</mask>
+<path d="M5.64729 49.4051L4.02136 58.4509C3.85411 59.3814 4.79731 60.34 5.96514 60.4264L33.1114 62.4349C35.09 62.5813 35.4855 60.3813 33.6253 59.5756L8.10501 48.5213C7.00713 48.0457 5.81455 48.4746 5.64729 49.4051Z" stroke-width="8" stroke="white" mask="url(#stroke5_0_13)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_13" d="M65.199 33.5749C65.3404 35.5971 63.2055 36.2593 62.4243 34.4355L51.7055 9.41429C51.2444 8.33789 51.6609 7.0592 52.5639 6.77914L61.3422 4.05655C62.2452 3.77649 63.1751 4.63758 63.2585 5.83111L65.199 33.5749Z"/>
+<path id="stroke2_0_13" d="M44.8975 36.8437C46.1808 38.4129 44.8202 40.1864 43.1292 39.1487L19.9289 24.9113C18.9309 24.2989 18.5325 23.0144 19.108 22.2643L24.7023 14.9722C25.2777 14.2221 26.5342 14.3881 27.2916 15.3143L44.8975 36.8437Z"/>
+<path id="stroke4_0_13" d="M33.6253 59.5756C35.4855 60.3813 35.09 62.5813 33.1114 62.4349L5.96514 60.4264C4.79731 60.34 3.85411 59.3814 4.02136 58.4509L5.64729 49.4051C5.81455 48.4746 7.00713 48.0457 8.10501 48.5213L33.6253 59.5756Z"/>
+</defs>
+</svg>

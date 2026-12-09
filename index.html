@@ -17,51 +17,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
   </head>
   <body>
-    <!-- 導覽列 -->
-    <header class="header">
-      <div class="header-inner">
-        <a class="logo" href="#" aria-label="傑報人力銀行">
-          <img
-            class="logo-mark"
-            src="assets/icons/brand/logo-mark.svg"
-            alt=""
-          />
-          <img
-            class="logo-text"
-            src="assets/icons/brand/logo-text.svg"
-            alt="傑報人力銀行"
-          />
-        </a>
-
-        <!-- 桌機選單 -->
-        <nav class="nav" aria-label="主選單">
-          <ul class="nav-list">
-            <li><a class="nav-link" href="jobs.html">找工作</a></li>
-            <li><a class="nav-link" href="#">新手/員工須知</a></li>
-          </ul>
-        </nav>
-        <button class="btn-outline header-login" type="button">
-          登入/註冊
-        </button>
-
-        <!-- 平板、手機：漢堡選單 -->
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-label="開啟選單"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
-          <img src="assets/icons/ui/menu.svg" alt="" />
-        </button>
-      </div>
-
-      <nav class="mobile-menu" id="mobile-menu" aria-label="行動版選單">
-        <a class="nav-link" href="jobs.html">找工作</a>
-        <a class="nav-link" href="#">新手/員工須知</a>
-        <button class="btn-outline" type="button">登入/註冊</button>
-      </nav>
-    </header>
+    <!-- 共用導覽列（partials/header.html） -->
+    <div data-include="partials/header.html"></div>
 
     <main>
       <!-- 關鍵字搜尋區 -->
@@ -280,6 +237,8 @@
       <p class="footer-copy">© 2026 傑報人力資源服務集團版權所有</p>
     </footer>
 
+    <script src="js/header.js"></script>
+    <script src="js/include.js"></script>
     <script src="js/data.js"></script>
     <script src="js/cards.js"></script>
     <script src="js/carousel.js"></script>

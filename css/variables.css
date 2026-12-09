@@ -32,7 +32,6 @@
   /* ── 未建立 Style 的顏色（設計稿直接填色）── */
   --color-hero-bg: #0055d2; /* 搜尋區背景 */
   --color-tag-glass: rgba(255, 255, 255, 0.2); /* 熱門關鍵字標籤底色 */
-  --color-header-shadow: rgba(0, 0, 0, 0.15); /* 導覽列陰影色 */
 
   /* ── 陰影（Effect Styles）── */
   --shadow-card: 0 0 16px rgba(8, 110, 251, 0.5); /* 卡片陰影 */
@@ -42,7 +41,9 @@
   --shadow-btn-hover:
     7px 7px 20px rgba(204, 207, 210, 0.5),
     3px 3px 10px rgba(204, 207, 210, 0.25); /* Hover主色按鈕 */
-  --shadow-header: 0 3px 4px var(--color-header-shadow); /* 導覽列（無 Style） */
+  --shadow-header: 0 2px 8px rgba(0, 64, 152, 0.3); /* header陰影 */
+  --shadow-drawer: 2px 0 8px rgba(0, 64, 152, 0.3); /* 側邊選單陰影 */
+  --shadow-app-card: 0 0 8px rgba(0, 64, 152, 0.5); /* 下載 APP 卡片 */
 
   /* ── 圓角 ── */
   --radius-card: 12px;

@@ -22,7 +22,7 @@ img { display: block; }
 /* ───────── 搜尋欄 ───────── */
 .search-bar {
   position: sticky;
-  top: 70px;
+  top: var(--header-h, 56px);
   z-index: 40;
   background: var(--color-blue-3);
   border-bottom: 1px solid var(--color-divider);
@@ -272,7 +272,6 @@ body.header-hidden .search-bar { top: 0; }
 
 /* ───────── 桌機 ≥1200 ───────── */
 @media (min-width: 1200px) {
-  .search-bar { top: 60px; }
   body.header-hidden .search-bar { top: 0; }
 
   .search-bar__inner { flex-direction: row; align-items: center; gap: 16px; padding: 16px 32px; }
