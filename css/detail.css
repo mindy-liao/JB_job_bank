@@ -78,6 +78,14 @@ button { font-family: inherit; }
 .d-icon-btn { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; background: none; border: 0; cursor: pointer; }
 .d-icon-btn img { width: 24px; height: 24px; }
 
+/* 儲存 / 分享圖示：default / hover / active 依 Figma component（24px 版；有文字外框按鈕用 20px 版） */
+.ico { display: block; flex: none; width: 24px; height: 24px; background: center / contain no-repeat; }
+.ico-save { background-image: url("../assets/icons/list/sv-star-24.svg"); }
+.ico-share { background-image: url("../assets/icons/list/sv-link-24.svg"); }
+[data-save]:hover .ico-save { background-image: url("../assets/icons/list/sv-star-hover-24.svg"); }
+[data-save].is-saved .ico-save { background-image: url("../assets/icons/list/sv-star-active-24.svg"); }
+[data-share]:hover .ico-share { background-image: url("../assets/icons/list/sv-link-hover-24.svg"); }
+
 /* 桌機/平板的按鈕列（手機改用底部固定列） */
 .d-head__top { display: block; }
 .d-actions { display: none; }
@@ -106,12 +114,16 @@ button { font-family: inherit; }
 .d-btn--apply { padding: 10px 16px; min-width: 96px; border: 0; background: var(--color-blue-1); color: #fff; }
 .d-btn--apply:hover { background: var(--color-primary); }
 .d-btn img { flex: none; }
-.d-btn--save img { width: 20px; height: 19px; }
-.d-btn--share img { width: 20px; height: 15px; }
+.d-btn--save .ico { width: 20px; height: 19px; background-image: url("../assets/icons/list/sv-star-20.svg"); }
+.d-btn--share .ico { width: 20px; height: 15px; background-image: url("../assets/icons/list/sv-link-20.svg"); }
+.d-btn--save:hover .ico { background-image: url("../assets/icons/list/sv-star-hover-20.svg"); }
+.d-btn--share:hover .ico { background-image: url("../assets/icons/list/sv-link-hover-20.svg"); }
+.d-btn--save.is-saved:hover .ico, .d-btn--save.is-saved .ico { background-image: url("../assets/icons/list/sv-star-active-20.svg"); }
 .d-btn--line img { width: 20px; height: 18.555px; }
 .d-btn--apply img { width: 24px; height: 24px; }
-.d-btn.is-saved { color: var(--color-blue-1); border-color: var(--color-blue-1); }
-.d-btn.is-saved img, .d-icon-btn.is-saved img { filter: invert(33%) sepia(98%) saturate(2800%) hue-rotate(205deg); }
+.d-btn--save:hover { background: #fff; border-color: var(--color-yellow-1); color: var(--color-yellow-1); }
+.d-btn--share:hover { background: #fff; border-color: var(--color-blue-1); color: var(--color-blue-1); }
+.d-btn--save.is-saved, .d-btn--save.is-saved:hover { background: var(--color-yellow-1); border-color: var(--color-yellow-1); color: #fff; }
 
 /* ───────── 工作資訊（手機/平板：左標籤右內容；桌機：標籤在上）───────── */
 .d-info { display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px; }
@@ -183,27 +195,11 @@ button { font-family: inherit; }
 }
 .d-bar__btn img { width: 24px; height: 24px; }
 .d-bar__btn--line { color: var(--color-line); }
-.d-bar__btn.is-saved { color: var(--color-blue-1); }
-.d-bar__btn.is-saved img { filter: invert(33%) sepia(98%) saturate(2800%) hue-rotate(205deg); }
+.d-bar__btn[data-save]:hover, .d-bar__btn.is-saved { color: var(--color-yellow-1); }
+.d-bar__btn[data-share]:hover { color: var(--color-blue-1); }
 .d-bar .d-btn--apply { flex: 1 1 0; }
 body.has-bar { padding-bottom: 78px; }
 
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 96px;
-  z-index: 80;
-  padding: 10px 16px;
-  background: rgba(51, 51, 51, 0.92);
-  border-radius: 8px;
-  color: #fff;
-  font-size: 14px;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, 8px);
-  transition: opacity 0.2s, transform 0.2s;
-}
-.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ───────── 平板 ≥768：圓角卡片 + 抬頭按鈕列 ───────── */
 @media (min-width: 768px) {

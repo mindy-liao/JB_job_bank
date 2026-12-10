@@ -6,17 +6,12 @@
 const ICON = "assets/icons/list/";
 const detailEl = document.getElementById("detail");
 const barEl = document.getElementById("d-bar");
-const toastEl = document.getElementById("toast");
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const has = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v && String(v).trim()));
 
-function toast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.add("is-show");
-  clearTimeout(toast.t);
-  toast.t = setTimeout(() => toastEl.classList.remove("is-show"), 1800);
-}
+// 提示條沿用 header 的 #toast（js/header.js 提供 window.showToast）
+const toast = (msg) => window.showToast?.(msg);
 
 // 薪資待遇文字：時薪200~315
 const payText = (j) => (j.salaryFrom === j.salaryTo ? `時薪${j.salaryFrom}` : `時薪${j.salaryFrom}~${j.salaryTo}`);
@@ -32,8 +27,8 @@ function headHTML(j) {
     <div class="d-head__top">
       <h1 class="d-head__title">${esc(j.title)}</h1>
       <div class="d-actions">
-        <button class="d-btn d-btn--save" type="button" data-save><img src="${ICON}star.svg" alt="" />儲存</button>
-        <button class="d-btn d-btn--share" type="button" data-share><img src="${ICON}share.svg" alt="" />分享</button>
+        <button class="d-btn d-btn--save" type="button" data-save><i class="ico ico-save"></i>儲存</button>
+        <button class="d-btn d-btn--share" type="button" data-share><i class="ico ico-share"></i>分享</button>
         <a class="d-btn d-btn--line" href="${esc(j.lineUrl)}" target="_blank" rel="noopener"><img src="${ICON}line-green.svg" alt="" />詢問官方</a>
         <a class="d-btn d-btn--apply" href="${esc(j.sourceUrl)}" target="_blank" rel="noopener"><img src="${ICON}envelope.svg" alt="" />我要應徵</a>
       </div>
@@ -46,8 +41,8 @@ function headHTML(j) {
     <div class="d-head__foot">
       <span class="d-head__date">${esc(j.date)} 更新</span>
       <div class="d-head__mini">
-        <button class="d-icon-btn" type="button" data-save aria-label="儲存職缺"><img src="${ICON}star-m.svg" alt="" /></button>
-        <button class="d-icon-btn" type="button" data-share aria-label="分享"><img src="${ICON}share-m.svg" alt="" /></button>
+        <button class="d-icon-btn" type="button" data-save aria-label="儲存職缺"><i class="ico ico-save"></i></button>
+        <button class="d-icon-btn" type="button" data-share aria-label="分享"><i class="ico ico-share"></i></button>
       </div>
     </div>
   </section>`;
@@ -116,8 +111,8 @@ function mainHTML(j) {
 
 function barHTML(j) {
   return `
-    <button class="d-bar__btn" type="button" data-share><img src="${ICON}share-m.svg" alt="" />分享</button>
-    <button class="d-bar__btn" type="button" data-save><img src="${ICON}star-m.svg" alt="" />儲存</button>
+    <button class="d-bar__btn" type="button" data-share><i class="ico ico-share"></i>分享</button>
+    <button class="d-bar__btn" type="button" data-save><i class="ico ico-save"></i>儲存</button>
     <a class="d-bar__btn d-bar__btn--line" href="${esc(j.lineUrl)}" target="_blank" rel="noopener"><img src="${ICON}line-green.svg" alt="" />詢問</a>
     <a class="d-btn d-btn--apply" href="${esc(j.sourceUrl)}" target="_blank" rel="noopener"><img src="${ICON}envelope.svg" alt="" />我要應徵</a>`;
 }
@@ -135,7 +130,7 @@ document.addEventListener("click", async (e) => {
   const save = e.target.closest("[data-save]");
   if (save) {
     const on = !save.classList.contains("is-saved");
-    document.querySelectorAll("[data-save]").forEach((b) => b.classList.toggle("is-saved", on));
+    document.querySelectorAll("[data-save]").forEach((b) => { b.classList.toggle("is-saved", on); b.setAttribute("aria-pressed", on); });
     toast(on ? "已儲存職缺" : "已取消儲存");
     return;
   }

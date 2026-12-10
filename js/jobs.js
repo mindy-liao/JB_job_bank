@@ -31,7 +31,8 @@ function cardHTML(j) {
     <div class="job-card__foot">
       <a class="agent" href="#"><img class="agent__avatar" src="assets/images/avatar/a${j.avatar}.png" alt="" />LINE 聯絡專員</a>
       <div class="job-card__actions">
-        <button class="btn-save" type="button" aria-label="儲存職缺"><img src="${ICON}star-m.svg" alt="" /><span class="lbl">儲存</span></button>
+        <button class="btn-save" type="button" aria-label="儲存職缺"><i class="ico"></i><span class="lbl">儲存</span></button>
+        <button class="btn-share" type="button" aria-label="分享職缺" data-url="${esc(j.url)}"><i class="ico"></i><span class="lbl">分享</span></button>
         <a class="btn-apply" href="${esc(j.url)}"><img src="${ICON}envelope.svg" alt="" />我要應徵</a>
       </div>
     </div>
@@ -148,12 +149,24 @@ document.addEventListener("click", (e) => {
   document.activeElement?.blur?.();
 });
 
-// 儲存職缺
-listEl.addEventListener("click", (e) => {
-  const btn = e.target.closest(".btn-save");
-  if (!btn) return;
-  const on = btn.classList.toggle("is-saved");
-  btn.querySelector("img").src = ICON + (on ? "star.svg" : "star-m.svg");
+// 儲存職缺、分享（複製該職缺連結）
+listEl.addEventListener("click", async (e) => {
+  const save = e.target.closest(".btn-save");
+  if (save) {
+    const on = save.classList.toggle("is-saved");
+    save.setAttribute("aria-pressed", on);
+    window.showToast?.(on ? "已儲存職缺" : "已取消儲存");
+    return;
+  }
+  const share = e.target.closest(".btn-share");
+  if (share) {
+    try {
+      await navigator.clipboard.writeText(new URL(share.dataset.url, location.href).href);
+      window.showToast?.("已複製職缺連結");
+    } catch {
+      window.showToast?.("無法複製，請手動複製網址");
+    }
+  }
 });
 
 // 捲過一屏顯示 top 按鈕

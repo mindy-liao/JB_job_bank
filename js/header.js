@@ -39,6 +39,7 @@ window.initHeader = function () {
       setTimeout(() => (toast.hidden = true), 250);
     }, 2500);
   }
+  window.showToast = showToast; // 其他頁面（例如找工作列表）也可使用
 
   /* ── 下拉選單（桌機 hover 由 CSS 處理，這裡負責點擊展開與鎖定提示）── */
   const menus = [...header.querySelectorAll(".hd-has-menu")];
