@@ -5,7 +5,7 @@
 
   async function load(slot) {
     try {
-      const res = await fetch(slot.dataset.include);
+      const res = await fetch(slot.dataset.include, { cache: "no-store" }); // 不吃瀏覽器快取，改了 partial 立即生效
       if (!res.ok) throw new Error(res.status);
       slot.outerHTML = await res.text();
     } catch (err) {

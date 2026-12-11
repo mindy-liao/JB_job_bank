@@ -1,5 +1,6 @@
 /* ===== 共用版型：頁首（見 header.css）與頁尾 ===== */
 @import url("header.css");
+@import url("login.css");
 
 /* ───────── 頁尾 ───────── */
 .site-footer { background: var(--color-primary); color: #fff; }

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>傑報人力銀行｜會員登入</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <!-- 共用頁首（partials/header.html） -->
+    <div data-include="partials/header.html"></div>
+
+<!-- 會員登入頁（Figma：會員登入｜1200 px・左圖右表單；手機版隱藏左側插圖）
+     點頁首「登入/註冊」跳轉到此頁；按「登入」後切換為已登入・已面談並回首頁 -->
+<main class="login-page">
+  <div class="login-page__card">
+    <!-- 左：品牌插畫與吉祥物（手機隱藏） -->
+    <section class="login-brand" aria-hidden="true">
+      <img class="login-brand__blob login-brand__blob--blue" src="assets/images/login/blob-blue.svg" alt="" />
+      <img class="login-brand__blob login-brand__blob--yellow" src="assets/images/login/blob-yellow.svg" alt="" />
+      <p class="login-brand__slogan">好工作，從這裡開始</p>
+      <div class="login-brand__scene">
+        <img class="ls ls--shadow" src="assets/images/login/shadow.svg" alt="" />
+        <img class="ls ls--dot-blue" src="assets/images/login/dot-lightblue.svg" alt="" />
+        <img class="ls ls--star-white-sm" src="assets/images/login/star-white-sm.svg" alt="" />
+        <img class="ls ls--dot-gold" src="assets/images/login/dot-gold.svg" alt="" />
+        <img class="ls ls--star-blue" src="assets/images/login/star-blue.svg" alt="" />
+        <img class="ls ls--star-white-lg" src="assets/images/login/star-white-lg.svg" alt="" />
+        <img class="ls ls--star-yellow" src="assets/images/login/star-yellow.svg" alt="" />
+        <img class="ls ls--mascot" src="assets/images/login/mascot-wave.png" alt="" />
+        <span class="ls ls--bubble"><span>嗨，歡迎回來！</span></span>
+      </div>
+    </section>
+
+    <!-- 右：登入表單 -->
+    <section class="login-form-card">
+      <div class="login-head">
+        <h2 class="login-head__title" id="login-title">會員登入</h2>
+        <p class="login-head__sub">歡迎回來！登入後繼續找工作。</p>
+      </div>
+
+      <form class="login-form" id="login-form" novalidate>
+        <div class="login-fields">
+          <div class="login-field">
+            <div class="login-field__label">
+              <label for="login-account">帳號</label>
+              <p class="login-field__hint">2025/11/17 前註冊：用<b>手機號碼</b>；新會員：用<b>電子郵件</b>。</p>
+            </div>
+            <div class="login-input">
+              <img src="assets/icons/login/user.svg" alt="" width="20" height="20" />
+              <input id="login-account" type="text" autocomplete="username" placeholder="請輸入手機號碼或電子郵件" />
+            </div>
+          </div>
+
+          <div class="login-field">
+            <div class="login-field__row">
+              <label for="login-password">密碼</label>
+              <button class="login-forgot" id="login-forgot" type="button">忘記密碼</button>
+            </div>
+            <div class="login-input login-input--pw">
+              <img src="assets/icons/login/lock.svg" alt="" width="20" height="20" />
+              <input id="login-password" type="password" autocomplete="current-password" placeholder="請輸入密碼" />
+              <button class="login-eye" id="login-eye" type="button" aria-label="顯示密碼" aria-pressed="false">
+                <span class="login-eye__icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="login-actions">
+          <button class="login-btn" type="submit">登入</button>
+          <div class="login-or"><span>其他登入方式</span></div>
+          <button class="login-line" id="login-line" type="button">
+            <img src="assets/icons/login/line.svg" alt="" width="20" height="20" />使用 LINE 帳號登入
+          </button>
+        </div>
+      </form>
+
+      <div class="login-signup">
+        <span>還沒有帳號？</span>
+        <button class="login-signup__btn" id="login-signup" type="button">
+          立即註冊<span class="login-signup__arrow" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+  </div>
+</main>
+
+    <script src="js/login.js"></script>
+
+    <script src="js/header.js"></script>
+    <script src="js/include.js"></script>
+  </body>
+</html>

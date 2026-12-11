@@ -125,9 +125,6 @@ window.initHeader = function () {
   toggle.addEventListener("click", () => setMin(!panel.classList.contains("is-min")));
   setMin(store.get(PANEL_KEY) === "1");
 
-  // 登入/註冊目前沒有登入頁，先不跳轉
-  document.getElementById("hd-login").addEventListener("click", e => e.preventDefault());
-
   /* ── 導覽列捲動行為：首頁固定；有 <body data-header-hide> 的頁面（找工作、職缺詳細）
      往下捲隱藏、往上捲再顯示（body.header-hidden 讓頁面上的 sticky 區塊貼到頂端）── */
   if (body.hasAttribute("data-header-hide")) {
