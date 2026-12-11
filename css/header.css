@@ -162,7 +162,7 @@ body[data-auth="staff"] .only-guest {
     no-repeat;
 }
 
-/* 下拉選單（沿用搜尋下拉樣式：160 寬、圓角 8、區塊陰影；選項 hover 黃底白字） */
+/* 下拉選單（Figma「下拉選單-員工專區 / 帳號管理」：160 寬、黃底、圓角 8、內距 8；選項以白線分隔，hover 藍底白字） */
 .hd-has-menu {
   position: relative;
 }
@@ -174,10 +174,10 @@ body[data-auth="staff"] .only-guest {
   display: none;
   width: 160px;
   margin-top: 4px;
-  padding: 8px 0;
-  background: var(--color-white);
+  padding: 8px;
+  background: var(--color-yellow-1);
   border-radius: 8px;
-  box-shadow: var(--shadow-block);
+  border: 1px solid var(--color-white);
 }
 .hd-menu::before {
   /* 補滑鼠移動時的空隙，避免選單消失 */
@@ -193,14 +193,18 @@ body[data-auth="staff"] .only-guest {
 .hd-menu a {
   display: block;
   padding: 8px 0 8px 16px;
-  color: var(--color-gray-1);
+  border-bottom: 1px solid var(--color-white);
+  color: var(--color-black);
   font-size: 14px;
   white-space: nowrap;
 }
+.hd-menu li:last-child a { border-bottom-color: transparent; }
 .hd-menu a:hover,
 .hd-menu a:focus-visible {
   outline: 0;
-  background: var(--color-yellow-1);
+  border-bottom-color: transparent;
+  border-radius: 4px;
+  background: var(--color-blue-1);
   color: var(--color-white);
 }
 
