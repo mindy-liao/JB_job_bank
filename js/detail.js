@@ -52,9 +52,12 @@ function mainHTML(j) {
   const shiftTags = has(j.shifts)
     ? `<div class="d-shift-tags">${j.shifts.map((s) => `<span class="shift-tag">${esc(s)}</span>`).join("")}</div>`
     : "依現場安排";
-  const places = has(j.workLocations)
-    ? `<ol>${j.workLocations.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>`
-    : esc(j.place);
+  // 只有一個地點就直接顯示文字，多個才用編號清單
+  const places = !has(j.workLocations)
+    ? esc(j.place)
+    : j.workLocations.length === 1
+      ? esc(j.workLocations[0])
+      : `<ol>${j.workLocations.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>`;
 
   const content = has(j.content)
     ? `<section class="d-section">${titleBlock("工作內容")}<p class="d-text">${esc(j.content)}</p></section>`
