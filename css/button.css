@@ -150,6 +150,10 @@
 .dot.is-active {
   background-image: url("../assets/icons/ui/dot-active.svg");
 }
+/* 手機：輪播點 8x8 */
+@media (max-width: 767px) {
+  .dot { width: 8px; height: 8px; }
+}
 
 /* LINE 加入好友 */
 .btn-line {

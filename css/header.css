@@ -465,14 +465,15 @@ body.drawer-open {
 }
 .drawer-sub {
   display: none;
+  padding-bottom: 8px;
 }
 .drawer-has-sub.is-open > .drawer-sub {
   display: block;
 }
 .drawer-sub a {
   display: block;
-  padding: 10px 16px;
-  color: var(--color-white);
+  padding: 8px 16px;
+  color: var(--color-gray-3);
   font-size: 16px;
   text-align: center;
   opacity: 0.85;
