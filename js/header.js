@@ -108,6 +108,11 @@ window.initHeader = function () {
     if (e.key === "Escape") { closeMenus(); closeDrawer(); }
   });
 
+  /* ── Line 浮動按鈕：關閉只在本次瀏覽有效，重新整理會再出現 ── */
+  const lineFloat = document.getElementById("line-float");
+  const lineClose = document.getElementById("line-float-close");
+  if (lineFloat && lineClose) lineClose.addEventListener("click", () => { lineFloat.hidden = true; });
+
   /* ── 預覽狀態面板 ── */
   const panel = document.getElementById("state-panel");
   panel.querySelectorAll("[data-auth]").forEach(b => b.addEventListener("click", () => setAuth(b.dataset.auth)));

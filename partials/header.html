@@ -112,8 +112,24 @@
         <span class="app-card__text"><b>立即下載APP</b><span>更多獎勵等你拿</span></span>
       </a>
     </li>
+    <li class="drawer__line">
+      <a class="app-card app-card--line" href="https://page.line.me/vzt2535h?oat__id=5824431&openQrModal=true" target="_blank" rel="noopener">
+        <img class="app-card__icon" src="assets/images/line-icon.png" alt="" />
+        <span class="app-card__text"><b>加LINE</b><span>聯絡客服</span></span>
+      </a>
+    </li>
   </ul>
 </aside>
+
+<!-- 右下角固定的 Line 官方好友（可關閉，重新整理會再出現） -->
+<div class="line-float" id="line-float">
+  <a class="line-float__link" href="https://page.line.me/vzt2535h?oat__id=5824431&openQrModal=true" target="_blank" rel="noopener" aria-label="加入 Line 官方好友">
+    <img src="assets/images/line-icon.png" alt="" />
+  </a>
+  <button class="line-float__close" id="line-float-close" type="button" aria-label="關閉">
+    <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+</div>
 
 <!-- 「尚未開放」提示條 -->
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>

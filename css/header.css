@@ -720,3 +720,67 @@ body.drawer-open {
   background: var(--color-primary);
   color: var(--color-white);
 }
+
+/* 抽屜裡的「加LINE 聯絡客服」卡片（沿用 app-card，緊接在下載 APP 卡片下方） */
+.drawer__line {
+  display: flex;
+  justify-content: center;
+}
+.drawer__app:has(+ .drawer__line) {
+  padding-bottom: 8px;
+}
+.app-card--line .app-card__text b {
+  color: var(--color-line);
+}
+
+/* 右下角固定的 Line 官方好友（在回到頂端按鈕上方） */
+.line-float {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 55;
+}
+body.has-bar .line-float {
+  bottom: 156px;
+}
+.line-float[hidden] {
+  display: none;
+}
+.line-float__link {
+  display: block;
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(2px 2px 8px rgba(145, 147, 150, 0.4));
+}
+.line-float__link img {
+  width: 100%;
+  height: 100%;
+}
+.line-float__close {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--color-divider);
+  border-radius: 50%;
+  color: var(--color-gray-2);
+  cursor: pointer;
+}
+@media (min-width: 768px) {
+  .line-float {
+    right: 32px;
+    bottom: 32px;
+  }
+  body.has-bar .line-float {
+    bottom: 128px;
+  }
+  .line-float__link {
+    width: 80px;
+    height: 80px;
+  }
+}
