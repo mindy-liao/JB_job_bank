@@ -120,9 +120,21 @@ function barHTML(j) {
     <a class="d-btn d-btn--apply" href="${esc(j.sourceUrl)}" target="_blank" rel="noopener"><img src="${ICON}envelope.svg" alt="" />我要應徵</a>`;
 }
 
+// 抬頭捲到頁面頂端（header 已隱藏）時切成滿版樣式
+function bindStuck() {
+  const head = document.getElementById("d-head");
+  const sentinel = document.getElementById("d-sentinel");
+  if (!head || !sentinel) return;
+  const update = () => head.classList.toggle("is-stuck", sentinel.getBoundingClientRect().top <= 0);
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+}
+
 function render(j) {
   document.title = `${j.title}｜傑報人力銀行`;
-  detailEl.innerHTML = headHTML(j) + mainHTML(j);
+  detailEl.innerHTML = '<div class="d-head-sentinel" id="d-sentinel"></div>' + headHTML(j) + mainHTML(j);
+  bindStuck();
   barEl.innerHTML = barHTML(j);
   barEl.hidden = false;
   document.body.classList.add("has-bar");

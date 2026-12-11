@@ -12,15 +12,41 @@ body {
   font-family: "Noto Sans TC", "Noto Sans", sans-serif;
   font-size: 16px;
 }
-button { font-family: inherit; }
+button {
+  font-family: inherit;
+}
 
-.detail { max-width: 1200px; margin: 0 auto; padding-bottom: 8px; }
-.d-empty { padding: 96px 16px; text-align: center; color: var(--color-gray-2); }
-.d-empty a { display: inline-block; margin-top: 16px; color: var(--color-blue-1); }
+:root {
+  overflow-x: clip;
+}
+.detail {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 8px;
+}
+.d-empty {
+  padding: 96px 16px;
+  text-align: center;
+  color: var(--color-gray-2);
+}
+.d-empty a {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--color-blue-1);
+}
 
 /* ───────── 區塊（手機：滿版白底；平板以上：圓角卡片）───────── */
-.d-card { background: #fff; padding: 8px 0; margin-bottom: 8px; }
-.d-section { display: flex; flex-direction: column; gap: 8px; padding: 8px 16px; }
+.d-card {
+  background: #fff;
+  padding: 8px 0;
+  margin-bottom: 8px;
+}
+.d-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 16px;
+}
 
 /* 資訊標題：左側 5px 主色線 + 22px 粗體 */
 .d-title {
@@ -33,15 +59,42 @@ button { font-family: inherit; }
   letter-spacing: 1.1px;
   line-height: normal;
 }
-.d-title-wrap { padding-bottom: 8px; }
+.d-title-wrap {
+  padding-bottom: 8px;
+}
 
-.d-text { margin: 0; font-size: 16px; line-height: 24px; white-space: pre-wrap; word-break: break-word; }
+.d-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
 
 /* ───────── 職缺抬頭 ───────── */
 .d-head {
+  position: sticky;
+  top: var(--header-h, 70px);
+  z-index: 30;
   background: #fff;
   padding: 16px;
   margin-bottom: 8px;
+  border-bottom: 2px solid transparent;
+}
+body.header-hidden .d-head {
+  top: 0;
+}
+.d-head-sentinel {
+  height: 0;
+}
+/* 下滑到頂：滿版、底部主色線（Figma「下滑底部、header隱藏」）— 手機只留標題 */
+.d-head.is-stuck {
+  border-bottom-color: var(--color-primary);
+}
+.d-head.is-stuck .d-head__meta,
+.d-head.is-stuck .d-tags,
+.d-head.is-stuck .d-head__foot {
+  display: none;
 }
 .d-head__title {
   flex: 1 1 0;
@@ -54,9 +107,22 @@ button { font-family: inherit; }
   line-height: normal;
   word-break: break-word;
 }
-.d-head__salary { padding: 8px 0; color: var(--color-blue-1); font-size: 16px; font-weight: 700; }
-.d-head__date { color: var(--color-gray-2); font-size: 14px; }
-.d-tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0; }
+.d-head__salary {
+  padding: 8px 0;
+  color: var(--color-blue-1);
+  font-size: 16px;
+  font-weight: 700;
+}
+.d-head__date {
+  color: var(--color-gray-2);
+  font-size: 14px;
+}
+.d-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0;
+}
 .d-tag {
   padding: 4px 12px;
   background: #fff;
@@ -74,22 +140,60 @@ button { font-family: inherit; }
   padding-top: 8px;
   border-top: 1px solid var(--color-divider);
 }
-.d-head__mini { display: flex; gap: 8px; align-items: center; }
-.d-icon-btn { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; background: none; border: 0; cursor: pointer; }
-.d-icon-btn img { width: 24px; height: 24px; }
+.d-head__mini {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.d-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.d-icon-btn img {
+  width: 24px;
+  height: 24px;
+}
 
 /* 儲存 / 分享圖示：default / hover / active 依 Figma component（24px 版；有文字外框按鈕用 20px 版） */
-.ico { display: block; flex: none; width: 24px; height: 24px; background: center / contain no-repeat; }
-.ico-save { background-image: url("../assets/icons/list/sv-star-24.svg"); }
-.ico-share { background-image: url("../assets/icons/list/sv-link-24.svg"); }
-[data-save]:hover .ico-save { background-image: url("../assets/icons/list/sv-star-hover-24.svg"); }
-[data-save].is-saved .ico-save { background-image: url("../assets/icons/list/sv-star-active-24.svg"); }
-[data-share]:hover .ico-share { background-image: url("../assets/icons/list/sv-link-hover-24.svg"); }
+.ico {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background: center / contain no-repeat;
+}
+.ico-save {
+  background-image: url("../assets/icons/list/sv-star-24.svg");
+}
+.ico-share {
+  background-image: url("../assets/icons/list/sv-link-24.svg");
+}
+[data-save]:hover .ico-save {
+  background-image: url("../assets/icons/list/sv-star-hover-24.svg");
+}
+[data-save].is-saved .ico-save {
+  background-image: url("../assets/icons/list/sv-star-active-24.svg");
+}
+[data-share]:hover .ico-share {
+  background-image: url("../assets/icons/list/sv-link-hover-24.svg");
+}
 
 /* 桌機/平板的按鈕列（手機改用底部固定列） */
-.d-head__top { display: block; }
-.d-actions { display: none; }
-.d-head__meta .d-head__date { display: none; }
+.d-head__top {
+  display: block;
+}
+.d-actions {
+  display: none;
+}
+.d-head__meta .d-head__date {
+  display: none;
+}
 
 .d-btn {
   display: inline-flex;
@@ -106,33 +210,117 @@ button { font-family: inherit; }
   font-size: 16px;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
 }
-.d-btn:hover { background: var(--color-gray-3); }
-.d-btn--line { height: 45px; padding: 12px; border-color: var(--color-line); color: var(--color-line); }
-.d-btn--line:hover { background: #f1fbf1; }
-.d-btn--apply { padding: 10px 16px; min-width: 96px; border: 0; background: var(--color-blue-1); color: #fff; }
-.d-btn--apply:hover { background: var(--color-primary); }
-.d-btn img { flex: none; }
-.d-btn--save .ico { width: 20px; height: 19px; background-image: url("../assets/icons/list/sv-star-20.svg"); }
-.d-btn--share .ico { width: 20px; height: 15px; background-image: url("../assets/icons/list/sv-link-20.svg"); }
-.d-btn--save:hover .ico { background-image: url("../assets/icons/list/sv-star-hover-20.svg"); }
-.d-btn--share:hover .ico { background-image: url("../assets/icons/list/sv-link-hover-20.svg"); }
-.d-btn--save.is-saved:hover .ico, .d-btn--save.is-saved .ico { background-image: url("../assets/icons/list/sv-star-active-20.svg"); }
-.d-btn--line img { width: 20px; height: 18.555px; }
-.d-btn--apply img { width: 24px; height: 24px; }
-.d-btn--save:hover { background: #fff; border-color: var(--color-yellow-1); color: var(--color-yellow-1); }
-.d-btn--share:hover { background: #fff; border-color: var(--color-blue-1); color: var(--color-blue-1); }
-.d-btn--save.is-saved, .d-btn--save.is-saved:hover { background: var(--color-yellow-1); border-color: var(--color-yellow-1); color: #fff; }
+.d-btn:hover {
+  background: var(--color-gray-3);
+}
+.d-btn--line {
+  height: 45px;
+  padding: 12px;
+  border-color: var(--color-line);
+  color: var(--color-line);
+}
+.d-btn--line:hover {
+  background: #f1fbf1;
+}
+.d-btn--apply {
+  padding: 10px 16px;
+  min-width: 96px;
+  border: 0;
+  background: var(--color-blue-1);
+  color: #fff;
+}
+.d-btn--apply:hover {
+  background: var(--color-primary);
+}
+.d-btn img {
+  flex: none;
+}
+.d-btn--save .ico {
+  width: 20px;
+  height: 19px;
+  background-image: url("../assets/icons/list/sv-star-20.svg");
+}
+.d-btn--share .ico {
+  width: 20px;
+  height: 15px;
+  background-image: url("../assets/icons/list/sv-link-20.svg");
+}
+.d-btn--save:hover .ico {
+  background-image: url("../assets/icons/list/sv-star-hover-20.svg");
+}
+.d-btn--share:hover .ico {
+  background-image: url("../assets/icons/list/sv-link-hover-20.svg");
+}
+.d-btn--save.is-saved:hover .ico,
+.d-btn--save.is-saved .ico {
+  background-image: url("../assets/icons/list/sv-star-active-20.svg");
+}
+.d-btn--line img {
+  width: 20px;
+  height: 18.555px;
+}
+.d-btn--apply img {
+  width: 24px;
+  height: 24px;
+}
+.d-btn--save:hover {
+  background: #fff;
+  border-color: var(--color-yellow-1);
+  color: var(--color-yellow-1);
+}
+.d-btn--share:hover {
+  background: #fff;
+  border-color: var(--color-blue-1);
+  color: var(--color-blue-1);
+}
+.d-btn--save.is-saved,
+.d-btn--save.is-saved:hover {
+  background: var(--color-yellow-1);
+  border-color: var(--color-yellow-1);
+  color: #fff;
+}
 
 /* ───────── 工作資訊（手機/平板：左標籤右內容；桌機：標籤在上）───────── */
-.d-info { display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px; }
-.d-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 8px; }
-.d-row__label { color: var(--color-gray-2); font-size: 16px; }
-.d-row__value { grid-column: 2 / span 2; font-size: 16px; line-height: 24px; white-space: pre-wrap; word-break: break-word; }
-.d-row__value--blue { color: var(--color-blue-1); }
-.d-row__value ol { margin: 0; padding-left: 24px; list-style: decimal; }
-.d-row__value .d-shift-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.d-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 8px;
+}
+.d-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 8px;
+}
+.d-row__label {
+  color: var(--color-gray-2);
+  font-size: 16px;
+}
+.d-row__value {
+  grid-column: 2 / span 2;
+  font-size: 16px;
+  line-height: 24px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.d-row__value--blue {
+  color: var(--color-blue-1);
+}
+.d-row__value ol {
+  margin: 0;
+  padding-left: 24px;
+  list-style: decimal;
+}
+.d-row__value .d-shift-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .shift-tag {
   padding: 4px 12px;
   background: var(--color-blue-3);
@@ -142,24 +330,82 @@ button { font-family: inherit; }
   font-size: 14px;
   line-height: normal;
 }
-.d-apply-center { display: flex; justify-content: center; padding-top: 8px; }
+.d-apply-center {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
 
 /* ───────── 工作時段表 ───────── */
-.d-table { border: 1px solid var(--color-gray-1); background: #fff; }
-.d-table__row { display: flex; padding: 8px 0; border-bottom: 1px solid var(--color-divider); }
-.d-table__row:last-child { border-bottom: 0; }
-.d-table__row--head { background: var(--color-blue-3); color: var(--color-gray-1); border-bottom: 0; }
-.d-table__row > span { flex: 1 1 0; min-width: 0; padding: 0 8px; line-height: normal; }
-.d-table__row--head > span { padding: 0 4px; }
+.d-table {
+  border: 1px solid var(--color-gray-1);
+  background: #fff;
+}
+.d-table__row {
+  display: flex;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+.d-table__row:last-child {
+  border-bottom: 0;
+}
+.d-table__row--head {
+  background: var(--color-blue-3);
+  color: var(--color-gray-1);
+  border-bottom: 0;
+}
+.d-table__row > span {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 8px;
+  line-height: normal;
+}
+.d-table__row--head > span {
+  padding: 0 4px;
+}
 
 /* ───────── 應徵與面試 ───────── */
-.d-apply-info { display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px; }
-.d-field { display: flex; flex-direction: column; gap: 8px; padding: 0 8px; }
-.d-field__label { color: var(--color-gray-2); font-size: 18px; font-weight: 500; letter-spacing: 0.9px; }
-.d-recruiter { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-.d-recruiter img { width: 40px; height: 40px; border: 2px solid var(--color-yellow-2); border-radius: 50%; background: #fff; object-fit: cover; }
-.d-link { color: var(--color-blue-1); font-size: 14px; letter-spacing: 0.7px; line-height: 22px; }
-.d-link:hover { text-decoration: underline; }
+.d-apply-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 8px;
+}
+.d-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 8px;
+}
+.d-field__label {
+  color: var(--color-gray-2);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.9px;
+}
+.d-recruiter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.d-recruiter img {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--color-yellow-2);
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+}
+.d-link {
+  color: var(--color-blue-1);
+  font-size: 14px;
+  letter-spacing: 0.7px;
+  line-height: 22px;
+}
+.d-link:hover {
+  text-decoration: underline;
+}
 
 /* ───────── 手機底部固定列 ───────── */
 .d-bar {
@@ -177,7 +423,9 @@ button { font-family: inherit; }
   border-top: 1px solid var(--color-divider);
   box-shadow: 0 -4px 4px rgba(0, 0, 0, 0.1);
 }
-.d-bar[hidden] { display: none; }
+.d-bar[hidden] {
+  display: none;
+}
 .d-bar__btn {
   display: flex;
   flex-direction: column;
@@ -193,49 +441,155 @@ button { font-family: inherit; }
   font-size: 14px;
   cursor: pointer;
 }
-.d-bar__btn img { width: 24px; height: 24px; }
-.d-bar__btn--line { color: var(--color-line); }
-.d-bar__btn[data-save]:hover, .d-bar__btn.is-saved { color: var(--color-yellow-1); }
-.d-bar__btn[data-share]:hover { color: var(--color-blue-1); }
-.d-bar .d-btn--apply { flex: 1 1 0; }
-body.has-bar { padding-bottom: 78px; }
-
+.d-bar__btn img {
+  width: 24px;
+  height: 24px;
+}
+.d-bar__btn--line {
+  color: var(--color-line);
+}
+.d-bar__btn[data-save]:hover,
+.d-bar__btn.is-saved {
+  color: var(--color-yellow-1);
+}
+.d-bar__btn[data-share]:hover {
+  color: var(--color-blue-1);
+}
+.d-bar .d-btn--apply {
+  flex: 1 1 0;
+}
+body.has-bar {
+  padding-bottom: 78px;
+}
 
 /* ───────── 平板 ≥768：圓角卡片 + 抬頭按鈕列 ───────── */
 @media (min-width: 768px) {
-  .detail { padding: 16px 24px 8px; }
-  .d-bar { display: none; }
-  body.has-bar { padding-bottom: 0; }
+  .detail {
+    padding: 16px 24px 8px;
+  }
+  .d-bar {
+    display: none;
+  }
+  body.has-bar {
+    padding-bottom: 0;
+  }
 
   .d-head {
-    position: sticky;
     top: var(--header-h, 60px);
-    z-index: 30;
     padding: 32px 40px;
     border-radius: 16px;
+    border-bottom-width: 0;
     filter: drop-shadow(5px 5px 5px rgba(189, 213, 234, 0.5));
     transition: top 0.3s ease;
   }
-  body.header-hidden .d-head { top: 0; }
-  .d-head__top { display: flex; align-items: flex-start; gap: 16px; }
-  .d-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; align-items: center; }
-  .d-head__meta { display: flex; align-items: center; justify-content: space-between; }
-  .d-head__meta .d-head__date { display: block; }
-  .d-head__salary { flex: 1; }
-  .d-head__foot { display: none; }
-  .d-tags { padding: 0 0 8px; }
+  body.header-hidden .d-head {
+    top: 0;
+  }
+  /* 滿版：撐破 .detail 的左右 padding */
+  .d-head.is-stuck {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0;
+    border-bottom-width: 2px;
+    filter: none;
+  }
+  .d-head.is-stuck .d-head__meta,
+  .d-head.is-stuck .d-tags {
+    display: flex;
+  }
+  .d-head.is-stuck .d-head__foot {
+    display: none;
+  }
+  .d-head__top {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .d-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    align-items: center;
+  }
+  .d-head__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .d-head__meta .d-head__date {
+    display: block;
+  }
+  .d-head__salary {
+    flex: 1;
+  }
+  .d-head__foot {
+    display: none;
+  }
+  .d-tags {
+    padding: 0 0 8px;
+  }
 
-  .d-card { padding: 24px; margin-bottom: 24px; border-radius: 16px; }
-  .d-card--flat { padding: 16px; }
-  .d-blocks { margin-top: 16px; display: block; }
-  .d-section { padding: 8px 16px; }
-  .d-apply-center { display: none; }
+  .d-card {
+    padding: 24px;
+    margin-bottom: 24px;
+    border-radius: 16px;
+  }
+  .d-card--flat {
+    padding: 16px;
+  }
+  .d-blocks {
+    margin-top: 16px;
+    display: block;
+  }
+  .d-section {
+    padding: 8px 16px;
+  }
+  .d-apply-center {
+    display: none;
+  }
+}
+
+/* 平板滿版狀態：padding 16、只留詢問官方/我要應徵，更新日與儲存/分享移到底列 */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .d-head.is-stuck {
+    padding: 16px;
+  }
+  .d-head.is-stuck .d-btn--save,
+  .d-head.is-stuck .d-btn--share,
+  .d-head.is-stuck .d-head__meta .d-head__date {
+    display: none;
+  }
+  .d-head.is-stuck .d-head__foot {
+    display: flex;
+  }
+  .d-head.is-stuck .d-head__salary {
+    flex: 1;
+  }
 }
 
 /* ───────── 桌機 ≥1200：標籤在上、內容在下 ───────── */
 @media (min-width: 1200px) {
-  .detail { padding: 16px 32px 8px; }
-  .d-row { display: flex; flex-direction: column; gap: 8px; padding: 0 8px; }
-  .d-row__label { color: var(--color-gray-2); font-size: 18px; font-weight: 500; letter-spacing: 0.9px; }
-  .d-row__value { grid-column: auto; }
+  .d-head.is-stuck {
+    padding-inline: max(40px, calc(50vw - 528px));
+    padding-block: 24px 16px; /* 標籤 pb 8 → 底線距離 24 */
+  }
+  .detail {
+    padding: 16px 32px 8px;
+  }
+  .d-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 8px;
+  }
+  .d-row__label {
+    color: var(--color-gray-2);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.9px;
+  }
+  .d-row__value {
+    grid-column: auto;
+  }
 }
