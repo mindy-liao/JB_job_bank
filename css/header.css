@@ -486,26 +486,35 @@ body.drawer-open {
   color: var(--color-primary);
 }
 
-/* 下載 APP 卡片 */
-.drawer__app {
+/* 下載 APP / 加LINE 卡片（Figma navbar_open：py24、卡片間距 16、padding 8、圖示 48） */
+.drawer__app,
+.drawer__line {
   display: flex;
   justify-content: center;
-  padding: 24px 0;
+}
+.drawer__app {
+  padding: 24px 0 0;
+}
+.drawer__line {
+  padding: 16px 0 24px;
 }
 .app-card {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 12px;
+  padding: 8px;
   background: var(--color-white);
   border-radius: 4px;
-  box-shadow: var(--shadow-app-card);
+  box-shadow: 0 0 8px rgba(0, 64, 152, 0.5);
 }
 .app-card__icon {
-  width: 32px;
-  height: 32px;
+  width: 48px;
+  height: 48px;
   border-radius: 6px;
   object-fit: cover;
+}
+.app-card--line .app-card__icon {
+  border-radius: 0;
 }
 .app-card__text {
   display: flex;
@@ -514,12 +523,12 @@ body.drawer-open {
 }
 .app-card__text b {
   color: var(--color-blue-1);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
 }
 .app-card__text span {
   color: var(--color-gray-1);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 /* 底部插圖：腳印、波浪、豹（以底部為基準定位，畫面再高也貼底） */
@@ -721,14 +730,6 @@ body.drawer-open {
   color: var(--color-white);
 }
 
-/* 抽屜裡的「加LINE 聯絡客服」卡片（沿用 app-card，緊接在下載 APP 卡片下方） */
-.drawer__line {
-  display: flex;
-  justify-content: center;
-}
-.drawer__app:has(+ .drawer__line) {
-  padding-bottom: 8px;
-}
 .app-card--line .app-card__text b {
   color: var(--color-line);
 }
