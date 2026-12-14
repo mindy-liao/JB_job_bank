@@ -70,6 +70,10 @@ window.initHeader = function () {
     if (!e.target.closest(".hd-has-menu")) closeMenus();
   });
 
+  /* 登出：回到登入前狀態 */
+  const logout = document.getElementById("hd-logout");
+  if (logout) logout.addEventListener("click", () => setAuth("guest"));
+
   /* ── 手機 / 平板：左側滑出選單 ── */
   const burger = document.getElementById("hd-burger");
   const drawer = document.getElementById("drawer");

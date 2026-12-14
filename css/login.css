@@ -1,6 +1,6 @@
 /* ===== 會員登入頁（Figma：會員登入｜1200 px／375 px）=====
    整頁剛好一個螢幕高、不捲動：元素維持設計稿尺寸，多出的高度由間距吸收（等比高度）
-   ≥1200 左圖右表單；768–1199 兩欄、插圖被擠到旁邊；<768 手機：無插圖、上下兩組內容撐滿高度 */
+   ≥1200 左圖右表單；<1200（平板、手機）：無插圖、上下兩組內容撐滿高度 */
 
 /* 登入前不顯示預覽狀態面板，登入成功後才出現 */
 body:not([data-auth="member"]):not([data-auth="staff"]) .state-panel {
@@ -397,44 +397,8 @@ body:has(.login-wrap) {
   background-image: url("../assets/icons/login/arrow-right-white.svg");
 }
 
-/* ───── 平板 768–1199：兩欄，吉祥物維持原尺寸、被表單擠向旁邊 ───── */
+/* ───── 平板＋手機 <1200（Figma 768／375 同一版型）：無插圖；上組靠上、下組靠下，高度隨螢幕伸縮 ───── */
 @media (max-width: 1199px) {
-  .login-page__card {
-    gap: 24px;
-    padding: 24px;
-  }
-  .login-brand {
-    padding: 20px 24px;
-    gap: 32px;
-  }
-  .login-brand__slogan {
-    font-size: 26px;
-  }
-  .login-form-card {
-    flex-grow: 1.25;
-    padding: 24px 8px;
-  }
-  .bg-yellow {
-    left: 120px;
-    top: -126px;
-    width: 340px;
-    height: 402px;
-  }
-  .bg-blue {
-    left: -110px;
-    bottom: -100px;
-    width: 460px;
-    height: 343px;
-  }
-}
-@media (max-width: 999px) {
-  .login-brand__slogan {
-    font-size: 22px;
-  }
-}
-
-/* ───── 手機 <768（Figma 375）：無插圖；上組靠上、下組靠下，高度隨螢幕伸縮 ───── */
-@media (max-width: 767px) {
   .login-page__card {
     max-width: 768px;
     padding: 24px;
@@ -459,9 +423,25 @@ body:has(.login-wrap) {
   .login-or::after {
     background: var(--color-blue-2);
   }
+  /* 立即註冊（手機）：無底色、藍 blue1 文字＋箭頭 */
   .login-signup__btn {
     width: auto;
     padding: 0;
+    background: none;
+    color: var(--color-blue-1);
+  }
+  .login-signup__arrow {
+    background-image: url("../assets/icons/login/arrow-right-blue-m.svg");
+  }
+  .login-signup__btn:hover {
+    background: none;
+  }
+  .login-signup__btn:active {
+    background: none;
+    color: var(--color-blue-deep);
+  }
+  .login-signup__btn:active .login-signup__arrow {
+    background-image: url("../assets/icons/login/arrow-right-blue-m.svg");
   }
   /* 頁首 Logo 尺寸（Figma 375） */
   .site-header--brand .hd-logo__mark--narrow {
@@ -496,8 +476,27 @@ body:has(.login-wrap) {
   }
 }
 
+/* 平板 768–1199（Figma 768）：同手機版型，左右邊距 40、頂部內距 32，色塊放大 */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .login-page__card {
+    padding: 32px 40px 24px;
+  }
+  .bg-yellow-m {
+    right: -176px;
+    top: -177px;
+    width: 544.13px;
+    height: 643.06px;
+  }
+  .bg-blue-m {
+    left: -307px;
+    bottom: -181px;
+    width: 737.5px;
+    height: 548.63px;
+  }
+}
+
 /* ───── 矮螢幕：縮小插圖與間距，讓整頁剛好放進一個畫面 ───── */
-@media (min-width: 768px) and (max-height: 730px) {
+@media (min-width: 1200px) and (max-height: 730px) {
   .login-page__card {
     padding-top: 16px;
     padding-bottom: 16px;
@@ -528,7 +527,7 @@ body:has(.login-wrap) {
     height: 48px;
   }
 }
-@media (min-width: 768px) and (max-height: 640px) {
+@media (min-width: 1200px) and (max-height: 640px) {
   .login-brand {
     gap: 16px;
   }
@@ -555,9 +554,10 @@ body:has(.login-wrap) {
     height: 44px;
   }
 }
-@media (max-width: 767px) and (max-height: 640px) {
+@media (max-width: 1199px) and (max-height: 640px) {
   .login-page__card {
-    padding: 12px 24px;
+    padding-top: 12px;
+    padding-bottom: 12px;
   }
   .login-form-card,
   .login-top,
