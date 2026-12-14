@@ -122,6 +122,7 @@ body:has(.login-wrap) {
   width: 300px;
   height: 407px;
   object-fit: contain;
+  object-position: center bottom;
 }
 .ls--bubble {
   left: 239px;
