@@ -13,7 +13,21 @@
   form.addEventListener("submit", e => { e.preventDefault(); loginSuccess(); });
   document.getElementById("login-line").addEventListener("click", loginSuccess);
 
-  const toast = (t, m) => window.showToast && window.showToast(t, m);
+  // 「尚未開放」提示條
+  const toastEl = document.getElementById("toast");
+  let toastTimer;
+  function toast(title, msg) {
+    toastEl.querySelector(".toast__title").textContent = title;
+    toastEl.querySelector(".toast__msg").textContent = msg || "";
+    toastEl.hidden = false;
+    void toastEl.offsetWidth;
+    toastEl.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove("is-show");
+      setTimeout(() => (toastEl.hidden = true), 250);
+    }, 2500);
+  }
   document.getElementById("login-forgot").addEventListener("click", () => toast("忘記密碼尚未開放", "請聯絡客服協助"));
   document.getElementById("login-signup").addEventListener("click", () => toast("註冊尚未開放", "敬請期待"));
 
