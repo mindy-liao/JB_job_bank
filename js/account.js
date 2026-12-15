@@ -143,6 +143,12 @@
     fields[k].input.addEventListener("input", () => setError(k, ""))
   );
 
+  // 密碼強度提示：開始輸入新密碼才出現，清空後隱藏
+  const hint = $("pw-hint");
+  fields.new.input.addEventListener("input", () => {
+    hint.hidden = fields.new.input.value.length === 0;
+  });
+
   form.addEventListener("submit", e => {
     e.preventDefault();
     const oldPw = fields.old.input.value;

@@ -193,12 +193,22 @@ input {
   white-space: nowrap;
   cursor: pointer;
 }
-.btn-line-link img {
+.btn-line-link__icon {
+  flex-shrink: 0;
   width: 18px;
   height: 17px;
+  background: url("../assets/icons/account/line.svg") center / 100% 100% no-repeat;
+}
+.btn-line-link__txt br {
+  display: none;
 }
 .btn-line-link:hover {
   filter: brightness(0.94);
+}
+
+/* 兩張卡片之間 20px（檔頭與卡片 16px） */
+.card + .card {
+  margin-top: 4px;
 }
 
 /* 白底卡片（區塊陰影） */
@@ -558,6 +568,42 @@ input {
 
 /* ───── 手機 <768 ───── */
 @media (max-width: 767px) {
+  /* Figma 會員管理(375)：無「會員管理」大標與側邊選單，只有「帳號管理」內容 */
+  .acct__title,
+  .acct-nav {
+    display: none;
+  }
+  .acct-main__title {
+    padding: 0;
+  }
+  /* 連結 LINE：與頭貼、姓名同一列，靠右，兩行 12px 文字、icon 24×23、內距 8 */
+  .profile {
+    flex-wrap: nowrap;
+  }
+  .btn-line-link {
+    padding: 8px;
+    font-size: 12px;
+    text-align: left;
+  }
+  .btn-line-link__icon {
+    width: 24px;
+    height: 23px;
+    background-image: url("../assets/icons/account/line-m.svg");
+  }
+  .btn-line-link__txt br {
+    display: inline;
+  }
+  .profile__who {
+    min-width: 0;
+  }
+  .profile__avatar {
+    width: 56px;
+    height: 56px;
+    border-width: 2px;
+  }
+  .profile__info {
+    flex: 1 1 0;
+  }
   .birth { gap: 8px; }
   .birth__item { flex: 1 1 auto; }
   .birth__item:nth-child(n) .input { width: 100%; min-width: 64px; }
