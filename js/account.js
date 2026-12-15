@@ -37,6 +37,49 @@
     });
   }
 
+  // 編輯姓名（彈出視窗）
+  const nameModal = document.getElementById("name-modal");
+  if (nameModal) {
+    const opener = document.getElementById("profile-edit");
+    const nameInput = document.getElementById("f-name");
+    const nameForm = document.getElementById("name-form");
+    const nameField = nameForm.querySelector('[data-field="name"]');
+    const nameErr = nameField.querySelector(".field__error");
+    const setNameErr = msg => {
+      nameField.classList.toggle("is-error", !!msg);
+      nameInput.setAttribute("aria-invalid", msg ? "true" : "false");
+      nameErr.textContent = msg || "";
+      nameErr.hidden = !msg;
+    };
+    const closeModal = () => {
+      nameModal.hidden = true;
+      document.body.style.overflow = "";
+      opener.focus();
+    };
+    opener.addEventListener("click", () => {
+      nameInput.value = document.querySelector(".profile__name").textContent.trim();
+      setNameErr("");
+      nameModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      nameInput.focus();
+      nameInput.select();
+    });
+    document.getElementById("name-cancel").addEventListener("click", closeModal);
+    nameModal.addEventListener("click", e => { if (e.target === nameModal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !nameModal.hidden) closeModal(); });
+    nameInput.addEventListener("input", () => setNameErr(""));
+    nameForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const v = nameInput.value.trim();
+      if (!v) { setNameErr("請輸入姓名"); nameInput.focus(); return; }
+      // TODO：串接後端儲存姓名 API
+      document.querySelector(".profile__name").textContent = v;
+      document.querySelectorAll(".hd-member__name").forEach(el => (el.textContent = v));
+      closeModal();
+      toast("已儲存", "姓名已更新");
+    });
+  }
+
   // 基本資料：編輯 / 取消 / 儲存（尚未串接後端，只更新畫面上的資料）
   const infoForm = document.getElementById("info-form");
   if (infoForm) {

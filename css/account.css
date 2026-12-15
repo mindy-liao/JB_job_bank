@@ -579,6 +579,7 @@ input {
   /* 連結 LINE：與頭貼、姓名同一列，靠右，兩行 12px 文字、icon 24×23、內距 8 */
   .profile {
     flex-wrap: nowrap;
+    gap: 8px;
   }
   .btn-line-link {
     padding: 8px;
@@ -595,6 +596,7 @@ input {
   }
   .profile__who {
     min-width: 0;
+    gap: 8px;
   }
   .profile__avatar {
     width: 56px;
@@ -603,6 +605,7 @@ input {
   }
   .profile__info {
     flex: 1 1 0;
+    gap: 4px;
   }
   .birth { gap: 8px; }
   .birth__item { flex: 1 1 auto; }
@@ -627,5 +630,62 @@ input {
   }
   .card {
     padding: 16px;
+  }
+}
+
+/* ───── 編輯姓名彈出視窗 ───── */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.5);
+}
+.modal[hidden] {
+  display: none;
+}
+.modal__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-block);
+}
+.modal__title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+.modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.modal .input:disabled {
+  background: var(--color-gray-3);
+  color: var(--color-gray-1);
+  cursor: not-allowed;
+}
+.modal .input:disabled:hover {
+  border-color: var(--color-divider);
+}
+.modal__actions {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+}
+@media (max-width: 767px) {
+  .modal__actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
   }
 }
