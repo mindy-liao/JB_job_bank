@@ -723,41 +723,41 @@ body.drawer-open {
   font-size: 14px;
 }
 
-/* ───────── 預覽狀態面板（暫時用，串接後端後移除）───────── */
+/* ───────── 預覽狀態面板（暫時用，串接後端後移除；登入後才顯示，只切換「已登入」兩種狀態）───────── */
 .state-panel {
   position: fixed;
-  left: 12px;
-  bottom: 12px;
+  left: 8px;
+  bottom: 8px;
   z-index: 90;
   overflow: hidden;
   background: var(--color-white);
   border: 1px solid var(--color-divider);
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: var(--shadow-block);
-  font-size: 13px;
+  font-size: 11px;
 }
 .state-panel__toggle {
   width: 100%;
-  padding: 8px 14px;
+  padding: 4px 10px;
   background: var(--color-blue-3);
   color: var(--color-primary);
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 500;
   text-align: left;
 }
 .state-panel__body {
   display: flex;
   flex-direction: column;
-  padding: 4px;
+  padding: 2px;
 }
 .state-panel.is-min .state-panel__body {
   display: none;
 }
 .state-panel__body button {
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
   color: var(--color-gray-1);
-  font-size: 13px;
+  font-size: 11px;
   text-align: left;
   white-space: nowrap;
 }
