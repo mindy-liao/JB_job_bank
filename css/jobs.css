@@ -141,7 +141,7 @@ body.header-hidden .search-bar { top: 0; }
 .tag {
   padding: 4px 12px;
   background: var(--color-blue-3);
-  border: 1px solid var(--color-blue-2);
+  border: 0; /* 班別標籤：無邊框 */
   border-radius: 8px;
   color: var(--color-blue-1);
   font-size: 14px;
@@ -238,7 +238,6 @@ body.header-hidden .search-bar { top: 0; }
     word-break: break-all;
   }
   .job-card__tags { padding-bottom: 0; }
-  .tag { border-color: var(--color-blue-1); }
   .job-card__foot { padding-top: 16px; }
   .agent__avatar { width: 40px; height: 40px; }
 
