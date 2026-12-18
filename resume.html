@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>傑報人力銀行｜會員管理・我的履歷</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/resume.css" />
+  </head>
+  <body data-require-login>
+    <!-- 共用頁首（partials/header.html） -->
+    <div data-include="partials/header.html"></div>
+
+    <!-- 我的履歷：導覽列／會員管理選單「我的履歷」進入
+         ≥1200 桌機：左 3 欄內容 + 右側履歷完成度；768–1199 平板：總覽卡 + 區塊；<768 手機：區塊可收合 -->
+    <main class="rs">
+      <div class="rs__wrap">
+        <div class="rs-top">
+          <h1 class="rs-top__title">我的履歷</h1>
+          <div class="rs-export">
+            <button class="rs-btn rs-btn--outline" type="button" data-soon="匯出PDF" aria-label="匯出PDF">
+              <img src="assets/icons/resume/export.svg" alt="" width="20" height="20" />
+              <span class="rs-btn__txt">匯出PDF</span>
+            </button>
+            <button class="rs-btn rs-btn--solid" id="rs-print" type="button" aria-label="列印履歷">
+              <img src="assets/icons/resume/print.svg" alt="" width="20" height="20" />
+              <span class="rs-btn__txt">列印履歷</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rs-layout">
+          <!-- 總覽：桌機＝個人卡（左）＋完成度卡（右）；平板＝合併成一張卡；手機＝完成度在上（無卡片）、個人卡在下 -->
+          <div class="rs-summary">
+            <section class="rs-profile" aria-label="個人資料">
+              <button class="rs-profile__avatar" id="rs-avatar" type="button" aria-label="更換大頭照（僅限 PNG、JPG、JPEG）" title="點選更換大頭照">
+                <img class="rs-profile__ph rs-profile__ph--d" src="assets/icons/resume/avatar-placeholder.svg" alt="" width="100" height="100" />
+                <img class="rs-profile__ph rs-profile__ph--m" src="assets/icons/resume/avatar-placeholder-m.svg" alt="" />
+                <img class="rs-profile__photo" id="rs-avatar-img" alt="" hidden />
+              </button>
+              <input type="file" id="rs-avatar-file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden />
+              <div class="rs-profile__info">
+                <p class="rs-profile__name">王小明</p>
+                <p class="rs-profile__meta">
+                  <span>男</span><i class="rs-sep" aria-hidden="true"></i><span>35歲</span><i class="rs-sep" aria-hidden="true"></i><span>就職中</span>
+                </p>
+                <p class="rs-profile__update">
+                  <img class="rs-profile__clock rs-profile__clock--d" src="assets/icons/resume/clock.svg" alt="" width="18" height="18" />
+                  <img class="rs-profile__clock rs-profile__clock--m" src="assets/icons/resume/clock-m.svg" alt="" width="14" height="14" />
+                  <span>最後更新：2026/12/16 14:20</span>
+                </p>
+              </div>
+            </section>
+
+            <section class="rs-done" aria-labelledby="rs-done-title">
+              <div class="rs-done__head">
+                <div class="rs-done__label">
+                  <img class="rs-done__icon" src="assets/icons/resume/completion.svg" alt="" width="24" height="24" />
+                  <h2 class="rs-done__title" id="rs-done-title">履歷完成度</h2>
+                </div>
+                <p class="rs-done__pct"><b id="rs-pct">40</b><span>%</span></p>
+              </div>
+              <div class="rs-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-labelledby="rs-done-title">
+                <span class="rs-bar__fill" id="rs-bar" style="width: 40%"></span>
+              </div>
+              <!-- 桌機才顯示：各區塊完成狀態 -->
+              <ul class="rs-done__list">
+                <li data-sec="basic"><span>基本資料</span><em class="rs-tag">未完成</em></li>
+                <li data-sec="contact"><span>聯絡方式</span><em class="rs-tag">未完成</em></li>
+                <li data-sec="desiredJob"><span>期望職務</span></li>
+                <li data-sec="workExperience"><span>工作經歷</span></li>
+                <li data-sec="education"><span>學歷</span><em class="rs-tag">未完成</em></li>
+                <li data-sec="certificates"><span>證照</span></li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="rs-sections">
+            <!-- 基本資料（手機預設收合）；姓名、生日不在此編輯 -->
+            <section class="rs-card" data-acc>
+              <div class="rs-card__head">
+                <button class="rs-card__toggle" type="button" aria-expanded="false" aria-controls="rs-basic">
+                  <span class="rs-card__title">基本資料</span><em class="rs-tag" data-tag="basic">未完成</em>
+                  <span class="rs-chev" aria-hidden="true"></span>
+                </button>
+                <button class="rs-edit rs-edit--head" type="button" data-modal="m-basic" aria-label="編輯基本資料" aria-haspopup="dialog">
+                  <img src="assets/icons/resume/edit.svg" alt="" width="24" height="24" />
+                </button>
+              </div>
+              <div class="rs-card__body" id="rs-basic">
+                <div class="rs-edit-row rs-edit-row--pad">
+                  <button class="rs-edit" type="button" data-modal="m-basic" aria-label="編輯基本資料" aria-haspopup="dialog">
+                    <img src="assets/icons/resume/edit.svg" alt="" width="24" height="24" />
+                  </button>
+                </div>
+                <dl class="rs-fields">
+                  <div class="rs-field"><dt>國籍</dt><dd id="v-nation">台灣</dd></div>
+                  <div class="rs-field"><dt>身分證字號/居留證號</dt><dd id="v-id">A123456789</dd></div>
+                  <div class="rs-field"><dt>生日</dt><dd id="v-birth">1987年03月05日</dd></div>
+                  <div class="rs-field"><dt>交通工具</dt><dd id="v-vehicle">機車、自小客車、大眾運輸</dd></div>
+                </dl>
+              </div>
+            </section>
+
+            <!-- 聯絡方式（手機預設展開）；行動電話不在此編輯 -->
+            <section class="rs-card" data-acc>
+              <div class="rs-card__head">
+                <button class="rs-card__toggle" type="button" aria-expanded="false" aria-controls="rs-contact">
+                  <span class="rs-card__title">聯絡方式</span><em class="rs-tag" data-tag="contact">未完成</em>
+                  <span class="rs-chev" aria-hidden="true"></span>
+                </button>
+                <button class="rs-edit rs-edit--head" type="button" data-modal="m-contact" aria-label="編輯聯絡方式" aria-haspopup="dialog">
+                  <img src="assets/icons/resume/edit.svg" alt="" width="24" height="24" />
+                </button>
+              </div>
+              <div class="rs-card__body" id="rs-contact">
+                <div class="rs-edit-row">
+                  <button class="rs-edit" type="button" data-modal="m-contact" aria-label="編輯聯絡方式" aria-haspopup="dialog">
+                    <img src="assets/icons/resume/edit.svg" alt="" width="24" height="24" />
+                  </button>
+                </div>
+                <dl class="rs-fields">
+                  <div class="rs-field"><dt>市內電話</dt><dd id="v-tel">03-3554436</dd></div>
+                  <div class="rs-field"><dt>行動電話</dt><dd id="v-mobile">0987654321</dd></div>
+                  <div class="rs-field"><dt>電子郵件</dt><dd id="v-email">tete@jbjob.com.tw</dd></div>
+                  <div class="rs-field"><dt>LINE ID</dt><dd id="v-line">jason4654</dd></div>
+                  <div class="rs-field rs-field--wide"><dt>聯絡地址</dt><dd id="v-addr">330桃園市桃園區同德里中正路1071號6樓之3</dd></div>
+                </dl>
+              </div>
+            </section>
+
+            <!-- 期望職務（手機預設展開，內含 3 個可收合子區塊） -->
+            <section class="rs-card" data-acc>
+              <div class="rs-card__head">
+                <button class="rs-card__toggle" type="button" aria-expanded="false" aria-controls="rs-wish">
+                  <span class="rs-card__title">期望職務</span>
+                  <span class="rs-chev" aria-hidden="true"></span>
+                </button>
+                <button class="rs-edit rs-edit--head" type="button" data-modal="m-wish" aria-label="編輯期望職務" aria-haspopup="dialog">
+                  <img src="assets/icons/resume/edit.svg" alt="" width="24" height="24" />
+                </button>
+              </div>
+              <div class="rs-card__body" id="rs-wish">
+                <div class="rs-edit-row">
+                  <button class="rs-edit" type="button" data-modal="m-wish" aria-label="編輯期望職務" aria-haspopup="dialog">
+                    <img src="assets/icons/resume/edit.svg" alt="" width="24" height="24" />
+                  </button>
+                </div>
+                <div class="rs-groups">
+                  <div class="rs-sub" data-acc>
+                    <button class="rs-sub__toggle" type="button" aria-expanded="false" aria-controls="rs-sub-1">
+                      <span>求職狀態與工作安排</span><span class="rs-chev" aria-hidden="true"></span>
+                    </button>
+                    <dl class="rs-sub__body" id="rs-sub-1">
+                      <div class="rs-row"><dt>就業狀況</dt><dd id="v-status">就職中</dd></div>
+                      <div class="rs-row"><dt>期望薪資</dt><dd id="v-salary">35000 元以上</dd></div>
+                      <div class="rs-row"><dt>住宿需求</dt><dd id="v-stay">是</dd></div>
+                      <div class="rs-row"><dt>未來升學進修計畫</dt><dd id="v-study">是</dd></div>
+                    </dl>
+                  </div>
+                  <div class="rs-sub" data-acc>
+                    <button class="rs-sub__toggle" type="button" aria-expanded="false" aria-controls="rs-sub-2">
+                      <span>工作時間與配合條件</span><span class="rs-chev" aria-hidden="true"></span>
+                    </button>
+                    <dl class="rs-sub__body" id="rs-sub-2">
+                      <div class="rs-row"><dt>工作時間</dt><dd id="v-hours">12H</dd></div>
+                      <div class="rs-row"><dt>工作班別</dt><dd id="v-shift">排休、中班、夜班</dd></div>
+                      <div class="rs-row"><dt>接受加班</dt><dd id="v-ot">平日加班、假日加班</dd></div>
+                      <div class="rs-row"><dt>工作型態</dt><dd id="v-type">搬重物、久蹲、久坐、久站、走動</dd></div>
+                    </dl>
+                  </div>
+                  <div class="rs-sub" data-acc>
+                    <button class="rs-sub__toggle" type="button" aria-expanded="false" aria-controls="rs-sub-3">
+                      <span>工作環境與地點偏好</span><span class="rs-chev" aria-hidden="true"></span>
+                    </button>
+                    <dl class="rs-sub__body" id="rs-sub-3">
+                      <div class="rs-row"><dt>工作地點</dt><dd id="v-loc">桃園市桃園區/八德區/中壢區</dd></div>
+                      <div class="rs-row"><dt>接受無塵服裝</dt><dd id="v-dust">潔淨室(半套無塵服,靜電衣)、無塵室(全套無塵服)</dd></div>
+                      <div class="rs-row"><dt>接受工作環境</dt><dd id="v-env">機器噪音、高溫、化學溶劑、粉塵</dd></div>
+                      <div class="rs-row"><dt>接受工作器具</dt><dd id="v-tool">烙鐵、放大鏡、顯微鏡</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 工作經歷、學歷：桌機／平板並排，手機堆疊且預設收合 -->
+            <div class="rs-pair">
+              <section class="rs-card" data-acc>
+                <div class="rs-card__head">
+                  <button class="rs-card__toggle" type="button" aria-expanded="false" aria-controls="rs-job">
+                    <span class="rs-card__title">工作經歷</span>
+                    <span class="rs-chev" aria-hidden="true"></span>
+                  </button>
+                <button class="rs-btn rs-btn--add rs-add-head" id="rs-job-addhead" type="button" data-add="job" aria-haspopup="dialog">新增工作經歷</button>
+                </div>
+                <div class="rs-card__body rs-card__body--plain" id="rs-job">
+                  <div class="rs-empty" id="rs-job-empty" hidden>
+                    <p>尚未填寫工作經歷</p>
+                    <button class="rs-btn rs-btn--add" type="button" data-add="job" aria-haspopup="dialog">新增工作經歷</button>
+                  </div>
+                  <div class="rs-has" id="rs-job-has">
+                    <div class="rs-edit-row">
+                      <button class="rs-btn rs-btn--add" type="button" data-add="job" aria-haspopup="dialog">新增工作經歷</button>
+                    </div>
+                    <div class="rs-job-list" id="rs-job-list"></div>
+                  
+                  </div>
+                </div>
+              </section>
+
+              <section class="rs-card" data-acc>
+                <div class="rs-card__head">
+                  <button class="rs-card__toggle" type="button" aria-expanded="false" aria-controls="rs-edu">
+                    <span class="rs-card__title">學歷</span>
+                    <span class="rs-chev" aria-hidden="true"></span>
+                  </button>
+                <button class="rs-btn rs-btn--add rs-add-head" id="rs-edu-addhead" type="button" data-add="edu" aria-haspopup="dialog">新增學歷</button>
+                </div>
+                <div class="rs-card__body rs-card__body--plain" id="rs-edu">
+                  <div class="rs-empty" id="rs-edu-empty">
+                    <p>尚未填寫學歷</p>
+                    <button class="rs-btn rs-btn--add" type="button" data-add="edu" aria-haspopup="dialog">新增學歷</button>
+                  </div>
+                  <div class="rs-has" id="rs-edu-has" hidden>
+                    <div class="rs-edit-row">
+                      <button class="rs-btn rs-btn--add" type="button" data-add="edu" aria-haspopup="dialog">新增學歷</button>
+                    </div>
+                    <div class="rs-edu-list" id="rs-edu-list"></div>
+                  
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- 證照：手機預設展開（Figma：手機履歷/證照），平板／桌機整列滿版 -->
+            <section class="rs-card" data-acc id="rs-cert-card">
+              <div class="rs-card__head">
+                <button class="rs-card__toggle" type="button" aria-expanded="false" aria-controls="rs-cert">
+                  <span class="rs-card__title">證照</span>
+                  <span class="rs-chev" aria-hidden="true"></span>
+                </button>
+                <button class="rs-btn rs-btn--add rs-add-head" id="rs-cert-addhead" type="button" data-add="cert" aria-haspopup="dialog">新增證照</button>
+              </div>
+              <div class="rs-card__body rs-card__body--plain" id="rs-cert">
+                <div class="rs-empty" id="rs-cert-empty" hidden>
+                  <p>尚未填寫證照</p>
+                  <button class="rs-btn rs-btn--add" type="button" data-add="cert" aria-haspopup="dialog">新增證照</button>
+                </div>
+                <div class="rs-has" id="rs-cert-has">
+                    <div class="rs-edit-row">
+                      <button class="rs-btn rs-btn--add" type="button" data-add="cert" aria-haspopup="dialog">新增證照</button>
+                    </div>
+                  <ul class="rs-certs" id="rs-cert-list"></ul>
+                  
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== 彈出視窗（尺寸依 Figma「新增證照」：≥1200 寬 800、≥768 寬 560、手機寬 343） ===== -->
+
+    <!-- 新增／編輯證照 -->
+    <dialog class="rs-modal" id="m-cert" aria-labelledby="m-cert-title">
+      <form class="rs-modal__box" data-kind="cert" novalidate>
+        <header class="rs-modal__head">
+          <h2 class="rs-modal__title" id="m-cert-title">新增證照</h2>
+          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
+        </header>
+        <div class="rs-modal__body">
+          <div class="rs-f-row">
+            <div class="rs-f" data-f="name">
+              <label class="rs-f__label" for="c-name">證照名稱<b class="rs-req" aria-hidden="true">*</b></label>
+              <input class="rs-input rs-input--combo" id="c-name" name="name" list="dl-cert" placeholder="請選擇或輸入" autocomplete="off" required />
+            </div>
+            <div class="rs-f">
+              <label class="rs-f__label" for="c-issuer">發證單位</label>
+              <input class="rs-input rs-input--combo" id="c-issuer" name="issuer" list="dl-issuer" placeholder="請選擇或輸入" autocomplete="off" />
+            </div>
+          </div>
+          <div class="rs-f">
+            <label class="rs-f__label" for="c-no">證照編號</label>
+            <input class="rs-input" id="c-no" name="no" placeholder="請輸入證照編號" autocomplete="off" />
+          </div>
+          <div class="rs-f rs-f--term">
+            <div class="rs-f__bar">
+              <span class="rs-f__label" id="c-term-l">證照期限</span>
+              <label class="rs-opt rs-opt--check"><input type="checkbox" id="c-forever" name="forever" /><span>永久有效</span></label>
+            </div>
+            <div class="rs-f-row rs-f-row--date" role="group" aria-labelledby="c-term-l">
+              <div class="rs-f rs-f--date">
+                <span class="rs-f__label rs-f__label--sub" id="c-from-l">發證日期</span>
+                <div class="rs-date" role="group" aria-labelledby="c-from-l">
+                  <input class="rs-input" name="y1" inputmode="numeric" maxlength="4" placeholder="西元年" aria-label="發證西元年" />
+                  <select class="rs-input rs-select" name="m1" data-months aria-label="發證月份"></select>
+                </div>
+              </div>
+              <div class="rs-f rs-f--date">
+                <span class="rs-f__label rs-f__label--sub" id="c-to-l">到期日期</span>
+                <div class="rs-date" role="group" aria-labelledby="c-to-l">
+                  <input class="rs-input" name="y2" inputmode="numeric" maxlength="4" placeholder="西元年" aria-label="到期西元年" />
+                  <select class="rs-input rs-select" name="m2" data-months aria-label="到期月份"></select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rs-f">
+            <label class="rs-f__label" for="c-score">成績</label>
+            <input class="rs-input" id="c-score" name="score" placeholder="請輸入成績" autocomplete="off" />
+          </div>
+          <div class="rs-f rs-f--attach">
+            <span class="rs-f__label" id="c-att-l">證照附件</span>
+            <div class="rs-choices" role="radiogroup" aria-labelledby="c-att-l">
+              <label class="rs-opt rs-opt--radio"><input type="radio" name="attach" value="file" checked /><span>檔案</span></label>
+              <label class="rs-opt rs-opt--radio"><input type="radio" name="attach" value="link" /><span>連結</span></label>
+            </div>
+            <label class="rs-upload" id="c-file-box">
+              <input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.gif" hidden />
+              <b class="rs-upload__main">＋ 上傳檔案</b>
+              <span class="rs-upload__hint">最大 20 MB・支援 PDF、JPG、JPEG、PNG、GIF</span>
+            </label>
+            <input class="rs-input" id="c-link" name="link" type="url" placeholder="請輸入證照連結（https://）" autocomplete="off" hidden />
+          </div>
+        </div>
+        <footer class="rs-modal__foot">
+          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>返回</button>
+          <button class="rs-mbtn rs-mbtn--ok" type="submit" id="c-submit">新增</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- 編輯基本資料（姓名、生日不可在此編輯） -->
+    <dialog class="rs-modal" id="m-basic" aria-labelledby="m-basic-title">
+      <form class="rs-modal__box" data-kind="bind" novalidate>
+        <header class="rs-modal__head">
+          <h2 class="rs-modal__title" id="m-basic-title">編輯基本資料</h2>
+          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
+        </header>
+        <div class="rs-modal__body">
+          <div class="rs-f-row">
+            <div class="rs-f">
+              <label class="rs-f__label" for="b-nation">國籍</label>
+              <select class="rs-input rs-select" id="b-nation" data-bind="v-nation">
+                <option selected>台灣</option>
+                <option>日本</option>
+                <option>韓國</option>
+                <option>越南</option>
+                <option>印尼</option>
+                <option>菲律賓</option>
+                <option>泰國</option>
+                <option>其他</option>
+              </select>
+            </div>
+            <div class="rs-f" data-f="id">
+              <label class="rs-f__label" for="b-id">身分證字號/居留證號<b class="rs-req" aria-hidden="true">*</b></label>
+              <input class="rs-input" id="b-id" data-bind="v-id" value="A123456789" maxlength="10" autocomplete="off" required />
+            </div>
+          </div>
+          <div class="rs-f">
+            <span class="rs-f__label" id="b-veh-l">交通工具</span>
+            <div class="rs-choices" role="group" aria-labelledby="b-veh-l" data-bind="v-vehicle">
+              <label class="rs-opt rs-opt--check"><input type="checkbox" value="機車" checked /><span>機車</span></label>
+              <label class="rs-opt rs-opt--check"><input type="checkbox" value="自小客車" checked /><span>自小客車</span></label>
+              <label class="rs-opt rs-opt--check"><input type="checkbox" value="大眾運輸" checked /><span>大眾運輸</span></label>
+              <label class="rs-opt rs-opt--check"><input type="checkbox" value="自行車" /><span>自行車</span></label>
+              <label class="rs-opt rs-opt--check"><input type="checkbox" value="其他" /><span>其他</span></label>
+            </div>
+          </div>
+        </div>
+        <footer class="rs-modal__foot">
+          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>返回</button>
+          <button class="rs-mbtn rs-mbtn--ok" type="submit">儲存</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- 編輯聯絡方式（行動電話不可在此編輯） -->
+    <dialog class="rs-modal" id="m-contact" aria-labelledby="m-contact-title">
+      <form class="rs-modal__box" data-kind="contact" novalidate>
+        <header class="rs-modal__head">
+          <h2 class="rs-modal__title" id="m-contact-title">編輯聯絡方式</h2>
+          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
+        </header>
+        <div class="rs-modal__body">
+          <div class="rs-f-row">
+            <div class="rs-f">
+              <label class="rs-f__label" for="t-tel">市內電話</label>
+              <input class="rs-input" id="t-tel" data-bind="v-tel" value="03-3554436" inputmode="tel" autocomplete="off" />
+            </div>
+            <div class="rs-f" data-f="line">
+              <label class="rs-f__label" for="t-line">LINE ID</label>
+              <input class="rs-input" id="t-line" data-bind="v-line" value="jason4654" autocomplete="off" />
+            </div>
+          </div>
+          <div class="rs-f" data-f="email">
+            <label class="rs-f__label" for="t-email">電子郵件<b class="rs-req" aria-hidden="true">*</b></label>
+            <input class="rs-input" id="t-email" data-bind="v-email" type="email" value="tete@jbjob.com.tw" autocomplete="off" required />
+          </div>
+          <div class="rs-f" data-f="addr">
+            <span class="rs-f__label" id="t-addr-l">聯絡地址<b class="rs-req" aria-hidden="true">*</b></span>
+            <div class="rs-f-row" role="group" aria-labelledby="t-addr-l">
+              <select class="rs-input rs-select" id="t-city" data-cities aria-label="縣市" data-value="桃園市"></select>
+              <select class="rs-input rs-select" id="t-dist" data-dist-for="t-city" data-value="桃園區" aria-label="鄉鎮市區"></select>
+            </div>
+            <input class="rs-input" id="t-detail" value="同德里中正路1071號6樓之3" placeholder="請輸入詳細地址" aria-label="詳細地址" autocomplete="off" required />
+          </div>
+        </div>
+        <footer class="rs-modal__foot">
+          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>返回</button>
+          <button class="rs-mbtn rs-mbtn--ok" type="submit">儲存</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- 編輯期望職務 -->
+    <dialog class="rs-modal" id="m-wish" aria-labelledby="m-wish-title">
+      <form class="rs-modal__box" data-kind="wish" novalidate>
+        <header class="rs-modal__head">
+          <h2 class="rs-modal__title" id="m-wish-title">編輯期望職務</h2>
+          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
+        </header>
+        <div class="rs-modal__body">
+          <fieldset class="rs-group">
+            <legend class="rs-group__title">求職狀態與工作安排</legend>
+            <div class="rs-f">
+              <span class="rs-f__label" id="w-status-l">就業狀況</span>
+              <div class="rs-choices" role="radiogroup" aria-labelledby="w-status-l" data-bind="v-status">
+                <label class="rs-opt rs-opt--radio"><input type="radio" name="w-status" value="待業中" /><span>待業中</span></label>
+                <label class="rs-opt rs-opt--radio"><input type="radio" name="w-status" value="就職中" checked /><span>就職中</span></label>
+              </div>
+            </div>
+            <div class="rs-f" data-f="salary">
+              <label class="rs-f__label" for="w-salary">期望薪資</label>
+              <div class="rs-suffix">
+                <input class="rs-input" id="w-salary" data-bind="v-salary" data-suffix=" 元以上" inputmode="numeric" value="35000" autocomplete="off" />
+                <span>元以上</span>
+              </div>
+            </div>
+            <div class="rs-f">
+              <span class="rs-f__label" id="w-stay-l">住宿需求</span>
+              <div class="rs-choices" role="radiogroup" aria-labelledby="w-stay-l" data-bind="v-stay">
+                <label class="rs-opt rs-opt--radio"><input type="radio" name="w-stay" value="是" checked /><span>需要</span></label>
+                <label class="rs-opt rs-opt--radio"><input type="radio" name="w-stay" value="否" /><span>不需要</span></label>
+              </div>
+            </div>
+            <div class="rs-f">
+              <span class="rs-f__label" id="w-study-l">未來一年有升學進修計畫</span>
+              <div class="rs-choices" role="radiogroup" aria-labelledby="w-study-l" data-bind="v-study">
+                <label class="rs-opt rs-opt--radio"><input type="radio" name="w-study" value="否" /><span>無</span></label>
+                <label class="rs-opt rs-opt--radio"><input type="radio" name="w-study" value="是" checked /><span>有</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="rs-group">
+            <legend class="rs-group__title">工作時間與配合條件</legend>
+            <div class="rs-f">
+              <span class="rs-f__label" id="w-hours-l">工作時間<b class="rs-req" aria-hidden="true">*</b></span>
+              <div class="rs-choices" role="group" aria-labelledby="w-hours-l" data-bind="v-hours" data-required>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="兼職" /><span>兼職</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="12H" checked /><span>12H</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="8H" /><span>8H</span></label>
+              </div>
+            </div>
+            <div class="rs-f">
+              <span class="rs-f__label" id="w-shift-l">工作班別<b class="rs-req" aria-hidden="true">*</b></span>
+              <div class="rs-choices" role="group" aria-labelledby="w-shift-l" data-bind="v-shift" data-required>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="排休" checked /><span>排休</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="接受輪班" /><span>接受輪班</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="夜班" checked /><span>夜班</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="中班" checked /><span>中班</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="日班" /><span>日班</span></label>
+              </div>
+            </div>
+            <div class="rs-f">
+              <span class="rs-f__label" id="w-ot-l">接受加班</span>
+              <div class="rs-choices" role="group" aria-labelledby="w-ot-l" data-bind="v-ot">
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="假日加班" checked /><span>假日加班</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="平日加班" checked /><span>平日加班</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="無法加班" /><span>無法加班</span></label>
+              </div>
+            </div>
+            <div class="rs-f">
+              <span class="rs-f__label" id="w-type-l">是否可接受工作時經常</span>
+              <div class="rs-choices" role="group" aria-labelledby="w-type-l" data-bind="v-type">
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="搬重物" checked /><span>搬重物</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="久蹲" checked /><span>久蹲</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="久坐" checked /><span>久坐</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="久站" checked /><span>久站</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="走動" checked /><span>走動</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="都不接受" data-none /><span>都不接受</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="rs-group">
+            <legend class="rs-group__title">工作環境與地點偏好</legend>
+            <div class="rs-f" data-f="loc">
+              <label class="rs-f__label" for="w-city" id="w-loc-l">工作地點<span class="rs-f__sub">（可複選不同縣市、地區，最多 5 項）</span></label>
+              <select class="rs-input rs-select" id="w-city" data-cities data-value="桃園市" aria-describedby="w-loc-hint"></select>
+              <div class="rs-choices rs-choices--dist" role="group" aria-label="鄉鎮市區" id="w-dists"></div>
+              <div class="rs-chips" id="w-chips"></div>
+              <p class="rs-loc__hint" id="w-loc-hint" aria-live="polite"></p>
+            </div>
+            <div class="rs-f">
+              <span class="rs-f__label" id="w-dust-l">您是否接受無塵服裝</span>
+              <div class="rs-choices" role="group" aria-labelledby="w-dust-l" data-bind="v-dust">
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="潔淨室(半套無塵服,靜電衣)" checked /><span>潔淨室(半套無塵服,靜電衣)</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="無塵室(全套無塵服)" checked /><span>無塵室(全套無塵服)</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="都不接受" data-none /><span>都不接受</span></label>
+              </div>
+            </div>
+            <div class="rs-f">
+              <span class="rs-f__label" id="w-env-l">你可接受的工作環境</span>
+              <div class="rs-choices" role="group" aria-labelledby="w-env-l" data-bind="v-env">
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="機器噪音" checked /><span>機器噪音</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="高溫" checked /><span>高溫</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="化學溶劑" checked /><span>化學溶劑</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="粉塵" checked /><span>粉塵</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="都不接受" data-none /><span>都不接受</span></label>
+              </div>
+            </div>
+            <div class="rs-f">
+              <span class="rs-f__label" id="w-tool-l">你是否接受相關工作器具</span>
+              <div class="rs-choices" role="group" aria-labelledby="w-tool-l" data-bind="v-tool">
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="烙鐵" checked /><span>烙鐵</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="放大鏡" checked /><span>放大鏡</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="顯微鏡" checked /><span>顯微鏡</span></label>
+                <label class="rs-opt rs-opt--check"><input type="checkbox" value="都不接受" data-none /><span>都不接受</span></label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <footer class="rs-modal__foot">
+          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>返回</button>
+          <button class="rs-mbtn rs-mbtn--ok" type="submit">儲存</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- 編輯工作經歷 -->
+    <dialog class="rs-modal" id="m-job" aria-labelledby="m-job-title">
+      <form class="rs-modal__box" data-kind="job" novalidate>
+        <header class="rs-modal__head">
+          <h2 class="rs-modal__title" id="m-job-title">編輯工作經歷</h2>
+          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
+        </header>
+        <div class="rs-modal__body">
+          <div class="rs-f-row">
+            <div class="rs-f" data-f="title">
+              <label class="rs-f__label" for="j-title">職稱<b class="rs-req" aria-hidden="true">*</b></label>
+              <input class="rs-input" id="j-title" name="title" autocomplete="off" required />
+            </div>
+            <div class="rs-f" data-f="co">
+              <label class="rs-f__label" for="j-co">公司名稱<b class="rs-req" aria-hidden="true">*</b></label>
+              <input class="rs-input" id="j-co" name="co" autocomplete="off" required />
+            </div>
+          </div>
+          <div class="rs-f rs-f--term">
+            <div class="rs-f__bar">
+              <span class="rs-f__label" id="j-term-l">任職期間</span>
+              <label class="rs-opt rs-opt--check"><input type="checkbox" id="j-now" name="now" /><span>目前在職</span></label>
+            </div>
+            <div class="rs-f-row rs-f-row--date" role="group" aria-labelledby="j-term-l">
+              <div class="rs-f rs-f--date">
+                <span class="rs-f__label rs-f__label--sub" id="j-from-l">開始日期</span>
+                <div class="rs-date" role="group" aria-labelledby="j-from-l">
+                  <input class="rs-input" name="y1" inputmode="numeric" maxlength="4" placeholder="西元年" aria-label="開始西元年" />
+                  <select class="rs-input rs-select" name="m1" data-months aria-label="開始月份"></select>
+                </div>
+              </div>
+              <div class="rs-f rs-f--date" data-f="to">
+                <span class="rs-f__label rs-f__label--sub" id="j-to-l">結束日期</span>
+                <div class="rs-date" role="group" aria-labelledby="j-to-l">
+                  <input class="rs-input" name="y2" inputmode="numeric" maxlength="4" placeholder="西元年" aria-label="結束西元年" />
+                  <select class="rs-input rs-select" name="m2" data-months aria-label="結束月份"></select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="rs-modal__foot">
+          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>返回</button>
+          <button class="rs-mbtn rs-mbtn--ok" type="submit" id="j-submit">新增</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- 新增／編輯學歷 -->
+    <dialog class="rs-modal" id="m-edu" aria-labelledby="m-edu-title">
+      <form class="rs-modal__box" data-kind="edu" novalidate>
+        <header class="rs-modal__head">
+          <h2 class="rs-modal__title" id="m-edu-title">新增學歷</h2>
+          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
+        </header>
+        <div class="rs-modal__body">
+          <div class="rs-f-row">
+            <div class="rs-f" data-f="school">
+              <label class="rs-f__label" for="e-school">學校名稱<b class="rs-req" aria-hidden="true">*</b></label>
+              <input class="rs-input" id="e-school" name="school" placeholder="請輸入學校名稱" autocomplete="off" required />
+            </div>
+            <div class="rs-f">
+              <label class="rs-f__label" for="e-major">科系</label>
+              <input class="rs-input" id="e-major" name="major" placeholder="請輸入科系" autocomplete="off" />
+            </div>
+          </div>
+          <div class="rs-f-row">
+            <div class="rs-f">
+              <label class="rs-f__label" for="e-level">學歷</label>
+              <select class="rs-input rs-select" id="e-level" name="level">
+                <option value="">請選擇</option>
+                <option>國中（含）以下</option>
+                <option>高中／高職</option>
+                <option>專科</option>
+                <option>大學</option>
+                <option>碩士</option>
+                <option>博士</option>
+              </select>
+            </div>
+            <div class="rs-f">
+              <label class="rs-f__label" for="e-state">就學狀態</label>
+              <select class="rs-input rs-select" id="e-state" name="state">
+                <option value="">請選擇</option>
+                <option>畢業</option>
+                <option>就學中</option>
+                <option>肄業</option>
+              </select>
+            </div>
+          </div>
+          <div class="rs-f rs-f--term">
+            <span class="rs-f__label" id="e-term-l">就學期間</span>
+            <div class="rs-f-row rs-f-row--date" role="group" aria-labelledby="e-term-l">
+              <div class="rs-f rs-f--date">
+                <span class="rs-f__label rs-f__label--sub" id="e-from-l">開始日期</span>
+                <div class="rs-date" role="group" aria-labelledby="e-from-l">
+                  <input class="rs-input" name="y1" inputmode="numeric" maxlength="4" placeholder="西元年" aria-label="開始西元年" />
+                  <select class="rs-input rs-select" name="m1" data-months aria-label="開始月份"></select>
+                </div>
+              </div>
+              <div class="rs-f rs-f--date">
+                <span class="rs-f__label rs-f__label--sub" id="e-to-l">結束日期</span>
+                <div class="rs-date" role="group" aria-labelledby="e-to-l">
+                  <input class="rs-input" name="y2" inputmode="numeric" maxlength="4" placeholder="西元年" aria-label="結束西元年" />
+                  <select class="rs-input rs-select" name="m2" data-months aria-label="結束月份"></select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="rs-modal__foot">
+          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>返回</button>
+          <button class="rs-mbtn rs-mbtn--ok" type="submit" id="e-submit">新增</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- 刪除確認（工作經歷、學歷、證照共用） -->
+    <dialog class="rs-modal rs-modal--sm" id="m-del" aria-labelledby="m-del-title">
+      <form class="rs-modal__box" data-kind="del">
+        <header class="rs-modal__head">
+          <h2 class="rs-modal__title" id="m-del-title">確認刪除</h2>
+          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
+        </header>
+        <div class="rs-modal__body">
+          <p class="rs-del__msg" id="m-del-msg"></p>
+          <p class="rs-del__hint">刪除後無法復原。</p>
+        </div>
+        <footer class="rs-modal__foot">
+          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>返回</button>
+          <button class="rs-mbtn rs-mbtn--danger" type="submit">刪除</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <datalist id="dl-cert">
+      <option value="Google Analytics 認證"></option>
+      <option value="堆高機操作證照"></option>
+      <option value="丙級技術士"></option>
+      <option value="職業安全衛生業務主管"></option>
+      <option value="TOEIC 多益測驗"></option>
+      <option value="普通重型機車駕照"></option>
+      <option value="普通小型車駕照"></option>
+    </datalist>
+    <datalist id="dl-issuer">
+      <option value="Google Skillshop"></option>
+      <option value="勞動部勞動力發展署"></option>
+      <option value="勞動部職業安全衛生署"></option>
+      <option value="財團法人語言訓練測驗中心"></option>
+      <option value="交通部公路局"></option>
+    </datalist>
+
+    <!-- 共用頁尾（partials/footer.html） -->
+    <div data-include="partials/footer.html"></div>
+
+    <script src="js/header.js"></script>
+    <script src="js/include.js"></script>
+    <script src="js/account.js"></script>
+    <script src="js/resume.js"></script>
+    <script src="js/resume-edit.js"></script>
+  </body>
+</html>

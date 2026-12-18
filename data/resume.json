@@ -1,0 +1,99 @@
+{
+  "_comment": "員工履歷資料（我的履歷 resume.html 載入時讀取）。日期一律 YYYY-MM 或 YYYY-MM-DD；沒有的欄位用 null 或空陣列。",
+  "employeeId": "E000123",
+  "lastUpdated": "2026-12-16T14:20:00",
+
+  "profile": {
+    "name": "王小明",
+    "gender": "男",
+    "age": 35,
+    "employmentStatus": "就職中",
+    "avatar": null
+  },
+
+  "completion": {
+    "percent": 40,
+    "sections": {
+      "basic": false,
+      "contact": false,
+      "desiredJob": true,
+      "workExperience": true,
+      "education": false,
+      "certificates": true
+    }
+  },
+
+  "basic": {
+    "nationality": "台灣",
+    "idNumber": "A123456789",
+    "birthday": "1987-03-05",
+    "transportation": ["機車", "自小客車", "大眾運輸"]
+  },
+
+  "contact": {
+    "landline": "03-3554436",
+    "mobile": "0987654321",
+    "email": "tete@jbjob.com.tw",
+    "lineId": "jason4654",
+    "address": {
+      "zipCode": "330",
+      "city": "桃園市",
+      "district": "桃園區",
+      "detail": "同德里中正路1071號6樓之3"
+    }
+  },
+
+  "desiredJob": {
+    "employmentStatus": "就職中",
+    "expectedSalary": 35000,
+    "needLodging": true,
+    "planFurtherStudy": true,
+    "workHours": ["12H"],
+    "shifts": ["排休", "中班", "夜班"],
+    "overtime": ["平日加班", "假日加班"],
+    "physicalWork": ["搬重物", "久蹲", "久坐", "久站", "走動"],
+    "locations": [
+      { "city": "桃園市", "district": "桃園區" },
+      { "city": "桃園市", "district": "八德區" },
+      { "city": "桃園市", "district": "中壢區" }
+    ],
+    "cleanroomWear": ["潔淨室(半套無塵服,靜電衣)", "無塵室(全套無塵服)"],
+    "environment": ["機器噪音", "高溫", "化學溶劑", "粉塵"],
+    "tools": ["烙鐵", "放大鏡", "顯微鏡"]
+  },
+
+  "workExperience": [
+    {
+      "title": "物流理貨員",
+      "company": "XX 物流股份有限公司",
+      "startDate": "2023-03",
+      "endDate": "2025-05",
+      "current": false
+    }
+  ],
+
+  "education": [],
+
+  "certificates": [
+    {
+      "name": "Google Analytics 認證",
+      "issuer": "Google Skillshop",
+      "number": null,
+      "issueDate": "2026-06",
+      "expiryDate": null,
+      "permanent": true,
+      "score": null,
+      "attachment": null
+    },
+    {
+      "name": "堆高機操作證照",
+      "issuer": "勞動部勞動力發展署",
+      "number": null,
+      "issueDate": "2024-03",
+      "expiryDate": null,
+      "permanent": true,
+      "score": null,
+      "attachment": null
+    }
+  ]
+}

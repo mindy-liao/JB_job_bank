@@ -1,0 +1,1343 @@
+/* ===== 會員管理：我的履歷 =====
+   Figma：我的履歷(≥1200px / ≥768px / ≥375px)＋手機履歷元件（收合／展開）
+   斷點：<768 手機（區塊可收合）、768–1199 平板（總覽合併成一張卡）、≥1200 桌機（右側履歷完成度）*/
+@import url("reset.css");
+@import url("variables.css");
+@import url("font.css");
+@import url("layout.css");
+
+body {
+  min-width: 375px;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: "Noto Sans TC", "Noto Sans", sans-serif;
+  font-size: 16px;
+}
+button {
+  font-family: inherit;
+}
+dl,
+dd {
+  margin: 0;
+}
+:root {
+  overflow-x: clip;
+}
+
+/* ───── 版面 ───── */
+/* Figma 文字行高約為字級 ×1.2（22px→26、14px→17），不採瀏覽器預設的 normal */
+.rs {
+  line-height: 1.2;
+}
+.rs__wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.rs-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rs-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rs-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* ───── 標題列 + 匯出 ───── */
+.rs-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rs-top__title {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--color-black);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+.rs-export {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 60px;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0.7px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.rs-btn img {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+/* 手機：只顯示圖示（Figma 375） */
+.rs-btn__txt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.rs-btn--outline {
+  border-color: var(--color-blue-1);
+  background: var(--color-white);
+  color: var(--color-blue-1);
+}
+.rs-btn--outline:hover {
+  background: var(--color-blue-3);
+}
+.rs-btn--solid,
+.rs-btn--add {
+  background: var(--color-blue-1);
+  color: var(--color-white);
+}
+.rs-btn--solid:hover,
+.rs-btn--add:hover {
+  background: var(--color-primary);
+}
+.rs-btn--add {
+  min-width: 96px;
+}
+
+/* ───── 履歷完成度 ───── */
+.rs-done {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  order: -1;
+  min-width: 0;
+}
+.rs-done__head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.rs-done__label {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.rs-done__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+.rs-done__title {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.rs-done__pct {
+  display: flex;
+  align-items: flex-end;
+  flex-shrink: 0;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+.rs-done__pct b {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+.rs-done__pct span {
+  font-size: 16px;
+}
+.rs-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 64px;
+  background: var(--color-gray-3);
+  overflow: hidden;
+}
+.rs-bar__fill {
+  height: 100%;
+  border-radius: 64px;
+  background: var(--color-primary);
+}
+.rs-done__list {
+  display: none;
+}
+
+/* ───── 個人資料（頭貼 + 姓名 + 更新時間）───── */
+.rs-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  background: var(--color-white);
+}
+.rs-profile__avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 81px;
+  height: 81px;
+  padding: 0 8px;
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  background: var(--color-blue-3);
+  overflow: hidden;
+}
+button.rs-profile__avatar {
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+button.rs-profile__avatar:hover {
+  opacity: 0.8;
+}
+button.rs-profile__avatar:focus-visible {
+  outline: 2px solid var(--color-blue-1);
+  outline-offset: 2px;
+}
+.rs-profile__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rs-profile__avatar.has-photo {
+  padding: 0;
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  background: var(--color-blue-3);
+}
+.rs-profile__avatar.has-photo .rs-profile__ph {
+  display: none;
+}
+.rs-profile__ph--m {
+  width: 63px;
+  height: auto;
+  aspect-ratio: 70 / 56;
+}
+.rs-profile__ph--d {
+  display: none;
+}
+.rs-profile__info {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 0;
+}
+.rs-profile__name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  white-space: nowrap;
+}
+.rs-profile__meta {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  color: var(--color-gray-1);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.rs-sep {
+  flex-shrink: 0;
+  width: 1px;
+  background: var(--color-disabled);
+}
+.rs-profile__update {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: var(--color-gray-1);
+  font-size: 12px;
+}
+.rs-profile__clock--d {
+  display: none;
+}
+.rs-profile__clock--m {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+/* ───── 區塊卡片（手機＝可收合）───── */
+.rs-card {
+  border: 1px solid var(--color-divider);
+  border-radius: 12px;
+  background: var(--color-white);
+}
+.rs-card__head {
+  display: flex;
+}
+.rs-card__toggle {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 12px 16px;
+  text-align: left;
+}
+.rs-card__title {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.9px;
+  white-space: nowrap;
+}
+.rs-tag {
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--color-danger-secondary);
+  color: var(--color-danger-main);
+  font-size: 14px;
+  font-style: normal;
+  white-space: nowrap;
+}
+.rs-chev {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  background: url("../assets/icons/resume/chevron-down.svg") center / 100% 100% no-repeat;
+}
+[aria-expanded="true"] > .rs-chev {
+  background-image: url("../assets/icons/resume/chevron-up.svg");
+}
+.rs-edit {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+.rs-edit img {
+  width: 24px;
+  height: 24px;
+}
+.rs-edit:hover {
+  opacity: 0.7;
+}
+.rs-edit--head {
+  display: none; /* 手機：編輯鈕在展開內容內 */
+}
+.rs-card__body {
+  display: none;
+  flex-direction: column;
+  padding: 8px;
+  border-top: 1px solid var(--color-divider);
+}
+.rs-card__body--plain {
+  border-top: 0;
+}
+.rs-card.is-open > .rs-card__body {
+  display: flex;
+}
+.rs-edit-row {
+  display: flex;
+  justify-content: flex-end;
+}
+.rs-edit-row--pad {
+  padding: 4px 0 2px;
+}
+
+/* 欄位（上標籤下內容） */
+.rs-fields {
+  display: flex;
+  flex-direction: column;
+}
+.rs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid var(--color-divider);
+}
+.rs-field dt {
+  color: var(--color-gray-2);
+  font-size: 14px;
+}
+.rs-field dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 期望職務：三個子區塊 */
+.rs-card__body:has(> .rs-groups) {
+  gap: 8px;
+}
+.rs-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rs-sub {
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  background: var(--color-white);
+}
+.rs-sub__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: var(--color-primary);
+  font-weight: 700;
+  text-align: left;
+}
+.rs-sub__toggle > span:first-child {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+}
+.rs-sub__body {
+  display: none;
+  flex-direction: column;
+  padding: 8px 12px;
+  border-top: 1px solid var(--color-divider);
+}
+.rs-sub.is-open > .rs-sub__body {
+  display: flex;
+}
+.rs-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--color-divider);
+}
+.rs-row dt {
+  color: var(--color-gray-2);
+}
+.rs-row dd {
+  grid-column: span 2;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 工作經歷、學歷 */
+.rs-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rs-job {
+  display: flex;
+  gap: 12px;
+  padding-top: 0;
+}
+.rs-job__line {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  width: 16px;
+  padding-top: 4px;
+}
+.rs-job__line img {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+}
+.rs-job__line span {
+  flex: 1 1 0;
+  width: 1px;
+  background: var(--color-blue-2);
+}
+.rs-job__main {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.rs-job__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.rs-job__head b {
+  font-weight: 700;
+}
+.rs-job__sep {
+  width: 1px;
+  height: 15px;
+  background: var(--color-blue-2);
+}
+.rs-job__co {
+  color: var(--color-gray-1);
+  font-size: 14px;
+}
+.rs-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rs-empty p {
+  color: var(--color-gray-1);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* 證照、學歷清單（有資料時）*/
+.rs [hidden],
+.rs-modal [hidden] {
+  display: none !important;
+}
+.rs-has {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.rs-has {
+  gap: 8px;
+}
+.rs-add-head {
+  display: none; /* 手機：新增鈕在展開內容右上方（.rs-edit-row） */
+}
+.rs-certs {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rs-cert {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-divider);
+  text-align: left;
+}
+.rs-cert__main {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.rs-cert__name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.rs-cert__issuer,
+.rs-cert__period {
+  color: var(--color-gray-2);
+  font-size: 14px;
+}
+.rs-cert__issuer {
+  overflow-wrap: anywhere;
+}
+.rs-cert__period {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.rs-edu-list,
+.rs-job-list {
+  display: flex;
+  flex-direction: column;
+}
+.rs-job-list > .rs-job:not(:last-child) .rs-job__main,
+.rs-edu-list > .rs-job:not(:last-child) .rs-job__main {
+  padding-bottom: 12px;
+}
+/* 每筆資料的編輯／刪除 */
+.rs-item__acts {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+.rs-act {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.rs-act:hover {
+  opacity: 0.65;
+}
+.rs-act img {
+  width: 24px;
+  height: 24px;
+}
+.rs-del__msg {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.rs-del__hint {
+  color: var(--color-gray-1);
+  font-size: 14px;
+}
+
+/* ───── 平板 ≥768 ───── */
+@media (min-width: 768px) {
+  .rs__wrap {
+    padding: 32px 40px;
+  }
+  .rs-layout {
+    gap: 20px;
+  }
+  .rs-top__title {
+    padding: 8px 0;
+  }
+  .rs-export {
+    gap: 16px;
+  }
+  .rs-btn {
+    min-width: 96px;
+  }
+  .rs-btn--outline {
+    border-radius: 30px;
+  }
+  .rs-btn__txt {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  /* 總覽：一張卡，左＝個人資料、右＝履歷完成度（左側分隔線） */
+  .rs-summary {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    padding: 16px 24px;
+    border: 1px solid var(--color-divider);
+    border-radius: 16px;
+    background: var(--color-white);
+    box-shadow: var(--shadow-block);
+  }
+  .rs-profile {
+    grid-column: 1 / span 3;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .rs-profile__avatar {
+    width: 100px;
+    height: 100px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .rs-profile__ph--m {
+    display: none;
+  }
+  .rs-profile__ph--d {
+    display: block;
+  }
+  .rs-profile__meta {
+    font-size: 16px;
+  }
+  .rs-profile__update {
+    font-size: 14px;
+  }
+  .rs-profile__clock--m {
+    display: none;
+  }
+  .rs-profile__clock--d {
+    display: block;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+  }
+  .rs-done {
+    grid-column: 4 / span 2;
+    align-self: start;
+    order: 0;
+    gap: 16px;
+    padding: 16px;
+    border-left: 1px solid var(--color-divider);
+  }
+  .rs-done__label {
+    gap: 4px;
+  }
+  .rs-done__icon {
+    width: 24px;
+    height: 24px;
+  }
+  .rs-done__title {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.9px;
+  }
+  .rs-done__pct b {
+    font-size: 28px;
+    letter-spacing: 1.4px;
+  }
+  .rs-done__pct span {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+  }
+  .rs-bar {
+    height: 16px;
+  }
+
+  .rs-sections {
+    gap: 20px;
+  }
+
+  /* 區塊卡片：全部展開、不可收合 */
+  .rs-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-block);
+  }
+  .rs-card__head {
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .rs-card__toggle {
+    min-height: 24px;
+    padding: 0;
+    cursor: default;
+    pointer-events: none;
+  }
+  .rs-chev,
+  .rs-edit-row {
+    display: none;
+  }
+  .rs-add-head {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .rs-card__head:has(> .rs-add-head) {
+    align-items: center;
+  }
+  .rs-has {
+    gap: 16px;
+  }
+  .rs-edit--head {
+    display: inline-flex;
+  }
+  .rs-card__body {
+    display: flex;
+    padding: 0;
+    border-top: 0;
+  }
+  .rs-card__body:has(> .rs-groups) {
+    gap: 0;
+  }
+  .rs-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+  .rs-field--wide {
+    grid-column: 1 / -1;
+  }
+
+  /* 期望職務：三組標題 + 列表，不收合 */
+  .rs-groups {
+    gap: 16px;
+  }
+  .rs-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border: 0;
+    border-radius: 0;
+  }
+  .rs-sub__toggle {
+    min-height: 0;
+    padding: 0;
+    color: var(--color-blue-1);
+    cursor: default;
+    pointer-events: none;
+  }
+  .rs-sub__toggle .rs-chev {
+    display: none;
+  }
+  .rs-sub__body {
+    display: flex;
+    padding: 0;
+    border-top: 0;
+  }
+  .rs-row {
+    min-height: 44px;
+  }
+
+  .rs-pair {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .rs-pair > .rs-card {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* ───── 桌機 ≥1200 ───── */
+@media (min-width: 1200px) {
+  .rs__wrap {
+    gap: 16px;
+    padding: 32px 100px;
+  }
+  .rs-layout {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+  /* 總覽拆成兩張卡：個人資料（左 3 欄）、履歷完成度（右 1 欄，含各區塊完成狀態） */
+  .rs-summary {
+    display: contents;
+  }
+  .rs-profile {
+    grid-column: 1 / span 3;
+    grid-row: 1;
+    padding: 16px 24px;
+    border: 1px solid var(--color-divider);
+    border-radius: 16px;
+    background: var(--color-white);
+    box-shadow: var(--shadow-block);
+  }
+  .rs-done {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+    border: 1px solid var(--color-divider);
+    border-left: 1px solid var(--color-divider);
+    border-radius: 16px;
+    background: var(--color-white);
+    box-shadow: var(--shadow-block);
+    overflow: hidden;
+  }
+  .rs-done__pct b {
+    font-size: 32px;
+    letter-spacing: 1.6px;
+  }
+  .rs-done__pct span {
+    font-size: 28px;
+    letter-spacing: 1.4px;
+  }
+  .rs-done__list {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+  }
+  .rs-done__list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    min-height: 48px;
+    padding: 8px;
+    border-top: 1px solid var(--color-divider);
+  }
+  .rs-done__list li span {
+    flex: 1 1 0;
+    min-width: 0;
+    font-weight: 700;
+  }
+  .rs-sections {
+    grid-column: 1 / span 3;
+    grid-row: 2;
+  }
+}
+
+
+/* ───── 彈出視窗（Figma：新增證照｜桌機 800／平板 560／手機 343）───── */
+.rs-modal {
+  box-shadow: none;
+  width: calc(100% - 32px);
+  max-width: 560px;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-divider);
+  background: var(--color-white);
+  color: var(--color-black);
+  font: inherit;
+  line-height: 1.2;
+  overflow: hidden;
+}
+.rs-modal[open] {
+  display: flex;
+}
+.rs-modal::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+.rs-modal__box {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(100dvh - 32px);
+}
+.rs-modal__head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--color-blue-1);
+  color: var(--color-white);
+}
+.rs-modal__title {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.9px;
+}
+.rs-modal__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+.rs-modal__close:hover {
+  opacity: 0.8;
+}
+.rs-modal__close img {
+  width: 32px;
+  height: 32px;
+}
+.rs-modal__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.rs-modal__foot {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-divider);
+}
+.rs-mbtn {
+  flex: 1 1 0;
+  min-width: 96px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 60px;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0.7px;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.rs-mbtn--back {
+  border-color: var(--color-primary);
+  background: var(--color-white);
+  color: var(--color-primary);
+  letter-spacing: 0;
+}
+.rs-mbtn--back:hover {
+  background: var(--color-blue-3);
+}
+.rs-mbtn--ok {
+  background: var(--color-blue-1);
+  color: var(--color-white);
+}
+.rs-mbtn--ok:hover {
+  background: var(--color-primary);
+}
+.rs-mbtn--danger {
+  background: var(--color-danger-main);
+  color: var(--color-white);
+}
+.rs-mbtn--danger:hover {
+  background: var(--color-danger-press);
+}
+
+/* 表單欄位 */
+.rs-f {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.rs-f__label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-black);
+}
+.rs-f__label--sub {
+  color: var(--color-gray-1);
+}
+.rs-req {
+  color: var(--color-danger-main);
+  font-size: 14px;
+  font-weight: 400;
+}
+.rs-f-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rs-f-row--date {
+  gap: 8px;
+}
+.rs-f--term {
+  gap: 6px;
+}
+.rs-f__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rs-f__bar > .rs-f__label {
+  flex: 1 1 0;
+}
+.rs-date {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.rs-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 45px;
+  padding: 0 12px;
+  border: 1px solid var(--color-divider);
+  border-radius: 10px;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.rs-input::placeholder {
+  color: var(--color-gray-1);
+  opacity: 1;
+}
+.rs-input:hover {
+  border-color: var(--color-blue-2);
+}
+.rs-input:focus-visible {
+  border-color: var(--color-blue-1);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(8, 110, 251, 0.2);
+}
+.rs-input:disabled {
+  background-color: var(--color-gray-3);
+  color: var(--color-gray-2);
+  cursor: not-allowed;
+}
+.rs-select,
+.rs-input--combo {
+  padding-right: 36px;
+  background-image: url("../assets/icons/resume/arrow-down.svg");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 18px 18px;
+}
+.rs-select {
+  appearance: none;
+  cursor: pointer;
+}
+.rs-select:has(option[value=""]:checked) {
+  color: var(--color-gray-1);
+}
+/* 選擇或輸入：用自己的箭頭，隱藏瀏覽器內建的 datalist 箭頭但保留點擊區 */
+.rs-input--combo::-webkit-calendar-picker-indicator {
+  width: 36px;
+  height: 100%;
+  margin: 0 -36px 0 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.rs-suffix {
+  position: relative;
+}
+.rs-suffix .rs-input {
+  padding-right: 64px;
+}
+.rs-suffix span {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  color: var(--color-gray-1);
+  font-size: 14px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.rs-f.is-error .rs-input {
+  border-color: var(--color-danger-main);
+}
+.rs-f__err {
+  color: var(--color-danger-main);
+  font-size: 12px;
+}
+
+/* 勾選／單選 */
+.rs-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.rs-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.rs-opt input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+}
+.rs-opt--check input {
+  border: 1px solid var(--color-gray-1);
+  border-radius: 4px;
+  background: var(--color-white) center / 12px 12px no-repeat;
+}
+.rs-opt--check input:checked {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.4 2.4 4.6-5'/%3E%3C/svg%3E");
+}
+.rs-opt--radio input {
+  background: url("../assets/icons/resume/radio-off.svg") center / 16px 16px no-repeat;
+}
+.rs-opt--radio input:checked {
+  background-image: url("../assets/icons/resume/radio-on.svg");
+}
+.rs-opt input:focus-visible {
+  outline: 2px solid var(--color-blue-1);
+  outline-offset: 2px;
+}
+.rs-choices--dist {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--color-blue-3);
+}
+.rs-choices--dist:empty {
+  display: none;
+}
+
+/* 期望職務：三組 */
+.rs-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.rs-group + .rs-group {
+  padding-top: 12px;
+  border-top: 1px solid var(--color-divider);
+}
+.rs-group__title {
+  float: left;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 0;
+  color: var(--color-blue-1);
+  font-weight: 700;
+}
+.rs-group__title + * {
+  clear: both;
+}
+
+/* 工作地點：已選標籤 */
+.rs-f__sub {
+  color: var(--color-gray-1);
+  font-size: 14px;
+}
+.rs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rs-chips:empty {
+  display: none;
+}
+.rs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 4px 10px;
+  border-radius: 8px;
+  background: var(--color-blue-3);
+  color: var(--color-primary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.rs-chip:hover {
+  background: var(--color-blue-2);
+}
+.rs-loc__hint {
+  color: var(--color-gray-1);
+  font-size: 12px;
+}
+.rs-loc__hint.is-max {
+  color: var(--color-danger-main);
+}
+.rs-opt input:disabled,
+.rs-opt input:disabled + span {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 檔案上傳 */
+.rs-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+  border: 1px dashed var(--color-primary);
+  border-radius: 10px;
+  background: var(--color-blue-3);
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.rs-upload:hover,
+.rs-upload.is-drag {
+  background: var(--color-blue-2);
+}
+.rs-upload:has(input:focus-visible) {
+  outline: 2px solid var(--color-blue-1);
+  outline-offset: 2px;
+}
+.rs-upload__main {
+  width: 100%;
+  color: var(--color-primary);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.rs-upload__hint {
+  width: 100%;
+  color: var(--color-gray-1);
+  font-size: 12px;
+}
+.rs-f--attach {
+  gap: 4px;
+}
+
+@media (min-width: 768px) {
+  .rs-modal {
+    border-radius: 16px;
+  }
+  .rs-modal__head {
+    padding: 12px 24px;
+  }
+  .rs-modal__title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+  }
+  .rs-modal__body {
+    gap: 16px;
+    padding: 16px 24px;
+  }
+  .rs-modal__foot {
+    justify-content: flex-end;
+    padding: 16px 24px;
+  }
+  .rs-mbtn {
+    flex: 0 0 auto;
+  }
+  .rs-mbtn--back {
+    padding: 10px 16px;
+  }
+  .rs-mbtn--ok {
+    width: 96px;
+  }
+  .rs-f-row {
+    flex-direction: row;
+    gap: 16px;
+  }
+  .rs-f-row > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .rs-f-row--date {
+    gap: 16px;
+  }
+  .rs-f--term {
+    gap: 8px;
+  }
+  .rs-f--attach {
+    gap: 8px;
+  }
+  .rs-upload {
+    padding: 14px 12px;
+  }
+}
+@media (min-width: 1200px) {
+  .rs-modal {
+    max-width: 800px;
+  }
+}
+.rs-modal.rs-modal--sm {
+  max-width: 420px;
+}
+
+/* 列印：只印履歷內容 */
+@media print {
+  .site-header,
+  .drawer,
+  .drawer-overlay,
+  .line-float,
+  .toast,
+  .state-panel,
+  .site-footer,
+  .rs-export,
+  .rs-edit,
+  .rs-modal {
+    display: none !important;
+  }
+}
