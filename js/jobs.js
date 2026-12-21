@@ -29,7 +29,7 @@ function cardHTML(j) {
     <p class="job-card__desc">${esc(j.desc)}</p>
     <div class="job-card__tags">${j.shifts.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
     <div class="job-card__foot">
-      <a class="agent" href="#"><img class="agent__avatar" src="assets/images/avatar/a${j.avatar}.png" alt="" />LINE 聯絡專員</a>
+      <a class="agent" href="https://page.line.me/vzt2535h?oat__id=5824431&amp;openQrModal=true" target="_blank" rel="noopener"><img class="agent__avatar" src="assets/images/avatar/a${j.avatar}.png" alt="" />LINE 聯絡專員</a>
       <div class="job-card__actions">
         <button class="btn-save" type="button" aria-label="儲存職缺"><i class="ico"></i><span class="lbl">儲存</span></button>
         <button class="btn-share" type="button" aria-label="分享職缺" data-url="${esc(j.url)}"><i class="ico"></i><span class="lbl">分享</span></button>
@@ -136,7 +136,30 @@ listEl.addEventListener("click", (e) => {
 });
 
 // 只有按「找工作」（或在關鍵字欄按 Enter）才篩選；改下拉選單、輸入文字都不會動列表
-form.addEventListener("submit", (e) => { e.preventDefault(); search(); });
+form.addEventListener("submit", (e) => { e.preventDefault(); search(); syncUrl(); });
+
+// 網址參數 ⇄ 搜尋條件（首頁搜尋會帶 ?keyword=&location=&time=，地區、時段可用逗號帶多個）
+function applyUrl() {
+  const q = new URLSearchParams(location.search);
+  if (!["keyword", "location", "time"].some((k) => q.has(k))) return false;
+  form.keyword.value = q.get("keyword") || "";
+  ["location", "time"].forEach((k) => {
+    const list = (q.get(k) || "").split(",").map((v) => v.trim()).filter(Boolean);
+    const sel = form.querySelector(`[data-select="${k}"]`);
+    if (sel && sel.setValues) sel.setValues(list);
+    else form[k].value = list.length ? list.join(",") : searchOptions[k][0];
+  });
+  return true;
+}
+function syncUrl() {
+  const q = new URLSearchParams();
+  const kw = form.keyword.value.trim();
+  if (kw) q.set("keyword", kw);
+  if (form.location.value !== "全部地區") q.set("location", form.location.value);
+  if (form.time.value !== "全部時段") q.set("time", form.time.value);
+  const qs = q.toString();
+  history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+}
 
 // 手機：點搜尋欄展開地點/時段
 form.keyword.addEventListener("focus", () => { if (!mqTablet.matches) bar.classList.add("is-open"); });
@@ -155,16 +178,16 @@ listEl.addEventListener("click", async (e) => {
   if (save) {
     const on = save.classList.toggle("is-saved");
     save.setAttribute("aria-pressed", on);
-    window.showToast?.(on ? "已儲存職缺" : "已取消儲存");
+    window.showToast?.(on ? "已儲存職缺" : "已取消儲存", "", "success");
     return;
   }
   const share = e.target.closest(".btn-share");
   if (share) {
     try {
       await navigator.clipboard.writeText(new URL(share.dataset.url, location.href).href);
-      window.showToast?.("已複製職缺連結");
+      window.showToast?.("已複製職缺連結", "", "success");
     } catch {
-      window.showToast?.("無法複製，請手動複製網址");
+      window.showToast?.("無法複製，請手動複製網址", "", "warning");
     }
   }
 });
@@ -181,7 +204,8 @@ async function init() {
     const data = await res.json();
     allJobs = data.pages.flatMap((p) => p.jobs);
     results = allJobs;
-    render();
+    if (applyUrl()) search(); // 從首頁搜尋過來：直接顯示篩選好的結果
+    else render();
   } catch (err) {
     console.warn("無法讀取 data/jobs.json（請用本機伺服器開啟，例如 VS Code Live Server）", err);
     listEl.innerHTML = '<p class="job-empty">職缺資料載入失敗，請稍後再試。</p>';

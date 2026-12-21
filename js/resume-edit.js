@@ -7,7 +7,7 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const toast = (t, m) => window.showToast && window.showToast(t, m);
+  const toast = (t, m, type) => window.showToast && window.showToast(t, m, type);
   const pad = n => String(n).padStart(2, "0");
   const thisYear = new Date().getFullYear();
 
@@ -308,7 +308,7 @@
       }
       if (bad) return bad.focus(), false;
       applyBind(form);
-      toast("已儲存", "資料已更新");
+      toast("已儲存", "資料已更新", "success");
       return true;
     },
 
@@ -324,7 +324,7 @@
       applyBind(form);
       locSaved = locDraft.map(x => x.slice());
       document.getElementById("v-loc").textContent = locText(locSaved) || "未填寫";
-      toast("已儲存", "期望職務已更新");
+      toast("已儲存", "期望職務已更新", "success");
       return true;
     },
 
@@ -341,7 +341,7 @@
       const dist = $("#t-dist", form).value;
       document.getElementById("v-addr").textContent =
         (ZIP[dist] || "") + $("#t-city", form).value + dist + $("#t-detail", form).value.trim();
-      toast("已儲存", "聯絡方式已更新");
+      toast("已儲存", "聯絡方式已更新", "success");
       return true;
     },
 
@@ -373,7 +373,7 @@
         now
       });
       renderJobs();
-      toast("已儲存", editing ? "工作經歷已更新" : "工作經歷已新增");
+      toast("已儲存", editing ? "工作經歷已更新" : "工作經歷已新增", "success");
       return true;
     },
 
@@ -408,7 +408,7 @@
         y2: F(form, "y2").value, m2: F(form, "m2").value
       });
       renderEdus();
-      toast("已儲存", editing ? "學歷已更新" : "學歷已新增");
+      toast("已儲存", editing ? "學歷已更新" : "學歷已新增", "success");
       return true;
     },
 
@@ -458,7 +458,7 @@
       };
       const editing = saveItem(certs, form, item);
       renderCerts();
-      toast("已儲存", editing ? "證照已更新" : "證照已新增");
+      toast("已儲存", editing ? "證照已更新" : "證照已新增", "success");
       return true;
     }
   };
@@ -588,14 +588,14 @@
     avFile.value = "";
     if (!f) return;
     if (!/\.(png|jpe?g)$/i.test(f.name) || !/^image\/(png|jpeg)$/.test(f.type))
-      return toast("不支援的格式", "大頭照僅支援 PNG、JPG、JPEG");
+      return toast("不支援的格式", "大頭照僅支援 PNG、JPG、JPEG", "warning");
     if (avUrl) URL.revokeObjectURL(avUrl);
     avUrl = URL.createObjectURL(f); // TODO：串接後端上傳
     avImg.src = avUrl;
     avImg.hidden = false;
     avBtn.classList.add("has-photo");
     touchUpdated();
-    toast("已更新", "大頭照已更新");
+    toast("已更新", "大頭照已更新", "success");
   });
 
   /* ───── 工作經歷、學歷、證照：清單（每筆可編輯／刪除）───── */
@@ -758,7 +758,7 @@
     pendingDel = () => {
       arr.splice(idx, 1);
       ({ job: renderJobs, edu: renderEdus, cert: renderCerts })[kind]();
-      toast("已刪除", `${noun}已刪除`);
+      toast("已刪除", `${noun}已刪除`, "success");
     };
     openModal(document.getElementById("m-del"), from);
   }
@@ -791,8 +791,8 @@
   const box = $("#c-file-box");
   function pickFile(file) {
     if (!file) return;
-    if (file.size > 20 * 1024 * 1024) return toast("檔案過大", "檔案請小於 20 MB");
-    if (!/\.(pdf|jpe?g|png|gif)$/i.test(file.name)) return toast("不支援的格式", "請上傳 PDF、JPG、JPEG、PNG 或 GIF");
+    if (file.size > 20 * 1024 * 1024) return toast("檔案過大", "檔案請小於 20 MB", "warning");
+    if (!/\.(pdf|jpe?g|png|gif)$/i.test(file.name)) return toast("不支援的格式", "請上傳 PDF、JPG、JPEG、PNG 或 GIF", "warning");
     setFile(file.name);
   }
   fileInput.addEventListener("change", () => {

@@ -1,4 +1,7 @@
-/* 依 JSON 資料產生精選 / 熱門職缺卡片（資料：data/featured-jobs.json、data/hot-jobs.json） */
+/* 首頁精選 / 熱門職缺卡片
+   - data/featured-jobs.json、data/hot-jobs.json 只記要顯示哪些職缺（id；精選另有卡片圖片 image）
+   - 標題、薪資、地區、班別一律從 data/jobs.json（找工作、職缺詳細頁用的同一份）取出
+   - 點卡片進入該職缺的詳細頁 detail.html?id=職缺編號 */
 (function () {
   const featuredList = document.getElementById("featured-list");
   const hotList = document.getElementById("hot-list");
@@ -16,39 +19,57 @@
   }
 
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  // 薪資：時薪 200-270 元（上下限相同則只顯示一個）
-  const salaryText = j => "時薪 " + (j.salaryFrom === j.salaryTo ? j.salaryFrom : j.salaryFrom + "-" + j.salaryTo) + " 元";
+  // 薪資：時薪 200-270 元（上下限相同或沒有上限則只顯示一個）
+  const salaryText = j =>
+    j.salaryFrom == null ? j.salary || "" :
+    "時薪 " + (!j.salaryTo || j.salaryFrom === j.salaryTo ? j.salaryFrom : j.salaryFrom + "-" + j.salaryTo) + " 元";
+  const detailUrl = j => j.url || (j.id != null ? "detail.html?id=" + j.id : "#");
+
+  // 依清單的 id 從 jobs.json 取出完整職缺；找不到（已下架）就略過
+  function pick(list, byId) {
+    return list
+      .map(x => (byId.has(x.id) ? { ...byId.get(x.id), image: x.image } : null))
+      .filter(Boolean);
+  }
 
   function renderFeatured(jobs) {
     featuredList.innerHTML = jobs.map(job => `
-    <a class="card-featured" href="${esc(job.url || "#")}" data-anim="fadeInRight">
+    <a class="card-featured" href="${esc(detailUrl(job))}" data-anim="fadeInRight">
       <div class="card-image"><img src="${esc(job.image)}" alt="${esc(job.title)}"></div>
       <div class="card-body">
         <p class="card-title">${esc(job.title)}</p>
-        ${job.price ? `<p class="card-price">${esc(job.price)}</p>` : ""}
+        ${job.price || job.salaryFrom != null ? `<p class="card-price">${esc(job.price || salaryText(job))}</p>` : ""}
       </div>
     </a>`).join("");
   }
 
   function renderHot(jobs) {
     hotList.innerHTML = jobs.map(job => `
-    <a class="card-hot" href="${esc(job.url || "#")}" data-anim="fadeInUp">
+    <a class="card-hot" href="${esc(detailUrl(job))}" data-anim="fadeInUp">
       <p class="card-title">${esc(job.title)}</p>
-      <div class="card-tags">${job.shifts.map(s => `<span class="tag-shift">${esc(s)}</span>`).join("")}</div>
+      <div class="card-tags">${(job.shifts || []).map(s => `<span class="tag-shift">${esc(s)}</span>`).join("")}</div>
       <ul class="card-info">
-        <li><img src="assets/icons/ui/salary.svg" alt=""><span>${esc(job.salary || salaryText(job))}</span></li>
-        <li><img src="assets/icons/ui/location.svg" alt=""><span>${esc(job.city)}</span></li>
+        <li><img src="assets/icons/ui/salary.svg" alt=""><span>${esc(salaryText(job))}</span></li>
+        <li><img src="assets/icons/ui/location.svg" alt=""><span>${esc(job.cities ? job.cities.join("、") : job.city)}</span></li>
       </ul>
     </a>`).join("");
   }
 
   async function init() {
-    const [featured, hot] = await Promise.all([
-      loadJson("data/featured-jobs.json", featuredJobs),
-      loadJson("data/hot-jobs.json", hotJobs)
+    const [featured, hot, all] = await Promise.all([
+      loadJson("data/featured-jobs.json", null),
+      loadJson("data/hot-jobs.json", null),
+      loadJson("data/jobs.json", null)
     ]);
-    renderFeatured(featured);
-    renderHot(hot);
+    if (featured && hot && all) {
+      const byId = new Map(all.pages.flatMap(p => p.jobs).map(j => [j.id, j]));
+      renderFeatured(pick(featured, byId));
+      renderHot(pick(hot, byId));
+    } else {
+      // 讀不到 JSON（例如直接用 file:// 開啟）：改用 data.js 的備用資料
+      renderFeatured(featuredJobs);
+      renderHot(hotJobs);
+    }
     setupFeaturedScroll();
     // 卡片是動態產生的，產生後再交給捲動特效
     if (window.scrollAnim) scrollAnim.observe(document.querySelectorAll("#featured-list [data-anim], #hot-list [data-anim]"));

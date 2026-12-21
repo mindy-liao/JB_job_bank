@@ -9,8 +9,16 @@
     });
   });
 
-  // 搜尋（目前僅示範，不送出）
-  document.getElementById("search-form").addEventListener("submit", e => {
+  // 搜尋 → 前往找工作頁並帶入條件（jobs.html?keyword=…&location=…&time=…），找工作頁會直接顯示篩選結果
+  const form = document.getElementById("search-form");
+  form.addEventListener("submit", e => {
     e.preventDefault();
+    const q = new URLSearchParams();
+    const kw = form.keyword.value.trim();
+    if (kw) q.set("keyword", kw);
+    if (form.location.value !== "全部地區") q.set("location", form.location.value);
+    if (form.time.value !== "全部時段") q.set("time", form.time.value);
+    const qs = q.toString();
+    location.href = "jobs.html" + (qs ? "?" + qs : "");
   });
 })();

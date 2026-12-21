@@ -13,7 +13,7 @@
     return;
   }
 
-  const toast = (title, msg) => window.showToast && window.showToast(title, msg);
+  const toast = (title, msg, type) => window.showToast && window.showToast(title, msg, type);
 
   // 尚未開放（頁首載入後 showToast 才會存在，所以點擊時才呼叫）
   document.addEventListener("click", e => {
@@ -76,7 +76,7 @@
       document.querySelector(".profile__name").textContent = v;
       document.querySelectorAll(".hd-member__name").forEach(el => (el.textContent = v));
       closeModal();
-      toast("已儲存", "姓名已更新");
+      toast("已儲存", "姓名已更新", "success");
     });
   }
 
@@ -160,7 +160,7 @@
       const top = document.querySelector(".profile__email");
       if (top) top.textContent = data.email;
       leave();
-      toast("已儲存", "個人資料已更新");
+      toast("已儲存", "個人資料已更新", "success");
     });
   }
 
@@ -210,7 +210,7 @@
     if (firstBad) { firstBad.focus(); return; }
 
     // TODO：串接後端變更密碼 API
-    toast("密碼已變更", "下次請使用新密碼登入");
+    toast("密碼已變更", "下次請使用新密碼登入", "success");
     setTimeout(() => { location.href = "account.html"; }, 1200);
   });
 })();

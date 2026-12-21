@@ -21,7 +21,12 @@
     <main class="rs">
       <div class="rs__wrap">
         <div class="rs-top">
-          <h1 class="rs-top__title">我的履歷</h1>
+          <h1 class="rs-top__title">
+            <a class="rs-back" href="account.html" aria-label="返回帳號管理">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            我的履歷
+          </h1>
           <div class="rs-export">
             <button class="rs-btn rs-btn--outline" type="button" data-soon="匯出PDF" aria-label="匯出PDF">
               <img src="assets/icons/resume/export.svg" alt="" width="20" height="20" />
@@ -273,7 +278,7 @@
       <form class="rs-modal__box" data-kind="cert" novalidate>
         <header class="rs-modal__head">
           <h2 class="rs-modal__title" id="m-cert-title">新增證照</h2>
-          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
+          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
         </header>
         <div class="rs-modal__body">
           <div class="rs-f-row">
@@ -331,7 +336,7 @@
           </div>
         </div>
         <footer class="rs-modal__foot">
-          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>返回</button>
+          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>取消</button>
           <button class="rs-mbtn rs-mbtn--ok" type="submit" id="c-submit">新增</button>
         </footer>
       </form>
@@ -342,7 +347,7 @@
       <form class="rs-modal__box" data-kind="bind" novalidate>
         <header class="rs-modal__head">
           <h2 class="rs-modal__title" id="m-basic-title">編輯基本資料</h2>
-          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
+          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
         </header>
         <div class="rs-modal__body">
           <div class="rs-f-row">
@@ -376,7 +381,7 @@
           </div>
         </div>
         <footer class="rs-modal__foot">
-          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>返回</button>
+          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>取消</button>
           <button class="rs-mbtn rs-mbtn--ok" type="submit">儲存</button>
         </footer>
       </form>
@@ -387,7 +392,7 @@
       <form class="rs-modal__box" data-kind="contact" novalidate>
         <header class="rs-modal__head">
           <h2 class="rs-modal__title" id="m-contact-title">編輯聯絡方式</h2>
-          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
+          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
         </header>
         <div class="rs-modal__body">
           <div class="rs-f-row">
@@ -414,7 +419,7 @@
           </div>
         </div>
         <footer class="rs-modal__foot">
-          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>返回</button>
+          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>取消</button>
           <button class="rs-mbtn rs-mbtn--ok" type="submit">儲存</button>
         </footer>
       </form>
@@ -425,7 +430,7 @@
       <form class="rs-modal__box" data-kind="wish" novalidate>
         <header class="rs-modal__head">
           <h2 class="rs-modal__title" id="m-wish-title">編輯期望職務</h2>
-          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
+          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
         </header>
         <div class="rs-modal__body">
           <fieldset class="rs-group">
@@ -546,7 +551,7 @@
           </fieldset>
         </div>
         <footer class="rs-modal__foot">
-          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>返回</button>
+          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>取消</button>
           <button class="rs-mbtn rs-mbtn--ok" type="submit">儲存</button>
         </footer>
       </form>
@@ -557,7 +562,7 @@
       <form class="rs-modal__box" data-kind="job" novalidate>
         <header class="rs-modal__head">
           <h2 class="rs-modal__title" id="m-job-title">編輯工作經歷</h2>
-          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
+          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
         </header>
         <div class="rs-modal__body">
           <div class="rs-f-row">
@@ -594,7 +599,7 @@
           </div>
         </div>
         <footer class="rs-modal__foot">
-          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>返回</button>
+          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>取消</button>
           <button class="rs-mbtn rs-mbtn--ok" type="submit" id="j-submit">新增</button>
         </footer>
       </form>
@@ -605,7 +610,7 @@
       <form class="rs-modal__box" data-kind="edu" novalidate>
         <header class="rs-modal__head">
           <h2 class="rs-modal__title" id="m-edu-title">新增學歷</h2>
-          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
+          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
         </header>
         <div class="rs-modal__body">
           <div class="rs-f" data-f="school">
@@ -669,7 +674,7 @@
           </div>
         </div>
         <footer class="rs-modal__foot">
-          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>返回</button>
+          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>取消</button>
           <button class="rs-mbtn rs-mbtn--ok" type="submit" id="e-submit">新增</button>
         </footer>
       </form>
@@ -678,35 +683,40 @@
     <!-- 刪除確認（工作經歷、學歷、證照共用） -->
     <dialog class="rs-modal rs-modal--sm" id="m-del" aria-labelledby="m-del-title">
       <form class="rs-modal__box" data-kind="del">
-        <header class="rs-modal__head">
-          <h2 class="rs-modal__title" id="m-del-title">確認刪除</h2>
-          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
-        </header>
-        <div class="rs-modal__body">
-          <p class="rs-del__msg" id="m-del-msg"></p>
-          <p class="rs-del__hint">刪除後無法復原。</p>
+        <div class="rs-pop">
+          <img class="rs-pop__icon" src="assets/icons/resume/warning-triangle.svg" alt="" width="64" height="64" />
+          <div class="rs-pop__msg">
+            <h2 class="rs-pop__title" id="m-del-title">確認刪除</h2>
+            <div class="rs-pop__desc">
+              <p id="m-del-msg"></p>
+              <p>刪除後無法復原。</p>
+            </div>
+          </div>
+          <div class="rs-pop__actions">
+            <button class="rs-mbtn rs-mbtn--back" type="button" data-close>取消</button>
+            <button class="rs-mbtn rs-mbtn--danger" type="submit">刪除</button>
+          </div>
         </div>
-        <footer class="rs-modal__foot">
-          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>返回</button>
-          <button class="rs-mbtn rs-mbtn--danger" type="submit">刪除</button>
-        </footer>
       </form>
     </dialog>
 
     <!-- 尚未儲存的提醒（點背景或按 Esc 時，若內容有修改就會出現） -->
     <dialog class="rs-modal rs-modal--sm" id="m-leave" aria-labelledby="m-leave-title">
       <form class="rs-modal__box" data-kind="leave">
-        <header class="rs-modal__head">
-          <h2 class="rs-modal__title" id="m-leave-title">尚未儲存</h2>
-        </header>
-        <div class="rs-modal__body">
-          <p class="rs-del__msg">您有尚未儲存的內容，是否要繼續編輯？</p>
-          <p class="rs-del__hint">選擇「放棄編輯」會關閉視窗，已修改的內容不會儲存。</p>
+        <div class="rs-pop">
+          <img class="rs-pop__icon" src="assets/icons/resume/warning-triangle.svg" alt="" width="64" height="64" />
+          <div class="rs-pop__msg">
+            <h2 class="rs-pop__title" id="m-leave-title">尚未儲存</h2>
+            <div class="rs-pop__desc">
+              <p>您有尚未儲存的內容，是否要繼續編輯？</p>
+              <p>選擇「放棄編輯」會關閉視窗，已修改的內容不會儲存。</p>
+            </div>
+          </div>
+          <div class="rs-pop__actions">
+            <button class="rs-mbtn rs-mbtn--back" type="button" id="leave-discard">放棄編輯</button>
+            <button class="rs-mbtn rs-mbtn--ok" type="submit" id="leave-stay">繼續編輯</button>
+          </div>
         </div>
-        <footer class="rs-modal__foot">
-          <button class="rs-mbtn rs-mbtn--back" type="button" id="leave-discard">放棄編輯</button>
-          <button class="rs-mbtn rs-mbtn--ok" type="submit" id="leave-stay">繼續編輯</button>
-        </footer>
       </form>
     </dialog>
 

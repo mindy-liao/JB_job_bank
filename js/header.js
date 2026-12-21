@@ -24,12 +24,12 @@ window.initHeader = function () {
     closeDrawer();
   }
 
-  /* ── 尚未開放提示條 ── */
+  /* ── 提示條：showToast(標題, 說明, 類型)；類型 info（預設，藍）／success（綠）／warning（紅）── */
   const toast = document.getElementById("toast");
   let toastTimer;
-  function showToast(title, msg) {
-    toast.querySelector(".toast__title").textContent = title;
-    toast.querySelector(".toast__msg").textContent = msg || "";
+  function showToast(title, msg, type) {
+    toast.querySelector(".toast__text").textContent = msg ? `${title}，${msg}` : title;
+    toast.className = "toast toast--" + (type || "info");
     toast.hidden = false;
     void toast.offsetWidth;
     toast.classList.add("is-show");
@@ -40,6 +40,24 @@ window.initHeader = function () {
     }, 2500);
   }
   window.showToast = showToast; // 其他頁面（例如找工作列表）也可使用
+
+  /* ── 尚未開放的提示視窗（data-gate-popup，例如我要報班）── */
+  const gatePop = document.getElementById("gate-pop");
+  function showGate(el) {
+    if (el.dataset.gatePopup === undefined || !gatePop || !gatePop.showModal) {
+      showToast(el.dataset.gateTitle || "尚未開放", el.dataset.gateMsg);
+      return;
+    }
+    closeMenus();
+    closeDrawer();
+    gatePop.querySelector(".gate-pop__title").textContent = el.dataset.gateTitle || "尚未開放";
+    gatePop.querySelector(".gate-pop__desc").textContent = el.dataset.gateMsg || "";
+    gatePop.showModal();
+  }
+  if (gatePop) {
+    document.getElementById("gate-pop-close").addEventListener("click", () => gatePop.close());
+    gatePop.addEventListener("click", e => { if (e.target === gatePop) gatePop.close(); }); // 點背景關閉
+  }
 
   /* ── 下拉選單（桌機 hover 由 CSS 處理，這裡負責點擊展開與鎖定提示）── */
   const menus = [...header.querySelectorAll(".hd-has-menu")];
@@ -57,7 +75,7 @@ window.initHeader = function () {
     btn.addEventListener("click", e => {
       e.stopPropagation();
       if (m.classList.contains("is-locked")) {
-        showToast(m.dataset.gateTitle || "尚未開放", m.dataset.gateMsg);
+        showGate(m);
         return;
       }
       const open = !m.classList.contains("is-open");
@@ -99,7 +117,7 @@ window.initHeader = function () {
     btn.addEventListener("click", () => {
       const li = btn.parentElement;
       if (li.classList.contains("is-locked")) {
-        showToast(li.dataset.gateTitle || "尚未開放", li.dataset.gateMsg);
+        showGate(li);
         return;
       }
       const open = !li.classList.contains("is-open");

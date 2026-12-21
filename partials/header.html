@@ -30,7 +30,7 @@
           </ul>
         </li>
         <!-- 我要報班：需完成履歷後開放 -->
-        <li class="hd-has-menu only-user" data-gate="staff" data-gate-title="我要報班尚未開放" data-gate-msg="請先完成履歷與面談後再使用">
+        <li class="hd-has-menu only-user" data-gate="staff" data-gate-title="我要報班尚未開放" data-gate-msg="請先完成履歷與面談後再使用" data-gate-popup>
           <button class="nav-li nav-li--menu" type="button" aria-haspopup="true" aria-expanded="false">
             我要報班<span class="nav-li__chev" aria-hidden="true"></span>
           </button>
@@ -100,7 +100,7 @@
         <li><a href="#">員工公告</a></li>
       </ul>
     </li>
-    <li class="drawer-has-sub only-user" data-gate="staff" data-gate-title="我要報班尚未開放" data-gate-msg="請先完成履歷與面談後再使用">
+    <li class="drawer-has-sub only-user" data-gate="staff" data-gate-title="我要報班尚未開放" data-gate-msg="請先完成履歷與面談後再使用" data-gate-popup>
       <button class="drawer-li" type="button" aria-expanded="false">我要報班<span class="drawer-li__chev" aria-hidden="true"></span></button>
       <ul class="drawer-sub">
         <li><a href="#">報班查詢</a></li>
@@ -133,11 +133,25 @@
   </button>
 </div>
 
-<!-- 「尚未開放」提示條 -->
+<!-- 提示條（Figma：提示條｜info 藍／success 綠／warning 紅）-->
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>
-  <strong class="toast__title"></strong>
-  <span class="toast__msg"></span>
+  <span class="toast__text"></span>
 </div>
+
+<!-- 尚未開放的提示視窗（我要報班：引導先填寫履歷）-->
+<dialog class="gate-pop" id="gate-pop" aria-labelledby="gate-pop-title" aria-describedby="gate-pop-desc">
+  <div class="gate-pop__box">
+    <img class="gate-pop__icon" src="assets/icons/resume/warning-triangle.svg" alt="" width="64" height="64" />
+    <div class="gate-pop__msg">
+      <h2 class="gate-pop__title" id="gate-pop-title"></h2>
+      <p class="gate-pop__desc" id="gate-pop-desc"></p>
+    </div>
+    <div class="gate-pop__actions">
+      <button class="gate-pop__btn gate-pop__btn--outline" type="button" id="gate-pop-close">取消</button>
+      <a class="gate-pop__btn gate-pop__btn--solid" href="resume.html">前往填寫履歷</a>
+    </div>
+  </div>
+</dialog>
 
 <!-- 預覽狀態面板（尚未串接後端時，用來切換登入狀態；正式串接後移除） -->
 <div class="state-panel" id="state-panel">

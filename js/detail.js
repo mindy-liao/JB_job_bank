@@ -11,7 +11,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const has = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v && String(v).trim()));
 
 // 提示條沿用 header 的 #toast（js/header.js 提供 window.showToast）
-const toast = (msg) => window.showToast?.(msg);
+const toast = (msg, type) => window.showToast?.(msg, "", type);
 
 // 薪資待遇文字：時薪200~315
 const payText = (j) => (j.salaryFrom === j.salaryTo ? `時薪${j.salaryFrom}` : `時薪${j.salaryFrom}~${j.salaryTo}`);
@@ -146,15 +146,15 @@ document.addEventListener("click", async (e) => {
   if (save) {
     const on = !save.classList.contains("is-saved");
     document.querySelectorAll("[data-save]").forEach((b) => { b.classList.toggle("is-saved", on); b.setAttribute("aria-pressed", on); });
-    toast(on ? "已儲存職缺" : "已取消儲存");
+    toast(on ? "已儲存職缺" : "已取消儲存", "success");
     return;
   }
   if (e.target.closest("[data-share]")) {
     try {
       await navigator.clipboard.writeText(location.href);
-      toast("已複製職缺連結");
+      toast("已複製職缺連結", "success");
     } catch {
-      toast("請手動複製網址列的連結");
+      toast("請手動複製網址列的連結", "warning");
     }
   }
 });

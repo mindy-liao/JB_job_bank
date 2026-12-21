@@ -44,7 +44,9 @@
 
     // 多選：點「全部…」清空；點其他項目切換勾選；都沒勾就視為「全部」
     function toggle(text) {
-      if (text === allText) picked.clear();
+      if (text === null) {
+        // 只重畫（setValues 用）
+      } else if (text === allText) picked.clear();
       else if (picked.has(text)) picked.delete(text);
       else picked.add(text);
       const list = [...picked];
@@ -66,6 +68,22 @@
     }
 
     trigger.addEventListener("click", () => (openSel === sel ? close() : open(sel)));
+
+    // 由程式帶入選取值（例如從首頁搜尋帶到找工作頁）；不在選項內的值會略過
+    sel.setValues = list => {
+      const valid = list.filter(t => t !== allText && searchOptions[key].includes(t));
+      const opts = [...menu.querySelectorAll(".select-option")];
+      if (multi) {
+        picked.clear();
+        valid.forEach(t => picked.add(t));
+        toggle(null); // 只重畫顯示文字與勾選狀態
+      } else {
+        const text = valid[0] || allText;
+        value.textContent = text;
+        input.value = text;
+        opts.forEach(o => o.setAttribute("aria-selected", String(o.textContent === text)));
+      }
+    };
   });
 
   function open(sel) {
