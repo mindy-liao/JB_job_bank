@@ -37,6 +37,7 @@
 .job-card__desc { display: none; }
 
 .job-card__tags { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 16px; }
+.job-card__tags:empty { padding-bottom: 4px; } /* 沒有班別時不留整排空白 */
 .tag {
   padding: 4px 12px;
   background: var(--color-blue-3);
@@ -144,4 +145,53 @@
   }
   .btn-apply:hover { background: var(--color-primary); }
   .btn-apply img { width: 24px; height: 24px; }
+}
+
+/* ───── 應徵紀錄卡片（.job-card--applied，Figma：會員管理 → 應徵紀錄）─────
+   手機：標題可換行、投遞日期移到左下、「再次應徵」按鈕在右下；≥768：投遞日期在右上、按鈕靠右 */
+.job-card--applied .job-card__title {
+  white-space: normal;
+}
+.job-card--applied .job-card__date {
+  display: none;
+  color: var(--color-gray-1);
+}
+.job-card--applied .job-card__foot {
+  align-items: flex-end;
+}
+.job-card__applied {
+  color: var(--color-gray-1);
+  font-size: 14px;
+}
+.job-card--applied .btn-apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 96px;
+  padding: 10px 16px;
+  background: var(--color-blue-1);
+  border: 0;
+  border-radius: 16px;
+  color: #fff;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.job-card--applied .btn-apply:hover {
+  background: var(--color-primary);
+}
+.job-card--applied .btn-apply img {
+  width: 24px;
+  height: 24px;
+}
+@media (min-width: 768px) {
+  .job-card--applied .job-card__date {
+    display: block;
+  }
+  .job-card--applied .job-card__applied {
+    display: none;
+  }
+  .job-card--applied .job-card__foot {
+    justify-content: flex-end;
+  }
 }

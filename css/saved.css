@@ -1,4 +1,4 @@
-/* ===== 會員管理・儲存工作（saved.html）=====
+/* ===== 會員管理・儲存工作（saved.html）、應徵紀錄（applied.html）=====
    版型沿用會員管理（account.css：側邊選單 + 內容），職缺卡片沿用 job-card.css */
 @import url("account.css");
 @import url("job-card.css");
@@ -8,10 +8,13 @@
   flex-direction: column;
 }
 
-/* 手機：卡片無框、以底線分隔（Figma ≥375），左右貼齊內容區 */
+/* 手機（Figma ≥375）：卡片無框、內距 8、以底線分隔，卡片之間不留空隙 */
 @media (max-width: 767px) {
+  .acct-main {
+    gap: 8px;
+  }
   .saved-list .job-card {
-    padding: 16px 8px;
+    padding: 8px;
   }
 }
 
