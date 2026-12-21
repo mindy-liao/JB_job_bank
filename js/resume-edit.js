@@ -492,9 +492,9 @@
     const city = $("#w-city").value;
     $("#w-pick-head").textContent = city;
     distBox.replaceChildren(
-      ...(CITIES[city] || []).map(d => {
+      ...["全區", ...(CITIES[city] || [])].map(d => {
         const label = document.createElement("label");
-        label.className = "jb-check";
+        label.className = "jb-check" + (d === "全區" ? " rs-pick__all" : "");
         const input = document.createElement("input");
         input.type = "checkbox";
         input.value = d;
@@ -515,10 +515,13 @@
       b.setAttribute("aria-selected", String(b.dataset.city === city));
       $(".rs-pick__n", b).textContent = n || "";
     });
+    const inCity = locDraft.filter(x => x[0] === city);
+    const allOn = inCity.some(x => x[1] === "全區");
     $$("input", distBox).forEach(i => {
       const on = locDraft.some(x => x[0] === city && x[1] === i.value);
       i.checked = on;
-      i.disabled = full && !on;
+      if (i.value === "全區") i.disabled = !on && locDraft.length - inCity.length + 1 > MAX_LOC; // 全區會取代該縣市已選的區
+      else i.disabled = full && !on && !allOn; // 已選全區時，改點單一區＝以該區取代全區
     });
     $("#w-chips").replaceChildren(
       ...locDraft.map(([c, d]) => {
@@ -545,8 +548,16 @@
   distBox.addEventListener("change", e => {
     const city = $("#w-city").value, d = e.target.value;
     if (e.target.checked) {
-      if (locDraft.length >= MAX_LOC) { e.target.checked = false; return; }
-      locDraft.push([city, d]);
+      if (d === "全區") {
+        // 全區＝整個縣市算 1 項，取代該縣市已選的各區
+        const rest = locDraft.filter(x => x[0] !== city);
+        if (rest.length >= MAX_LOC) { e.target.checked = false; return; }
+        locDraft = [...rest, [city, "全區"]];
+      } else {
+        locDraft = locDraft.filter(x => !(x[0] === city && x[1] === "全區"));
+        if (locDraft.length >= MAX_LOC) { e.target.checked = false; return renderLoc(); }
+        locDraft.push([city, d]);
+      }
     } else locDraft = locDraft.filter(x => !(x[0] === city && x[1] === d));
     renderLoc();
   });
