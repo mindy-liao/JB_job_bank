@@ -105,11 +105,11 @@
     return l ? l.firstChild.textContent.trim() : "此欄位";
   };
   document.addEventListener("input", e => {
-    if (e.target.closest(".rs-modal") && e.target.matches("input,select")) setErr(e.target, "");
+    if (e.target.closest(".jb-modal") && e.target.matches("input,select")) setErr(e.target, "");
   });
   // 西元年只能輸入數字
   document.addEventListener("input", e => {
-    if (e.target.matches('.rs-modal input[inputmode="numeric"]')) e.target.value = e.target.value.replace(/\D/g, "");
+    if (e.target.matches('.jb-modal input[inputmode="numeric"]')) e.target.value = e.target.value.replace(/\D/g, "");
   });
 
   // 必填
@@ -155,7 +155,7 @@
     dlg._snap = state($("form", dlg));
     dlg.showModal();
     document.body.style.overflow = "hidden";
-    const body = $(".rs-modal__body", dlg);
+    const body = $(".jb-modal__body", dlg);
     if (body) body.scrollTop = 0;
   }
   function discard(form) {
@@ -168,7 +168,7 @@
       renderLoc();
     }
   }
-  $$(".rs-modal").forEach(dlg => {
+  $$(".jb-modal").forEach(dlg => {
     const form = $("form", dlg);
     $$("[data-close]", dlg).forEach(b => b.addEventListener("click", () => dlg.close()));
     // 點背景：要連續按下與放開都在背景上才算（避免選取文字時拖出視窗誤關）
@@ -183,7 +183,7 @@
       }
     });
     dlg.addEventListener("close", () => {
-      document.body.style.overflow = $(".rs-modal[open]") ? "hidden" : "";
+      document.body.style.overflow = $(".jb-modal[open]") ? "hidden" : "";
       if (!dlg.dataset.saved) discard(form);
       if (opener && opener.isConnected) opener.focus();
     });
@@ -270,7 +270,7 @@
       $("#c-link").hidden = !link;
     }
   }
-  $$(".rs-modal form").forEach(form => {
+  $$(".jb-modal form").forEach(form => {
     form.addEventListener("change", e => {
       if (e.target.matches("#c-forever, #j-now, input[name=attach]")) syncForm(form);
     });
@@ -742,7 +742,7 @@
     const form = $("form", dlg);
     fillForm(form, isNew ? {} : cfg[1][idx]);
     form.dataset.editing = isNew ? "" : String(idx);
-    $(".rs-modal__title", dlg).textContent = (isNew ? "新增" : "編輯") + cfg[2];
+    $(".jb-modal__title", dlg).textContent = (isNew ? "新增" : "編輯") + cfg[2];
     document.getElementById(cfg[3]).textContent = isNew ? "新增" : "儲存";
     clearErrs(form);
     syncForm(form);

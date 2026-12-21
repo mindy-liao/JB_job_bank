@@ -1,0 +1,37 @@
+/* ===== 會員管理・儲存工作（saved.html）=====
+   版型沿用會員管理（account.css：側邊選單 + 內容），職缺卡片沿用 job-card.css */
+@import url("account.css");
+@import url("job-card.css");
+
+.saved-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 手機：卡片無框、以底線分隔（Figma ≥375），左右貼齊內容區 */
+@media (max-width: 767px) {
+  .saved-list .job-card {
+    padding: 16px 8px;
+  }
+}
+
+/* 取消儲存時淡出 */
+.saved-list .job-card.is-leaving {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+/* 沒有儲存的工作 */
+.saved-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 64px 16px;
+  color: var(--color-gray-2);
+  text-align: center;
+}
+.saved-empty .jb-btn {
+  text-decoration: none;
+}

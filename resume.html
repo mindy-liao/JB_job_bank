@@ -274,13 +274,13 @@
     <!-- ===== 彈出視窗（尺寸依 Figma「新增證照」：≥1200 寬 800、≥768 寬 560、手機寬 343） ===== -->
 
     <!-- 新增／編輯證照 -->
-    <dialog class="rs-modal" id="m-cert" aria-labelledby="m-cert-title">
-      <form class="rs-modal__box" data-kind="cert" novalidate>
-        <header class="rs-modal__head">
-          <h2 class="rs-modal__title" id="m-cert-title">新增證照</h2>
-          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
+    <dialog class="jb-modal" id="m-cert" aria-labelledby="m-cert-title">
+      <form class="jb-modal__box" data-kind="cert" novalidate>
+        <header class="jb-modal__head">
+          <h2 class="jb-modal__title" id="m-cert-title">新增證照</h2>
+          <button class="jb-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
         </header>
-        <div class="rs-modal__body">
+        <div class="jb-modal__body">
           <div class="rs-f-row">
             <div class="rs-f" data-f="name">
               <label class="rs-f__label" for="c-name">證照名稱<b class="rs-req" aria-hidden="true">*</b></label>
@@ -335,21 +335,21 @@
             <input class="rs-input" id="c-link" name="link" type="url" placeholder="請輸入證照連結（https://）" autocomplete="off" hidden />
           </div>
         </div>
-        <footer class="rs-modal__foot">
-          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>取消</button>
-          <button class="rs-mbtn rs-mbtn--ok" type="submit" id="c-submit">新增</button>
+        <footer class="jb-modal__foot">
+          <button class="jb-btn jb-btn--outline" type="button" data-close>取消</button>
+          <button class="jb-btn jb-btn--primary" type="submit" id="c-submit">新增</button>
         </footer>
       </form>
     </dialog>
 
     <!-- 編輯基本資料（姓名、生日不可在此編輯） -->
-    <dialog class="rs-modal" id="m-basic" aria-labelledby="m-basic-title">
-      <form class="rs-modal__box" data-kind="bind" novalidate>
-        <header class="rs-modal__head">
-          <h2 class="rs-modal__title" id="m-basic-title">編輯基本資料</h2>
-          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
+    <dialog class="jb-modal" id="m-basic" aria-labelledby="m-basic-title">
+      <form class="jb-modal__box" data-kind="bind" novalidate>
+        <header class="jb-modal__head">
+          <h2 class="jb-modal__title" id="m-basic-title">編輯基本資料</h2>
+          <button class="jb-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
         </header>
-        <div class="rs-modal__body">
+        <div class="jb-modal__body">
           <div class="rs-f-row">
             <div class="rs-f">
               <label class="rs-f__label" for="b-nation">國籍</label>
@@ -380,21 +380,21 @@
             </div>
           </div>
         </div>
-        <footer class="rs-modal__foot">
-          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>取消</button>
-          <button class="rs-mbtn rs-mbtn--ok" type="submit">儲存</button>
+        <footer class="jb-modal__foot">
+          <button class="jb-btn jb-btn--outline" type="button" data-close>取消</button>
+          <button class="jb-btn jb-btn--primary" type="submit">儲存</button>
         </footer>
       </form>
     </dialog>
 
     <!-- 編輯聯絡方式（行動電話不可在此編輯） -->
-    <dialog class="rs-modal" id="m-contact" aria-labelledby="m-contact-title">
-      <form class="rs-modal__box" data-kind="contact" novalidate>
-        <header class="rs-modal__head">
-          <h2 class="rs-modal__title" id="m-contact-title">編輯聯絡方式</h2>
-          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
+    <dialog class="jb-modal" id="m-contact" aria-labelledby="m-contact-title">
+      <form class="jb-modal__box" data-kind="contact" novalidate>
+        <header class="jb-modal__head">
+          <h2 class="jb-modal__title" id="m-contact-title">編輯聯絡方式</h2>
+          <button class="jb-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
         </header>
-        <div class="rs-modal__body">
+        <div class="jb-modal__body">
           <div class="rs-f-row">
             <div class="rs-f">
               <label class="rs-f__label" for="t-tel">市內電話</label>
@@ -418,21 +418,21 @@
             <input class="rs-input" id="t-detail" value="同德里中正路1071號6樓之3" placeholder="請輸入詳細地址" aria-label="詳細地址" autocomplete="off" required />
           </div>
         </div>
-        <footer class="rs-modal__foot">
-          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>取消</button>
-          <button class="rs-mbtn rs-mbtn--ok" type="submit">儲存</button>
+        <footer class="jb-modal__foot">
+          <button class="jb-btn jb-btn--outline" type="button" data-close>取消</button>
+          <button class="jb-btn jb-btn--primary" type="submit">儲存</button>
         </footer>
       </form>
     </dialog>
 
     <!-- 編輯期望職務 -->
-    <dialog class="rs-modal" id="m-wish" aria-labelledby="m-wish-title">
-      <form class="rs-modal__box" data-kind="wish" novalidate>
-        <header class="rs-modal__head">
-          <h2 class="rs-modal__title" id="m-wish-title">編輯期望職務</h2>
-          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
+    <dialog class="jb-modal" id="m-wish" aria-labelledby="m-wish-title">
+      <form class="jb-modal__box" data-kind="wish" novalidate>
+        <header class="jb-modal__head">
+          <h2 class="jb-modal__title" id="m-wish-title">編輯期望職務</h2>
+          <button class="jb-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
         </header>
-        <div class="rs-modal__body">
+        <div class="jb-modal__body">
           <fieldset class="rs-group">
             <legend class="rs-group__title">求職狀態與工作安排</legend>
             <div class="rs-f">
@@ -550,21 +550,21 @@
             </div>
           </fieldset>
         </div>
-        <footer class="rs-modal__foot">
-          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>取消</button>
-          <button class="rs-mbtn rs-mbtn--ok" type="submit">儲存</button>
+        <footer class="jb-modal__foot">
+          <button class="jb-btn jb-btn--outline" type="button" data-close>取消</button>
+          <button class="jb-btn jb-btn--primary" type="submit">儲存</button>
         </footer>
       </form>
     </dialog>
 
     <!-- 編輯工作經歷 -->
-    <dialog class="rs-modal" id="m-job" aria-labelledby="m-job-title">
-      <form class="rs-modal__box" data-kind="job" novalidate>
-        <header class="rs-modal__head">
-          <h2 class="rs-modal__title" id="m-job-title">編輯工作經歷</h2>
-          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
+    <dialog class="jb-modal" id="m-job" aria-labelledby="m-job-title">
+      <form class="jb-modal__box" data-kind="job" novalidate>
+        <header class="jb-modal__head">
+          <h2 class="jb-modal__title" id="m-job-title">編輯工作經歷</h2>
+          <button class="jb-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
         </header>
-        <div class="rs-modal__body">
+        <div class="jb-modal__body">
           <div class="rs-f-row">
             <div class="rs-f" data-f="title">
               <label class="rs-f__label" for="j-title">職稱<b class="rs-req" aria-hidden="true">*</b></label>
@@ -598,21 +598,21 @@
             </div>
           </div>
         </div>
-        <footer class="rs-modal__foot">
-          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>取消</button>
-          <button class="rs-mbtn rs-mbtn--ok" type="submit" id="j-submit">新增</button>
+        <footer class="jb-modal__foot">
+          <button class="jb-btn jb-btn--outline" type="button" data-close>取消</button>
+          <button class="jb-btn jb-btn--primary" type="submit" id="j-submit">新增</button>
         </footer>
       </form>
     </dialog>
 
     <!-- 新增／編輯學歷 -->
-    <dialog class="rs-modal" id="m-edu" aria-labelledby="m-edu-title">
-      <form class="rs-modal__box" data-kind="edu" novalidate>
-        <header class="rs-modal__head">
-          <h2 class="rs-modal__title" id="m-edu-title">新增學歷</h2>
-          <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
+    <dialog class="jb-modal" id="m-edu" aria-labelledby="m-edu-title">
+      <form class="jb-modal__box" data-kind="edu" novalidate>
+        <header class="jb-modal__head">
+          <h2 class="jb-modal__title" id="m-edu-title">新增學歷</h2>
+          <button class="jb-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close-gray.svg" alt="" width="20" height="20" /></button>
         </header>
-        <div class="rs-modal__body">
+        <div class="jb-modal__body">
           <div class="rs-f" data-f="school">
             <label class="rs-f__label" for="e-school">學校名稱<b class="rs-req" aria-hidden="true">*</b></label>
             <input class="rs-input" id="e-school" name="school" data-suggest="schools" placeholder="輸入關鍵字，例如：台灣大學" autocomplete="off" required />
@@ -673,48 +673,48 @@
             </div>
           </div>
         </div>
-        <footer class="rs-modal__foot">
-          <button class="rs-mbtn rs-mbtn--back" type="button" data-close>取消</button>
-          <button class="rs-mbtn rs-mbtn--ok" type="submit" id="e-submit">新增</button>
+        <footer class="jb-modal__foot">
+          <button class="jb-btn jb-btn--outline" type="button" data-close>取消</button>
+          <button class="jb-btn jb-btn--primary" type="submit" id="e-submit">新增</button>
         </footer>
       </form>
     </dialog>
 
     <!-- 刪除確認（工作經歷、學歷、證照共用） -->
-    <dialog class="rs-modal rs-modal--sm" id="m-del" aria-labelledby="m-del-title">
-      <form class="rs-modal__box" data-kind="del">
-        <div class="rs-pop">
-          <img class="rs-pop__icon" src="assets/icons/resume/warning-triangle.svg" alt="" width="64" height="64" />
-          <div class="rs-pop__msg">
-            <h2 class="rs-pop__title" id="m-del-title">確認刪除</h2>
-            <div class="rs-pop__desc">
+    <dialog class="jb-modal jb-modal--pop" id="m-del" aria-labelledby="m-del-title">
+      <form class="jb-modal__box" data-kind="del">
+        <div class="jb-pop">
+          <img class="jb-pop__icon" src="assets/icons/resume/warning-triangle.svg" alt="" width="64" height="64" />
+          <div class="jb-pop__msg">
+            <h2 class="jb-pop__title" id="m-del-title">確認刪除</h2>
+            <div class="jb-pop__desc">
               <p id="m-del-msg"></p>
               <p>刪除後無法復原。</p>
             </div>
           </div>
-          <div class="rs-pop__actions">
-            <button class="rs-mbtn rs-mbtn--back" type="button" data-close>取消</button>
-            <button class="rs-mbtn rs-mbtn--danger" type="submit">刪除</button>
+          <div class="jb-pop__actions">
+            <button class="jb-btn jb-btn--outline" type="button" data-close>取消</button>
+            <button class="jb-btn jb-btn--danger" type="submit">刪除</button>
           </div>
         </div>
       </form>
     </dialog>
 
     <!-- 尚未儲存的提醒（點背景或按 Esc 時，若內容有修改就會出現） -->
-    <dialog class="rs-modal rs-modal--sm" id="m-leave" aria-labelledby="m-leave-title">
-      <form class="rs-modal__box" data-kind="leave">
-        <div class="rs-pop">
-          <img class="rs-pop__icon" src="assets/icons/resume/warning-triangle.svg" alt="" width="64" height="64" />
-          <div class="rs-pop__msg">
-            <h2 class="rs-pop__title" id="m-leave-title">尚未儲存</h2>
-            <div class="rs-pop__desc">
+    <dialog class="jb-modal jb-modal--pop" id="m-leave" aria-labelledby="m-leave-title">
+      <form class="jb-modal__box" data-kind="leave">
+        <div class="jb-pop">
+          <img class="jb-pop__icon" src="assets/icons/resume/warning-triangle.svg" alt="" width="64" height="64" />
+          <div class="jb-pop__msg">
+            <h2 class="jb-pop__title" id="m-leave-title">尚未儲存</h2>
+            <div class="jb-pop__desc">
               <p>您有尚未儲存的內容，是否要繼續編輯？</p>
               <p>選擇「放棄編輯」會關閉視窗，已修改的內容不會儲存。</p>
             </div>
           </div>
-          <div class="rs-pop__actions">
-            <button class="rs-mbtn rs-mbtn--back" type="button" id="leave-discard">放棄編輯</button>
-            <button class="rs-mbtn rs-mbtn--ok" type="submit" id="leave-stay">繼續編輯</button>
+          <div class="jb-pop__actions">
+            <button class="jb-btn jb-btn--outline" type="button" id="leave-discard">放棄編輯</button>
+            <button class="jb-btn jb-btn--primary" type="submit" id="leave-stay">繼續編輯</button>
           </div>
         </div>
       </form>

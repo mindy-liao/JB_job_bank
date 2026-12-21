@@ -15,29 +15,8 @@ const searchOptions = {
 const ICON = "assets/icons/list/";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-function cardHTML(j) {
-  return `
-  <article class="job-card" data-anim="fadeIn">
-    <div class="job-card__head">
-      <h3 class="job-card__title"><a href="${esc(j.url)}" title="${esc(j.title)}">${esc(j.title)}</a></h3>
-      <span class="job-card__date">${j.date}</span>
-    </div>
-    <ul class="job-card__info">
-      <li><img src="${ICON}sack-dollar.svg" alt="" /><span>${j.salary}</span></li>
-      <li><img src="${ICON}location-dot.svg" alt="" /><span>${esc(j.address)}</span></li>
-    </ul>
-    <p class="job-card__desc">${esc(j.desc)}</p>
-    <div class="job-card__tags">${j.shifts.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
-    <div class="job-card__foot">
-      <a class="agent" href="https://page.line.me/vzt2535h?oat__id=5824431&amp;openQrModal=true" target="_blank" rel="noopener"><img class="agent__avatar" src="assets/images/avatar/a${j.avatar}.png" alt="" />LINE 聯絡專員</a>
-      <div class="job-card__actions">
-        <button class="btn-save" type="button" aria-label="儲存職缺"><i class="ico"></i><span class="lbl">儲存</span></button>
-        <button class="btn-share" type="button" aria-label="分享職缺" data-url="${esc(j.url)}"><i class="ico"></i><span class="lbl">分享</span></button>
-        <a class="btn-apply" href="${esc(j.url)}"><img src="${ICON}envelope.svg" alt="" />我要應徵</a>
-      </div>
-    </div>
-  </article>`;
-}
+// 職缺卡片：js/job-card.js 共用
+const cardHTML = (j) => window.jobCardHTML(j);
 
 const listEl = document.getElementById("job-list");
 const form = document.getElementById("search-form");
@@ -178,6 +157,7 @@ listEl.addEventListener("click", async (e) => {
   if (save) {
     const on = save.classList.toggle("is-saved");
     save.setAttribute("aria-pressed", on);
+    window.savedJobs.set(save.closest(".job-card").dataset.id, on);
     window.showToast?.(on ? "已儲存職缺" : "已取消儲存", "", "success");
     return;
   }

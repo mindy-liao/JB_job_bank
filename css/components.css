@@ -1,4 +1,4 @@
-/* 共用元件：勾選框 .jb-check（複選）、.jb-radio（單選）
+/* 共用元件：勾選框 .jb-check（複選）、.jb-radio（單選）；提示條、按鈕、彈出視窗、提示視窗在下方
    來源：Figma「component」→ CheckBox / RadioButton（20px，狀態：Default / Hover / Disable，Toggle、Label）
    用法：<label class="jb-check"><input type="checkbox" /><span>文字</span></label>
          <label class="jb-radio"><input type="radio" name="x" /><span>文字</span></label>
@@ -87,4 +87,307 @@
 .jb-check input:disabled:checked + span,
 .jb-radio input:disabled:checked + span {
   color: var(--color-gray-2);
+}
+
+
+/* ═════════════════════════════════════════════════════════════════════
+   共用元件：提示條 .jb-toast／按鈕 .jb-btn／彈出視窗 .jb-modal／提示視窗 .jb-pop
+   來源：Figma「提示條」(8039:1669)、「視窗」(8036:1650)、「Modal / Mobile」(8037:463)
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* ───── 提示條 .jb-toast（400×48，單行置中；info 藍／success 綠／warning 紅）─────
+   <div class="jb-toast jb-toast--info" id="toast" role="status" aria-live="polite" hidden>
+     <span class="jb-toast__text"></span>
+     <button class="jb-toast__action" type="button" hidden></button>
+   </div>
+   由 js/header.js 的 window.showToast(標題, 說明, "info" | "success" | "warning", { action: { label, onClick } }) 控制 */
+.jb-toast {
+  position: fixed;
+  top: calc(var(--header-h, 64px) + 12px);
+  left: 50%;
+  z-index: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  min-height: 48px;
+  padding: 12px 16px;
+  background: var(--color-primary);
+  border-radius: 8px;
+  box-shadow: 5px 5px 10px rgba(145, 147, 150, 0.5);
+  color: var(--color-white);
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  transform: translate(-50%, -12px);
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.jb-toast--success {
+  background: var(--color-line);
+}
+.jb-toast--warning {
+  background: var(--color-danger-main);
+}
+.jb-toast[hidden] {
+  display: none;
+}
+.jb-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.jb-toast__text {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* 有動作按鈕（例如「復原」）：文字靠左、按鈕在右 */
+.jb-toast.has-action {
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  text-align: left;
+}
+.jb-toast__action {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.jb-toast__action:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.jb-toast__action:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+.jb-toast__action[hidden] {
+  display: none;
+}
+
+/* ───── 按鈕 .jb-btn（最小寬 120、內距 12×16、字距 5%）─────
+   --outline：白底藍框（取消）　--primary：藍底（確認）　--danger：紅底（刪除） */
+.jb-btn {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 60px;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.jb-btn--outline {
+  border-color: var(--color-primary);
+  border-radius: 30px;
+  background: var(--color-white);
+  color: var(--color-primary);
+  font-size: 18px;
+  letter-spacing: 0.9px;
+}
+.jb-btn--outline:hover {
+  background: var(--color-blue-3);
+}
+.jb-btn--primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+.jb-btn--primary:hover {
+  background: var(--color-blue-deep);
+}
+.jb-btn--danger {
+  background: var(--color-danger-main);
+  color: var(--color-white);
+}
+.jb-btn--danger:hover {
+  background: var(--color-danger-press);
+}
+
+/* ───── 彈出視窗 .jb-modal（桌機/平板最小 800×600；手機幾乎滿版）─────
+   <dialog class="jb-modal">
+     <form class="jb-modal__box">
+       <header class="jb-modal__head"><h2 class="jb-modal__title">標頭</h2><button class="jb-modal__close">…</button></header>
+       <div class="jb-modal__body">內容</div>
+       <footer class="jb-modal__foot"><button class="jb-btn jb-btn--outline">取消</button><button class="jb-btn jb-btn--primary">確認</button></footer>
+     </form>
+   </dialog>
+   提示視窗（400 寬）：<dialog class="jb-modal jb-modal--pop"> 內放 .jb-pop（見下方） */
+.jb-modal {
+  width: 800px;
+  min-width: min(800px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  min-height: min(600px, calc(100dvh - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: 0 10px 32px rgba(17, 24, 41, 0.16); /* Figma：0 10 32 #11182729 */
+  color: var(--color-black);
+  font: inherit;
+  line-height: 1.2;
+  overflow: hidden;
+}
+.jb-modal[open] {
+  display: flex;
+}
+.jb-modal::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+.jb-modal [hidden] {
+  display: none !important;
+}
+.jb-modal__box {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(100dvh - 32px);
+}
+.jb-modal__head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eff1f3;
+  background: var(--color-white);
+  color: var(--color-black);
+}
+.jb-modal__title {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+.jb-modal__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+.jb-modal__close:hover {
+  opacity: 0.6;
+}
+.jb-modal__close img {
+  width: 20px;
+  height: 20px;
+}
+.jb-modal__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.jb-modal__foot {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: 16px;
+  min-height: 88px;
+  padding: 16px;
+  border-top: 1px solid #eff1f3;
+  background: var(--color-gray-3);
+}
+/* 提示視窗尺寸 */
+.jb-modal.jb-modal--pop {
+  width: 400px;
+  min-width: 0;
+  min-height: 0;
+}
+/* 手機（Figma：Modal / Mobile）：幾乎滿版、內容區內距 8、按鈕等寬並排 */
+@media (max-width: 767px) {
+  .jb-modal:not(.jb-modal--pop) {
+    height: calc(100dvh - 32px);
+  }
+  .jb-modal__head {
+    border-bottom-color: var(--color-divider);
+  }
+  .jb-modal__body {
+    gap: 12px;
+    padding: 8px;
+  }
+  .jb-modal__foot {
+    gap: 8px;
+    min-height: 0;
+  }
+  .jb-modal__foot .jb-btn {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* ───── 提示視窗內容 .jb-pop（警告圖示＋標題＋說明＋兩顆等寬按鈕）─────
+   <div class="jb-pop">
+     <img class="jb-pop__icon" src="assets/icons/resume/warning-triangle.svg" alt="" width="64" height="64" />
+     <div class="jb-pop__msg"><h2 class="jb-pop__title">標題</h2><div class="jb-pop__desc"><p>說明</p></div></div>
+     <div class="jb-pop__actions"><button class="jb-btn jb-btn--outline">取消</button><button class="jb-btn jb-btn--danger">刪除</button></div>
+   </div> */
+.jb-pop {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 32px 24px;
+  text-align: center;
+}
+.jb-pop__icon {
+  width: 64px;
+  height: 64px;
+}
+.jb-pop__msg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.jb-pop__title {
+  color: var(--color-black);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+.jb-pop__desc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--color-gray-1);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.jb-pop__actions {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+.jb-pop__actions .jb-btn {
+  flex: 1 1 0;
+  min-width: 0;
 }

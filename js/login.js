@@ -17,8 +17,8 @@
   const toastEl = document.getElementById("toast");
   let toastTimer;
   function toast(title, msg) {
-    toastEl.querySelector(".toast__text").textContent = msg ? `${title}，${msg}` : title;
-    toastEl.className = "toast toast--info";
+    toastEl.querySelector(".jb-toast__text").textContent = msg ? `${title}，${msg}` : title;
+    toastEl.className = "jb-toast jb-toast--info";
     toastEl.hidden = false;
     void toastEl.offsetWidth;
     toastEl.classList.add("is-show");

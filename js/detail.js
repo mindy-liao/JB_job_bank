@@ -131,12 +131,16 @@ function bindStuck() {
   update();
 }
 
+let currentId = null; // 目前職缺編號（儲存工作用）
 function render(j) {
+  currentId = j.id;
   document.title = `${j.title}｜傑報人力銀行`;
   detailEl.innerHTML = '<div class="d-head-sentinel" id="d-sentinel"></div>' + headHTML(j) + mainHTML(j);
   bindStuck();
   barEl.innerHTML = barHTML(j);
   barEl.hidden = false;
+  // 已儲存的職缺：儲存按鈕顯示為已儲存
+  if (window.savedJobs?.has(j.id)) document.querySelectorAll("[data-save]").forEach((b) => { b.classList.add("is-saved"); b.setAttribute("aria-pressed", "true"); });
   document.body.classList.add("has-bar");
 }
 
@@ -146,6 +150,7 @@ document.addEventListener("click", async (e) => {
   if (save) {
     const on = !save.classList.contains("is-saved");
     document.querySelectorAll("[data-save]").forEach((b) => { b.classList.toggle("is-saved", on); b.setAttribute("aria-pressed", on); });
+    if (currentId != null) window.savedJobs?.set(currentId, on);
     toast(on ? "已儲存職缺" : "已取消儲存", "success");
     return;
   }

@@ -59,7 +59,7 @@
         <ul class="hd-menu hd-menu--right hd-menu--account" role="menu">
           <li role="none"><a role="menuitem" href="account.html">帳號管理</a></li>
           <li role="none"><a role="menuitem" href="resume.html">我的履歷</a></li>
-          <li role="none"><a role="menuitem" href="#">儲存工作</a></li>
+          <li role="none"><a role="menuitem" href="saved.html">儲存工作</a></li>
           <li role="none"><a role="menuitem" href="#">應徵紀錄</a></li>
           <li role="none"><button class="hd-menu__logout" id="hd-logout" role="menuitem" type="button">登出</button></li>
         </ul>
@@ -134,21 +134,22 @@
 </div>
 
 <!-- 提示條（Figma：提示條｜info 藍／success 綠／warning 紅）-->
-<div class="toast" id="toast" role="status" aria-live="polite" hidden>
-  <span class="toast__text"></span>
+<div class="jb-toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="jb-toast__text"></span>
+  <button class="jb-toast__action" type="button" hidden></button>
 </div>
 
 <!-- 尚未開放的提示視窗（我要報班：引導先填寫履歷）-->
-<dialog class="gate-pop" id="gate-pop" aria-labelledby="gate-pop-title" aria-describedby="gate-pop-desc">
-  <div class="gate-pop__box">
-    <img class="gate-pop__icon" src="assets/icons/resume/warning-triangle.svg" alt="" width="64" height="64" />
-    <div class="gate-pop__msg">
-      <h2 class="gate-pop__title" id="gate-pop-title"></h2>
-      <p class="gate-pop__desc" id="gate-pop-desc"></p>
+<dialog class="jb-modal jb-modal--pop" id="gate-pop" aria-labelledby="gate-pop-title" aria-describedby="gate-pop-desc">
+  <div class="jb-pop">
+    <img class="jb-pop__icon" src="assets/icons/resume/warning-triangle.svg" alt="" width="64" height="64" />
+    <div class="jb-pop__msg">
+      <h2 class="jb-pop__title" id="gate-pop-title"></h2>
+      <div class="jb-pop__desc"><p id="gate-pop-desc"></p></div>
     </div>
-    <div class="gate-pop__actions">
-      <button class="gate-pop__btn gate-pop__btn--outline" type="button" id="gate-pop-close">取消</button>
-      <a class="gate-pop__btn gate-pop__btn--solid" href="resume.html">前往填寫履歷</a>
+    <div class="jb-pop__actions">
+      <button class="jb-btn jb-btn--outline" type="button" id="gate-pop-close">取消</button>
+      <a class="jb-btn jb-btn--primary" href="resume.html">前往填寫履歷</a>
     </div>
   </div>
 </dialog>

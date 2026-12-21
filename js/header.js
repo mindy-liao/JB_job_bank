@@ -24,20 +24,40 @@ window.initHeader = function () {
     closeDrawer();
   }
 
-  /* ── 提示條：showToast(標題, 說明, 類型)；類型 info（預設，藍）／success（綠）／warning（紅）── */
+  /* ── 提示條：showToast(標題, 說明, 類型, 選項)
+     類型 info（預設，藍）／success（綠）／warning（紅）
+     選項 { action: { label: "復原", onClick() {} }, duration: 毫秒 }：提示條右側多一顆按鈕，有按鈕時預設顯示 5 秒 ── */
   const toast = document.getElementById("toast");
-  let toastTimer;
-  function showToast(title, msg, type) {
-    toast.querySelector(".toast__text").textContent = msg ? `${title}，${msg}` : title;
-    toast.className = "toast toast--" + (type || "info");
+  const toastBtn = toast.querySelector(".jb-toast__action");
+  let toastTimer, toastHideTimer, toastAction = null;
+  function hideToast() {
+    clearTimeout(toastTimer);
+    toast.classList.remove("is-show");
+    toastAction = null;
+    toastHideTimer = setTimeout(() => (toast.hidden = true), 250);
+  }
+  function showToast(title, msg, type, opts = {}) {
+    toast.querySelector(".jb-toast__text").textContent = msg ? `${title}，${msg}` : title;
+    toast.className = "jb-toast jb-toast--" + (type || "info");
+    toastAction = opts.action || null;
+    if (toastBtn) {
+      toastBtn.hidden = !toastAction;
+      toastBtn.textContent = toastAction ? toastAction.label || "復原" : "";
+    }
+    toast.classList.toggle("has-action", !!toastAction);
+    clearTimeout(toastHideTimer);
     toast.hidden = false;
     void toast.offsetWidth;
     toast.classList.add("is-show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove("is-show");
-      setTimeout(() => (toast.hidden = true), 250);
-    }, 2500);
+    toastTimer = setTimeout(hideToast, opts.duration || (toastAction ? 5000 : 2500));
+  }
+  if (toastBtn) {
+    toastBtn.addEventListener("click", () => {
+      const act = toastAction;
+      hideToast();
+      if (act && act.onClick) act.onClick();
+    });
   }
   window.showToast = showToast; // 其他頁面（例如找工作列表）也可使用
 
@@ -50,8 +70,8 @@ window.initHeader = function () {
     }
     closeMenus();
     closeDrawer();
-    gatePop.querySelector(".gate-pop__title").textContent = el.dataset.gateTitle || "尚未開放";
-    gatePop.querySelector(".gate-pop__desc").textContent = el.dataset.gateMsg || "";
+    gatePop.querySelector("#gate-pop-title").textContent = el.dataset.gateTitle || "尚未開放";
+    gatePop.querySelector("#gate-pop-desc").textContent = el.dataset.gateMsg || "";
     gatePop.showModal();
   }
   if (gatePop) {
