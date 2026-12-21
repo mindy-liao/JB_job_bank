@@ -87,10 +87,16 @@
             aria-label="上一張"
           ></button>
           <div class="carousel-track">
+            <!-- 下載 APP：圖 1920×410，主體在右側，裁成 16:9 時以 object-position 對準主體；點擊開啟 APP 下載頁 -->
             <div class="slide" data-pos="center">
-              <div class="slide-card"><img src="assets/images/carousel/carousel-1.jpg" alt="輪播圖 1" /></div>
+              <a class="slide-card slide-link" href="https://hr.jbjob.com.tw/jobapp1" target="_blank" rel="noopener" aria-label="立即下載傑報人力銀行 APP（另開新視窗）">
+                <img class="slide-img--app" src="assets/images/banner/639031ea630b9de8657ab37d474cc8d8175372a922302b1f97656210785f0082.jpg" alt="傑報人力銀行 APP：手機就能查詢職缺、我要報班" />
+              </a>
             </div>
             <div class="slide" data-pos="right">
+              <div class="slide-card"><img src="assets/images/carousel/carousel-1.jpg" alt="輪播圖 1" /></div>
+            </div>
+            <div class="slide" data-pos="far-right">
               <div class="slide-card"><img src="assets/images/carousel/carousel-2.jpg" alt="輪播圖 2" /></div>
             </div>
             <div class="slide" data-pos="far-right">
@@ -119,6 +125,7 @@
           <button class="dot" type="button" aria-label="第 3 張"></button>
           <button class="dot" type="button" aria-label="第 4 張"></button>
           <button class="dot" type="button" aria-label="第 5 張"></button>
+          <button class="dot" type="button" aria-label="第 6 張"></button>
         </div>
       </section>
 

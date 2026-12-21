@@ -58,6 +58,19 @@
   height: 100%;
   object-fit: cover;
 }
+/* 可點擊的輪播圖（連結）*/
+.slide-link {
+  display: block;
+  cursor: pointer;
+}
+.slide-link:focus-visible {
+  outline: 3px solid var(--color-blue-1);
+  outline-offset: -3px;
+}
+/* 下載 APP 橫幅（1920×410）：裁成 16:9 時只留右側主體（手機＋吉祥物）*/
+.slide-img--app {
+  object-position: 70% 50%;
+}
 .slide[data-pos="center"] {
   transform: translateX(0);
   opacity: 1;
