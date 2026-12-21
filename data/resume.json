@@ -1,5 +1,5 @@
 {
-  "_comment": "員工履歷資料（我的履歷 resume.html 載入時讀取）。日期一律 YYYY-MM 或 YYYY-MM-DD；沒有的欄位用 null 或空陣列。",
+  "_comment": "員工履歷資料（我的履歷 resume.html 載入時讀取）。日期一律 YYYY-MM 或 YYYY-MM-DD；沒有的欄位用 null 或空陣列。履歷完成度由頁面依各區塊是否填寫自動計算，不需記錄在這裡。education 每筆欄位：school、major、level、status（畢業/肄業/就學中）、region（台灣/國外）、inService（是否為在職專班，true/false）、startDate、endDate。",
   "employeeId": "E000123",
   "lastUpdated": "2026-12-16T14:20:00",
 
@@ -9,18 +9,6 @@
     "age": 35,
     "employmentStatus": "就職中",
     "avatar": null
-  },
-
-  "completion": {
-    "percent": 40,
-    "sections": {
-      "basic": false,
-      "contact": false,
-      "desiredJob": true,
-      "workExperience": true,
-      "education": false,
-      "certificates": true
-    }
   },
 
   "basic": {

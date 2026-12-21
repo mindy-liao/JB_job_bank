@@ -70,12 +70,12 @@
               </div>
               <!-- 桌機才顯示：各區塊完成狀態 -->
               <ul class="rs-done__list">
-                <li data-sec="basic"><span>基本資料</span><em class="rs-tag">未完成</em></li>
-                <li data-sec="contact"><span>聯絡方式</span><em class="rs-tag">未完成</em></li>
-                <li data-sec="desiredJob"><span>期望職務</span></li>
-                <li data-sec="workExperience"><span>工作經歷</span></li>
-                <li data-sec="education"><span>學歷</span><em class="rs-tag">未完成</em></li>
-                <li data-sec="certificates"><span>證照</span></li>
+                <li data-sec="basic"><span>基本資料</span><em class="rs-tag" data-tag="basic">未完成</em></li>
+                <li data-sec="contact"><span>聯絡方式</span><em class="rs-tag" data-tag="contact">未完成</em></li>
+                <li data-sec="desiredJob"><span>期望職務</span><em class="rs-tag" data-tag="desiredJob">未完成</em></li>
+                <li data-sec="workExperience"><span>工作經歷</span><em class="rs-tag" data-tag="workExperience">未完成</em></li>
+                <li data-sec="education"><span>學歷</span><em class="rs-tag" data-tag="education">未完成</em></li>
+                <li data-sec="certificates"><span>證照</span><em class="rs-tag" data-tag="certificates">未完成</em></li>
               </ul>
             </section>
           </div>
@@ -138,7 +138,7 @@
             <section class="rs-card" data-acc>
               <div class="rs-card__head">
                 <button class="rs-card__toggle" type="button" aria-expanded="false" aria-controls="rs-wish">
-                  <span class="rs-card__title">期望職務</span>
+                  <span class="rs-card__title">期望職務</span><em class="rs-tag" data-tag="desiredJob">未完成</em>
                   <span class="rs-chev" aria-hidden="true"></span>
                 </button>
                 <button class="rs-edit rs-edit--head" type="button" data-modal="m-wish" aria-label="編輯期望職務" aria-haspopup="dialog">
@@ -194,7 +194,7 @@
               <section class="rs-card" data-acc>
                 <div class="rs-card__head">
                   <button class="rs-card__toggle" type="button" aria-expanded="false" aria-controls="rs-job">
-                    <span class="rs-card__title">工作經歷</span>
+                    <span class="rs-card__title">工作經歷</span><em class="rs-tag" data-tag="workExperience">未完成</em>
                     <span class="rs-chev" aria-hidden="true"></span>
                   </button>
                 <button class="rs-btn rs-btn--add rs-add-head" id="rs-job-addhead" type="button" data-add="job" aria-haspopup="dialog">新增工作經歷</button>
@@ -217,7 +217,7 @@
               <section class="rs-card" data-acc>
                 <div class="rs-card__head">
                   <button class="rs-card__toggle" type="button" aria-expanded="false" aria-controls="rs-edu">
-                    <span class="rs-card__title">學歷</span>
+                    <span class="rs-card__title">學歷</span><em class="rs-tag" data-tag="education">未完成</em>
                     <span class="rs-chev" aria-hidden="true"></span>
                   </button>
                 <button class="rs-btn rs-btn--add rs-add-head" id="rs-edu-addhead" type="button" data-add="edu" aria-haspopup="dialog">新增學歷</button>
@@ -242,7 +242,7 @@
             <section class="rs-card" data-acc id="rs-cert-card">
               <div class="rs-card__head">
                 <button class="rs-card__toggle" type="button" aria-expanded="false" aria-controls="rs-cert">
-                  <span class="rs-card__title">證照</span>
+                  <span class="rs-card__title">證照</span><em class="rs-tag" data-tag="certificates">未完成</em>
                   <span class="rs-chev" aria-hidden="true"></span>
                 </button>
                 <button class="rs-btn rs-btn--add rs-add-head" id="rs-cert-addhead" type="button" data-add="cert" aria-haspopup="dialog">新增證照</button>
@@ -279,11 +279,11 @@
           <div class="rs-f-row">
             <div class="rs-f" data-f="name">
               <label class="rs-f__label" for="c-name">證照名稱<b class="rs-req" aria-hidden="true">*</b></label>
-              <input class="rs-input rs-input--combo" id="c-name" name="name" list="dl-cert" placeholder="請選擇或輸入" autocomplete="off" required />
+              <input class="rs-input rs-input--combo" id="c-name" name="name" data-suggest="certs" placeholder="請選擇或輸入" autocomplete="off" required />
             </div>
             <div class="rs-f">
               <label class="rs-f__label" for="c-issuer">發證單位</label>
-              <input class="rs-input rs-input--combo" id="c-issuer" name="issuer" list="dl-issuer" placeholder="請選擇或輸入" autocomplete="off" />
+              <input class="rs-input rs-input--combo" id="c-issuer" name="issuer" data-suggest="issuers" placeholder="請選擇或輸入" autocomplete="off" />
             </div>
           </div>
           <div class="rs-f">
@@ -293,7 +293,7 @@
           <div class="rs-f rs-f--term">
             <div class="rs-f__bar">
               <span class="rs-f__label" id="c-term-l">證照期限</span>
-              <label class="rs-opt rs-opt--check"><input type="checkbox" id="c-forever" name="forever" /><span>永久有效</span></label>
+              <label class="jb-check"><input type="checkbox" id="c-forever" name="forever" /><span>永久有效</span></label>
             </div>
             <div class="rs-f-row rs-f-row--date" role="group" aria-labelledby="c-term-l">
               <div class="rs-f rs-f--date">
@@ -319,8 +319,8 @@
           <div class="rs-f rs-f--attach">
             <span class="rs-f__label" id="c-att-l">證照附件</span>
             <div class="rs-choices" role="radiogroup" aria-labelledby="c-att-l">
-              <label class="rs-opt rs-opt--radio"><input type="radio" name="attach" value="file" checked /><span>檔案</span></label>
-              <label class="rs-opt rs-opt--radio"><input type="radio" name="attach" value="link" /><span>連結</span></label>
+              <label class="jb-radio"><input type="radio" name="attach" value="file" checked /><span>檔案</span></label>
+              <label class="jb-radio"><input type="radio" name="attach" value="link" /><span>連結</span></label>
             </div>
             <label class="rs-upload" id="c-file-box">
               <input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.gif" hidden />
@@ -367,11 +367,11 @@
           <div class="rs-f">
             <span class="rs-f__label" id="b-veh-l">交通工具</span>
             <div class="rs-choices" role="group" aria-labelledby="b-veh-l" data-bind="v-vehicle">
-              <label class="rs-opt rs-opt--check"><input type="checkbox" value="機車" checked /><span>機車</span></label>
-              <label class="rs-opt rs-opt--check"><input type="checkbox" value="自小客車" checked /><span>自小客車</span></label>
-              <label class="rs-opt rs-opt--check"><input type="checkbox" value="大眾運輸" checked /><span>大眾運輸</span></label>
-              <label class="rs-opt rs-opt--check"><input type="checkbox" value="自行車" /><span>自行車</span></label>
-              <label class="rs-opt rs-opt--check"><input type="checkbox" value="其他" /><span>其他</span></label>
+              <label class="jb-check"><input type="checkbox" value="機車" checked /><span>機車</span></label>
+              <label class="jb-check"><input type="checkbox" value="自小客車" checked /><span>自小客車</span></label>
+              <label class="jb-check"><input type="checkbox" value="大眾運輸" checked /><span>大眾運輸</span></label>
+              <label class="jb-check"><input type="checkbox" value="自行車" /><span>自行車</span></label>
+              <label class="jb-check"><input type="checkbox" value="其他" /><span>其他</span></label>
             </div>
           </div>
         </div>
@@ -433,8 +433,8 @@
             <div class="rs-f">
               <span class="rs-f__label" id="w-status-l">就業狀況</span>
               <div class="rs-choices" role="radiogroup" aria-labelledby="w-status-l" data-bind="v-status">
-                <label class="rs-opt rs-opt--radio"><input type="radio" name="w-status" value="待業中" /><span>待業中</span></label>
-                <label class="rs-opt rs-opt--radio"><input type="radio" name="w-status" value="就職中" checked /><span>就職中</span></label>
+                <label class="jb-radio"><input type="radio" name="w-status" value="待業中" /><span>待業中</span></label>
+                <label class="jb-radio"><input type="radio" name="w-status" value="就職中" checked /><span>就職中</span></label>
               </div>
             </div>
             <div class="rs-f" data-f="salary">
@@ -447,15 +447,15 @@
             <div class="rs-f">
               <span class="rs-f__label" id="w-stay-l">住宿需求</span>
               <div class="rs-choices" role="radiogroup" aria-labelledby="w-stay-l" data-bind="v-stay">
-                <label class="rs-opt rs-opt--radio"><input type="radio" name="w-stay" value="是" checked /><span>需要</span></label>
-                <label class="rs-opt rs-opt--radio"><input type="radio" name="w-stay" value="否" /><span>不需要</span></label>
+                <label class="jb-radio"><input type="radio" name="w-stay" value="是" checked /><span>需要</span></label>
+                <label class="jb-radio"><input type="radio" name="w-stay" value="否" /><span>不需要</span></label>
               </div>
             </div>
             <div class="rs-f">
               <span class="rs-f__label" id="w-study-l">未來一年有升學進修計畫</span>
               <div class="rs-choices" role="radiogroup" aria-labelledby="w-study-l" data-bind="v-study">
-                <label class="rs-opt rs-opt--radio"><input type="radio" name="w-study" value="否" /><span>無</span></label>
-                <label class="rs-opt rs-opt--radio"><input type="radio" name="w-study" value="是" checked /><span>有</span></label>
+                <label class="jb-radio"><input type="radio" name="w-study" value="否" /><span>無</span></label>
+                <label class="jb-radio"><input type="radio" name="w-study" value="是" checked /><span>有</span></label>
               </div>
             </div>
           </fieldset>
@@ -465,38 +465,38 @@
             <div class="rs-f">
               <span class="rs-f__label" id="w-hours-l">工作時間<b class="rs-req" aria-hidden="true">*</b></span>
               <div class="rs-choices" role="group" aria-labelledby="w-hours-l" data-bind="v-hours" data-required>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="兼職" /><span>兼職</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="12H" checked /><span>12H</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="8H" /><span>8H</span></label>
+                <label class="jb-check"><input type="checkbox" value="兼職" /><span>兼職</span></label>
+                <label class="jb-check"><input type="checkbox" value="12H" checked /><span>12H</span></label>
+                <label class="jb-check"><input type="checkbox" value="8H" /><span>8H</span></label>
               </div>
             </div>
             <div class="rs-f">
               <span class="rs-f__label" id="w-shift-l">工作班別<b class="rs-req" aria-hidden="true">*</b></span>
               <div class="rs-choices" role="group" aria-labelledby="w-shift-l" data-bind="v-shift" data-required>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="排休" checked /><span>排休</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="接受輪班" /><span>接受輪班</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="夜班" checked /><span>夜班</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="中班" checked /><span>中班</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="日班" /><span>日班</span></label>
+                <label class="jb-check"><input type="checkbox" value="排休" checked /><span>排休</span></label>
+                <label class="jb-check"><input type="checkbox" value="接受輪班" /><span>接受輪班</span></label>
+                <label class="jb-check"><input type="checkbox" value="夜班" checked /><span>夜班</span></label>
+                <label class="jb-check"><input type="checkbox" value="中班" checked /><span>中班</span></label>
+                <label class="jb-check"><input type="checkbox" value="日班" /><span>日班</span></label>
               </div>
             </div>
             <div class="rs-f">
               <span class="rs-f__label" id="w-ot-l">接受加班</span>
               <div class="rs-choices" role="group" aria-labelledby="w-ot-l" data-bind="v-ot">
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="假日加班" checked /><span>假日加班</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="平日加班" checked /><span>平日加班</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="無法加班" /><span>無法加班</span></label>
+                <label class="jb-check"><input type="checkbox" value="假日加班" checked /><span>假日加班</span></label>
+                <label class="jb-check"><input type="checkbox" value="平日加班" checked /><span>平日加班</span></label>
+                <label class="jb-check"><input type="checkbox" value="無法加班" data-none /><span>無法加班</span></label>
               </div>
             </div>
             <div class="rs-f">
               <span class="rs-f__label" id="w-type-l">是否可接受工作時經常</span>
               <div class="rs-choices" role="group" aria-labelledby="w-type-l" data-bind="v-type">
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="搬重物" checked /><span>搬重物</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="久蹲" checked /><span>久蹲</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="久坐" checked /><span>久坐</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="久站" checked /><span>久站</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="走動" checked /><span>走動</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="都不接受" data-none /><span>都不接受</span></label>
+                <label class="jb-check"><input type="checkbox" value="搬重物" checked /><span>搬重物</span></label>
+                <label class="jb-check"><input type="checkbox" value="久蹲" checked /><span>久蹲</span></label>
+                <label class="jb-check"><input type="checkbox" value="久坐" checked /><span>久坐</span></label>
+                <label class="jb-check"><input type="checkbox" value="久站" checked /><span>久站</span></label>
+                <label class="jb-check"><input type="checkbox" value="走動" checked /><span>走動</span></label>
+                <label class="jb-check"><input type="checkbox" value="都不接受" data-none /><span>都不接受</span></label>
               </div>
             </div>
           </fieldset>
@@ -504,37 +504,43 @@
           <fieldset class="rs-group">
             <legend class="rs-group__title">工作環境與地點偏好</legend>
             <div class="rs-f" data-f="loc">
-              <label class="rs-f__label" for="w-city" id="w-loc-l">工作地點<span class="rs-f__sub">（可複選不同縣市、地區，最多 5 項）</span></label>
-              <select class="rs-input rs-select" id="w-city" data-cities data-value="桃園市" aria-describedby="w-loc-hint"></select>
-              <div class="rs-choices rs-choices--dist" role="group" aria-label="鄉鎮市區" id="w-dists"></div>
-              <div class="rs-chips" id="w-chips"></div>
+              <span class="rs-f__label" id="w-loc-l">工作地點<span class="rs-f__sub">（可複選不同縣市、地區，最多 5 項）</span></span>
               <p class="rs-loc__hint" id="w-loc-hint" aria-live="polite"></p>
+              <div class="rs-chips" id="w-chips"></div>
+              <input type="hidden" id="w-city" value="桃園市" />
+              <div class="rs-pick" role="group" aria-labelledby="w-loc-l">
+                <div class="rs-pick__cities" id="w-cities" role="listbox" aria-label="縣市"></div>
+                <div class="rs-pick__dists">
+                  <p class="rs-pick__head" id="w-pick-head"></p>
+                  <div class="rs-pick__list" id="w-dists" role="group" aria-label="鄉鎮市區"></div>
+                </div>
+              </div>
             </div>
             <div class="rs-f">
               <span class="rs-f__label" id="w-dust-l">您是否接受無塵服裝</span>
               <div class="rs-choices" role="group" aria-labelledby="w-dust-l" data-bind="v-dust">
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="潔淨室(半套無塵服,靜電衣)" checked /><span>潔淨室(半套無塵服,靜電衣)</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="無塵室(全套無塵服)" checked /><span>無塵室(全套無塵服)</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="都不接受" data-none /><span>都不接受</span></label>
+                <label class="jb-check"><input type="checkbox" value="潔淨室(半套無塵服,靜電衣)" checked /><span>潔淨室(半套無塵服,靜電衣)</span></label>
+                <label class="jb-check"><input type="checkbox" value="無塵室(全套無塵服)" checked /><span>無塵室(全套無塵服)</span></label>
+                <label class="jb-check"><input type="checkbox" value="都不接受" data-none /><span>都不接受</span></label>
               </div>
             </div>
             <div class="rs-f">
               <span class="rs-f__label" id="w-env-l">你可接受的工作環境</span>
               <div class="rs-choices" role="group" aria-labelledby="w-env-l" data-bind="v-env">
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="機器噪音" checked /><span>機器噪音</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="高溫" checked /><span>高溫</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="化學溶劑" checked /><span>化學溶劑</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="粉塵" checked /><span>粉塵</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="都不接受" data-none /><span>都不接受</span></label>
+                <label class="jb-check"><input type="checkbox" value="機器噪音" checked /><span>機器噪音</span></label>
+                <label class="jb-check"><input type="checkbox" value="高溫" checked /><span>高溫</span></label>
+                <label class="jb-check"><input type="checkbox" value="化學溶劑" checked /><span>化學溶劑</span></label>
+                <label class="jb-check"><input type="checkbox" value="粉塵" checked /><span>粉塵</span></label>
+                <label class="jb-check"><input type="checkbox" value="都不接受" data-none /><span>都不接受</span></label>
               </div>
             </div>
             <div class="rs-f">
               <span class="rs-f__label" id="w-tool-l">你是否接受相關工作器具</span>
               <div class="rs-choices" role="group" aria-labelledby="w-tool-l" data-bind="v-tool">
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="烙鐵" checked /><span>烙鐵</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="放大鏡" checked /><span>放大鏡</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="顯微鏡" checked /><span>顯微鏡</span></label>
-                <label class="rs-opt rs-opt--check"><input type="checkbox" value="都不接受" data-none /><span>都不接受</span></label>
+                <label class="jb-check"><input type="checkbox" value="烙鐵" checked /><span>烙鐵</span></label>
+                <label class="jb-check"><input type="checkbox" value="放大鏡" checked /><span>放大鏡</span></label>
+                <label class="jb-check"><input type="checkbox" value="顯微鏡" checked /><span>顯微鏡</span></label>
+                <label class="jb-check"><input type="checkbox" value="都不接受" data-none /><span>都不接受</span></label>
               </div>
             </div>
           </fieldset>
@@ -561,13 +567,13 @@
             </div>
             <div class="rs-f" data-f="co">
               <label class="rs-f__label" for="j-co">公司名稱<b class="rs-req" aria-hidden="true">*</b></label>
-              <input class="rs-input" id="j-co" name="co" autocomplete="off" required />
+              <input class="rs-input" id="j-co" data-suggest="companies" name="co" autocomplete="off" required />
             </div>
           </div>
           <div class="rs-f rs-f--term">
             <div class="rs-f__bar">
               <span class="rs-f__label" id="j-term-l">任職期間</span>
-              <label class="rs-opt rs-opt--check"><input type="checkbox" id="j-now" name="now" /><span>目前在職</span></label>
+              <label class="jb-check"><input type="checkbox" id="j-now" name="now" /><span>目前在職</span></label>
             </div>
             <div class="rs-f-row rs-f-row--date" role="group" aria-labelledby="j-term-l">
               <div class="rs-f rs-f--date">
@@ -602,20 +608,14 @@
           <button class="rs-modal__close" type="button" data-close aria-label="關閉視窗"><img src="assets/icons/resume/modal-close.svg" alt="" width="32" height="32" /></button>
         </header>
         <div class="rs-modal__body">
-          <div class="rs-f-row">
-            <div class="rs-f" data-f="school">
-              <label class="rs-f__label" for="e-school">學校名稱<b class="rs-req" aria-hidden="true">*</b></label>
-              <input class="rs-input" id="e-school" name="school" placeholder="請輸入學校名稱" autocomplete="off" required />
-            </div>
-            <div class="rs-f">
-              <label class="rs-f__label" for="e-major">科系</label>
-              <input class="rs-input" id="e-major" name="major" placeholder="請輸入科系" autocomplete="off" />
-            </div>
+          <div class="rs-f" data-f="school">
+            <label class="rs-f__label" for="e-school">學校名稱<b class="rs-req" aria-hidden="true">*</b></label>
+            <input class="rs-input" id="e-school" name="school" data-suggest="schools" placeholder="輸入關鍵字，例如：台灣大學" autocomplete="off" required />
           </div>
           <div class="rs-f-row">
             <div class="rs-f">
-              <label class="rs-f__label" for="e-level">學歷</label>
-              <select class="rs-input rs-select" id="e-level" name="level">
+              <label class="rs-f__label" for="e-level">學歷<b class="rs-req" aria-hidden="true">*</b></label>
+              <select class="rs-input rs-select" id="e-level" name="level" required>
                 <option value="">請選擇</option>
                 <option>國中（含）以下</option>
                 <option>高中／高職</option>
@@ -626,29 +626,42 @@
               </select>
             </div>
             <div class="rs-f">
-              <label class="rs-f__label" for="e-state">就學狀態</label>
-              <select class="rs-input rs-select" id="e-state" name="state">
-                <option value="">請選擇</option>
-                <option>畢業</option>
-                <option>就學中</option>
-                <option>肄業</option>
-              </select>
+              <label class="rs-f__label" for="e-major">科系名稱<b class="rs-req" aria-hidden="true">*</b></label>
+              <input class="rs-input" id="e-major" name="major" placeholder="例如：企業管理系" autocomplete="off" required />
+            </div>
+          </div>
+          <div class="rs-f">
+            <label class="jb-check"><input type="checkbox" name="inService" /><span>在職專班</span></label>
+          </div>
+          <div class="rs-f">
+            <span class="rs-f__label" id="e-state-l">就學狀態<b class="rs-req" aria-hidden="true">*</b></span>
+            <div class="rs-choices" role="radiogroup" aria-labelledby="e-state-l" data-required>
+              <label class="jb-radio"><input type="radio" name="state" value="畢業" /><span>畢業</span></label>
+              <label class="jb-radio"><input type="radio" name="state" value="肄業" /><span>肄業</span></label>
+              <label class="jb-radio"><input type="radio" name="state" value="就學中" /><span>就學中</span></label>
+            </div>
+          </div>
+          <div class="rs-f">
+            <span class="rs-f__label" id="e-region-l">學校地區<b class="rs-req" aria-hidden="true">*</b></span>
+            <div class="rs-choices" role="radiogroup" aria-labelledby="e-region-l" data-required>
+              <label class="jb-radio"><input type="radio" name="region" value="台灣" /><span>台灣</span></label>
+              <label class="jb-radio"><input type="radio" name="region" value="國外" /><span>國外</span></label>
             </div>
           </div>
           <div class="rs-f rs-f--term">
-            <span class="rs-f__label" id="e-term-l">就學期間</span>
+            <span class="rs-f__label" id="e-term-l">就學期間<b class="rs-req" aria-hidden="true">*</b></span>
             <div class="rs-f-row rs-f-row--date" role="group" aria-labelledby="e-term-l">
               <div class="rs-f rs-f--date">
                 <span class="rs-f__label rs-f__label--sub" id="e-from-l">開始日期</span>
                 <div class="rs-date" role="group" aria-labelledby="e-from-l">
-                  <input class="rs-input" name="y1" inputmode="numeric" maxlength="4" placeholder="西元年" aria-label="開始西元年" />
+                  <input class="rs-input" name="y1" inputmode="numeric" maxlength="4" placeholder="開始年份（西元）" aria-label="開始西元年" />
                   <select class="rs-input rs-select" name="m1" data-months aria-label="開始月份"></select>
                 </div>
               </div>
               <div class="rs-f rs-f--date">
                 <span class="rs-f__label rs-f__label--sub" id="e-to-l">結束日期</span>
                 <div class="rs-date" role="group" aria-labelledby="e-to-l">
-                  <input class="rs-input" name="y2" inputmode="numeric" maxlength="4" placeholder="西元年" aria-label="結束西元年" />
+                  <input class="rs-input" name="y2" inputmode="numeric" maxlength="4" placeholder="結束年份（西元）" aria-label="結束西元年" />
                   <select class="rs-input rs-select" name="m2" data-months aria-label="結束月份"></select>
                 </div>
               </div>
@@ -680,22 +693,22 @@
       </form>
     </dialog>
 
-    <datalist id="dl-cert">
-      <option value="Google Analytics 認證"></option>
-      <option value="堆高機操作證照"></option>
-      <option value="丙級技術士"></option>
-      <option value="職業安全衛生業務主管"></option>
-      <option value="TOEIC 多益測驗"></option>
-      <option value="普通重型機車駕照"></option>
-      <option value="普通小型車駕照"></option>
-    </datalist>
-    <datalist id="dl-issuer">
-      <option value="Google Skillshop"></option>
-      <option value="勞動部勞動力發展署"></option>
-      <option value="勞動部職業安全衛生署"></option>
-      <option value="財團法人語言訓練測驗中心"></option>
-      <option value="交通部公路局"></option>
-    </datalist>
+    <!-- 尚未儲存的提醒（點背景或按 Esc 時，若內容有修改就會出現） -->
+    <dialog class="rs-modal rs-modal--sm" id="m-leave" aria-labelledby="m-leave-title">
+      <form class="rs-modal__box" data-kind="leave">
+        <header class="rs-modal__head">
+          <h2 class="rs-modal__title" id="m-leave-title">尚未儲存</h2>
+        </header>
+        <div class="rs-modal__body">
+          <p class="rs-del__msg">您有尚未儲存的內容，是否要繼續編輯？</p>
+          <p class="rs-del__hint">選擇「放棄編輯」會關閉視窗，已修改的內容不會儲存。</p>
+        </div>
+        <footer class="rs-modal__foot">
+          <button class="rs-mbtn rs-mbtn--back" type="button" id="leave-discard">放棄編輯</button>
+          <button class="rs-mbtn rs-mbtn--ok" type="submit" id="leave-stay">繼續編輯</button>
+        </footer>
+      </form>
+    </dialog>
 
     <!-- 共用頁尾（partials/footer.html） -->
     <div data-include="partials/footer.html"></div>
@@ -704,6 +717,7 @@
     <script src="js/include.js"></script>
     <script src="js/account.js"></script>
     <script src="js/resume.js"></script>
+    <script src="js/resume-lists.js"></script>
     <script src="js/resume-edit.js"></script>
   </body>
 </html>

@@ -11,15 +11,9 @@
   const pad = n => String(n).padStart(2, "0");
   const thisYear = new Date().getFullYear();
 
-  // 縣市／鄉鎮市區（示意資料）
-  const CITIES = {
-    桃園市: ["桃園區", "八德區", "中壢區", "平鎮區", "龜山區", "楊梅區", "蘆竹區", "大溪區"],
-    新竹縣: ["竹北市", "竹東鎮", "湖口鄉", "新豐鄉"],
-    新竹市: ["東區", "北區", "香山區"],
-    台北市: ["中正區", "大安區", "信義區", "內湖區"],
-    新北市: ["板橋區", "中和區", "新莊區", "三重區"],
-    台中市: ["西屯區", "北屯區", "南屯區", "北區"]
-  };
+  // 縣市／鄉鎮市區（台灣 22 縣市，資料在 js/resume-lists.js）
+  const LISTS = window.RS_LISTS || {};
+  const CITIES = LISTS.areas || { 桃園市: ["桃園區", "中壢區", "八德區"] };
   const ZIP = { 桃園區: "330", 八德區: "334", 中壢區: "320", 平鎮區: "324", 龜山區: "333", 楊梅區: "326", 蘆竹區: "338", 大溪區: "335" };
 
   /* ───── 選單初始化 ───── */
@@ -62,7 +56,7 @@
         el.replaceChildren(
           ...list.map(d => {
             const label = document.createElement("label");
-            label.className = "rs-opt rs-opt--check";
+            label.className = "jb-check";
             const input = document.createElement("input");
             input.type = "checkbox";
             input.value = d;
@@ -123,14 +117,14 @@
     let first = null;
     $$("[required]", form).forEach(c => {
       if (c.value.trim()) return;
-      setErr(c, c.matches(".rs-input--combo") ? `請選擇或輸入${labelOf(c)}` : `請輸入${labelOf(c)}`);
+      setErr(c, c.tagName === "SELECT" ? `請選擇${labelOf(c)}` : c.matches(".rs-input--combo") ? `請選擇或輸入${labelOf(c)}` : `請輸入${labelOf(c)}`);
       first = first || c;
     });
     // 必選群組（至少勾一項）
     $$("[data-required]", form).forEach(g => {
       if ($("input:checked", g)) return;
       const first_ = $("input", g);
-      setErr(first_, `請至少選擇一項${labelOf(first_)}`);
+      setErr(first_, g.getAttribute("role") === "radiogroup" ? `請選擇${labelOf(first_)}` : `請至少選擇一項${labelOf(first_)}`);
       first = first || first_;
     });
     return first;
@@ -155,9 +149,10 @@
 
   /* ───── 開關彈窗 ───── */
   let opener = null;
-  function openModal(dlg, from) {
-    opener = from || document.activeElement;
+  function openModal(dlg, from, keepOpener) {
+    if (!keepOpener) opener = from || document.activeElement;
     delete dlg.dataset.saved;
+    dlg._snap = state($("form", dlg));
     dlg.showModal();
     document.body.style.overflow = "hidden";
     const body = $(".rs-modal__body", dlg);
@@ -176,11 +171,19 @@
   $$(".rs-modal").forEach(dlg => {
     const form = $("form", dlg);
     $$("[data-close]", dlg).forEach(b => b.addEventListener("click", () => dlg.close()));
+    // 點背景：要連續按下與放開都在背景上才算（避免選取文字時拖出視窗誤關）
+    dlg.addEventListener("mousedown", e => (dlg._bd = e.target === dlg));
     dlg.addEventListener("click", e => {
-      if (e.target === dlg) dlg.close();
+      if (e.target === dlg && dlg._bd) tryClose(dlg);
+    });
+    dlg.addEventListener("cancel", e => {
+      if (isDirty(dlg)) {
+        e.preventDefault();
+        askLeave(dlg);
+      }
     });
     dlg.addEventListener("close", () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = $(".rs-modal[open]") ? "hidden" : "";
       if (!dlg.dataset.saved) discard(form);
       if (opener && opener.isConnected) opener.focus();
     });
@@ -191,12 +194,44 @@
         commit(form);
         dlg.dataset.saved = "1";
         dlg.close();
+        updateCompletion();
+        if (form.dataset.kind !== "leave") touchUpdated();
       }
     });
   });
   $$("[data-modal]").forEach(btn =>
     btn.addEventListener("click", () => openModal(document.getElementById(btn.dataset.modal), btn))
   );
+
+  /* ───── 未儲存提醒 ───── */
+  // 目前表單內容的快照（開啟時記一次，之後比對是否有修改）
+  function state(form) {
+    const o = [];
+    $$("input, select", form).forEach(c => {
+      if (c.type === "file" || c.closest("#w-dists") || c.id === "w-city") return;
+      o.push(c.type === "checkbox" || c.type === "radio" ? c.checked : c.value);
+    });
+    if (form.dataset.kind === "wish") o.push(locDraft);
+    if (form.dataset.kind === "cert") o.push(fileName);
+    return JSON.stringify(o);
+  }
+  const isDirty = dlg => !["del", "leave"].includes($("form", dlg).dataset.kind) && dlg._snap !== undefined && state($("form", dlg)) !== dlg._snap;
+  let leaveFor = null;
+  function askLeave(dlg) {
+    leaveFor = dlg;
+    openModal($("#m-leave"), null, true);
+    $("#leave-stay").focus();
+  }
+  function tryClose(dlg) {
+    if (isDirty(dlg)) askLeave(dlg);
+    else dlg.close();
+  }
+  $("#leave-discard").addEventListener("click", () => {
+    const target = leaveFor;
+    leaveFor = null;
+    $("#m-leave").close();
+    if (target) target.close(); // 未儲存 → close 事件會把表單還原
+  });
 
   // 儲存後把目前值當成新的預設值（之後「放棄」就回到這裡）
   function commit(form) {
@@ -345,9 +380,18 @@
     edu(form) {
       clearErrs(form);
       let bad = checkRequired(form);
+      const state = $("input[name=state]:checked", form);
       const a = ym(form, "y1", "m1", "開始");
       const b = ym(form, "y2", "m2", "結束");
       bad = bad || a.bad || b.bad;
+      if (!bad && !a.v) {
+        setErr(F(form, "y1"), "請輸入開始日期");
+        bad = F(form, "y1");
+      }
+      if (!bad && state && state.value !== "就學中" && !b.v) {
+        setErr(F(form, "y2"), "請輸入結束日期");
+        bad = F(form, "y2");
+      }
       if (!bad && a.n && b.n && b.n < a.n) {
         setErr(F(form, "y2"), "結束日期不可早於開始日期");
         bad = F(form, "y2");
@@ -357,12 +401,20 @@
         school: F(form, "school").value.trim(),
         major: F(form, "major").value.trim(),
         level: F(form, "level").value,
-        state: F(form, "state").value,
+        state: state.value,
+        region: $("input[name=region]:checked", form).value,
+        inService: $("input[name=inService]", form).checked,
         y1: F(form, "y1").value, m1: F(form, "m1").value,
         y2: F(form, "y2").value, m2: F(form, "m2").value
       });
       renderEdus();
       toast("已儲存", editing ? "學歷已更新" : "學歷已新增");
+      return true;
+    },
+
+    // 尚未儲存提醒：繼續編輯＝只關掉提醒
+    leave() {
+      leaveFor = null;
       return true;
     },
 
@@ -411,7 +463,7 @@
     }
   };
 
-  /* ───── 期望職務：工作地點（可跨縣市複選，最多 5 項）───── */
+  /* ───── 期望職務：工作地點（左選縣市、右複選鄉鎮市區，可跨縣市，最多 5 項）───── */
   const MAX_LOC = 5;
   let locSaved = [["桃園市", "桃園區"], ["桃園市", "八德區"], ["桃園市", "中壢區"]];
   let locDraft = locSaved.map(x => x.slice());
@@ -421,25 +473,53 @@
     list.forEach(([c, d]) => by.set(c, [...(by.get(c) || []), d]));
     return [...by].map(([c, ds]) => c + ds.join("/")).join("、");
   }
-  function renderLoc() {
+  const citiesBox = $("#w-cities"), distBox = $("#w-dists");
+  function buildCities() {
+    citiesBox.replaceChildren(
+      ...Object.keys(CITIES).map(c => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "rs-pick__city";
+        b.dataset.city = c;
+        b.setAttribute("role", "option");
+        b.append(mkText("span", "", c), mkText("span", "rs-pick__n", ""));
+        return b;
+      })
+    );
+  }
+  // 切換縣市：重畫右側鄉鎮市區
+  function renderDists() {
     const city = $("#w-city").value;
-    const full = locDraft.length >= MAX_LOC;
-    $("#w-dists").replaceChildren(
+    $("#w-pick-head").textContent = city;
+    distBox.replaceChildren(
       ...(CITIES[city] || []).map(d => {
-        const on = locDraft.some(x => x[0] === city && x[1] === d);
         const label = document.createElement("label");
-        label.className = "rs-opt rs-opt--check";
+        label.className = "jb-check";
         const input = document.createElement("input");
         input.type = "checkbox";
         input.value = d;
-        input.checked = on;
-        input.disabled = full && !on;
-        const span = document.createElement("span");
-        span.textContent = d;
-        label.append(input, span);
+        label.append(input, mkText("span", "", d));
         return label;
       })
     );
+    distBox.scrollTop = 0;
+    renderLoc();
+  }
+  // 同步勾選、已選標籤、各縣市已選數量、上限
+  function renderLoc() {
+    const city = $("#w-city").value;
+    const full = locDraft.length >= MAX_LOC;
+    $$(".rs-pick__city", citiesBox).forEach(b => {
+      const n = locDraft.filter(x => x[0] === b.dataset.city).length;
+      b.classList.toggle("is-current", b.dataset.city === city);
+      b.setAttribute("aria-selected", String(b.dataset.city === city));
+      $(".rs-pick__n", b).textContent = n || "";
+    });
+    $$("input", distBox).forEach(i => {
+      const on = locDraft.some(x => x[0] === city && x[1] === i.value);
+      i.checked = on;
+      i.disabled = full && !on;
+    });
     $("#w-chips").replaceChildren(
       ...locDraft.map(([c, d]) => {
         const b = document.createElement("button");
@@ -453,11 +533,16 @@
       })
     );
     const hint = $("#w-loc-hint");
-    hint.textContent = `已選 ${locDraft.length}／${MAX_LOC} 項` + (full ? "，已達上限，請先取消其他地區" : "");
+    hint.textContent = `已選擇：${locDraft.length}／${MAX_LOC}` + (full ? "（已達上限，請先取消其他地區）" : "");
     hint.classList.toggle("is-max", full);
   }
-  $("#w-city").addEventListener("change", renderLoc);
-  $("#w-dists").addEventListener("change", e => {
+  citiesBox.addEventListener("click", e => {
+    const b = e.target.closest(".rs-pick__city");
+    if (!b) return;
+    $("#w-city").value = b.dataset.city;
+    renderDists();
+  });
+  distBox.addEventListener("change", e => {
     const city = $("#w-city").value, d = e.target.value;
     if (e.target.checked) {
       if (locDraft.length >= MAX_LOC) { e.target.checked = false; return; }
@@ -471,7 +556,6 @@
     locDraft = locDraft.filter(x => !(x[0] === b.dataset.city && x[1] === b.dataset.dist));
     renderLoc();
   });
-  renderLoc();
 
   // 「都不接受」與其他選項互斥
   document.addEventListener("change", e => {
@@ -499,6 +583,7 @@
     avImg.src = avUrl;
     avImg.hidden = false;
     avBtn.classList.add("has-photo");
+    touchUpdated();
     toast("已更新", "大頭照已更新");
   });
 
@@ -594,7 +679,7 @@
         return timeline(
           "edu", i, e.school + (e.major ? " " + e.major : ""),
           from || to ? `${from} – ${to}` : "",
-          [e.level, e.state].filter(Boolean).join("・")
+          [e.level, e.inService ? "在職專班" : "", e.state, e.region === "國外" ? "國外" : ""].filter(Boolean).join("・")
         );
       })
     );
@@ -632,8 +717,9 @@
 
   function fillForm(form, data) {
     [...form.elements].forEach(el => {
-      if (!el.name || el.type === "radio" || el.type === "file") return;
-      if (el.type === "checkbox") el.checked = !!data[el.name];
+      if (!el.name || el.type === "file") return;
+      if (el.type === "radio") el.checked = data[el.name] === el.value;
+      else if (el.type === "checkbox") el.checked = !!data[el.name];
       else el.value = data[el.name] || "";
     });
   }
@@ -725,9 +811,145 @@
     else confirmDelete(act.dataset.kind, i, act);
   });
 
+  buildCities();
+  renderDists();
   renderJobs();
   renderEdus();
   renderCerts();
+
+  updateCompletion();
+
+  /* ───── 履歷完成度：欄位全部填寫才算完成；沒填的選填欄位顯示灰色「未填寫」 ───── */
+  function refreshEmpty() {
+    $$(".rs-field dd, .rs-row dd").forEach(dd => {
+      const t = dd.textContent.trim();
+      const empty = !t || t === "未填寫";
+      if (empty) dd.textContent = "未填寫";
+      dd.classList.toggle("is-empty", empty);
+    });
+  }
+  function completion() {
+    refreshEmpty();
+    const full = sel => !$(`${sel} dd.is-empty`);
+    return {
+      basic: full("#rs-basic"),
+      contact: full("#rs-contact"),
+      desiredJob: full("#rs-wish"),
+      workExperience: jobs.length > 0,
+      education: edus.length > 0,
+      certificates: certs.length > 0
+    };
+  }
+  function updateCompletion() {
+    const c = completion();
+    $$("[data-tag]").forEach(t => (t.hidden = !!c[t.dataset.tag]));
+    const done = Object.values(c).filter(Boolean).length;
+    const pct = Math.round((done / Object.keys(c).length) * 100);
+    $("#rs-pct").textContent = pct;
+    $("#rs-bar").style.width = pct + "%";
+    $(".rs-bar").setAttribute("aria-valuenow", pct);
+  }
+  const fmtTime = t => `最後更新：${t.getFullYear()}/${pad(t.getMonth() + 1)}/${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`;
+  // 每次儲存、刪除、換大頭照都更新「最後更新」
+  function touchUpdated() {
+    $(".rs-profile__update span").textContent = fmtTime(new Date());
+  }
+
+  /* ───── 輸入關鍵字的建議清單（找不到可直接手動輸入）───── */
+  function suggest(input, items) {
+    const wrap = document.createElement("div");
+    wrap.className = "rs-suggest-wrap";
+    input.before(wrap);
+    wrap.append(input);
+    const box = document.createElement("ul");
+    box.className = "rs-suggest";
+    box.id = "sg-" + input.id;
+    box.setAttribute("role", "listbox");
+    box.hidden = true;
+    wrap.append(box);
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-controls", box.id);
+    input.setAttribute("aria-expanded", "false");
+    let shown = [], active = -1;
+
+    const close = () => {
+      box.hidden = true;
+      active = -1;
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+    };
+    const norm = t => t.toLowerCase().replace(/台/g, "臺"); // 台/臺視為相同
+    const mark = (li, text, q) => {
+      const i = norm(text).indexOf(q);
+      if (!q || i < 0) return void (li.textContent = text);
+      const m = document.createElement("mark");
+      m.textContent = text.slice(i, i + q.length);
+      li.append(text.slice(0, i), m, text.slice(i + q.length));
+    };
+    const pick = v => {
+      input.value = v;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      close();
+    };
+    const setActive = i => {
+      active = i;
+      $$(".rs-suggest__item", box).forEach((li, k) => li.classList.toggle("is-active", k === i));
+      if (i >= 0) {
+        input.setAttribute("aria-activedescendant", box.children[i].id);
+        box.children[i].scrollIntoView({ block: "nearest" });
+      }
+    };
+    function render() {
+      const q = norm(input.value.trim());
+      // 排序：開頭符合 > 去掉「國立/私立/市立」後開頭符合 > 其他包含；不再偏向國立
+      const rank = x => {
+        const n = norm(x);
+        return n.startsWith(q) ? 0 : n.replace(/^(國立|私立|市立|縣立|臺北市立|新北市立)/, "").startsWith(q) ? 1 : 2;
+      };
+      shown = q
+        ? items
+            .filter(x => norm(x).includes(q))
+            .sort((a, b) => rank(a) - rank(b))
+            .slice(0, 50)
+        : items.slice(0, 50);
+      box.replaceChildren(
+        ...shown.map((x, i) => {
+          const li = document.createElement("li");
+          li.className = "rs-suggest__item";
+          li.id = `${box.id}-${i}`;
+          li.setAttribute("role", "option");
+          mark(li, x, q);
+          li.addEventListener("mousedown", e => e.preventDefault()); // 不要讓輸入框失去焦點
+          li.addEventListener("click", () => pick(x));
+          return li;
+        })
+      );
+      if (q && !shown.length) box.append(mkText("li", "rs-suggest__hint", "沒有符合的選項，可以直接輸入"));
+      active = -1;
+      box.hidden = !box.children.length;
+      input.setAttribute("aria-expanded", String(!box.hidden));
+    }
+    input.addEventListener("focus", render);
+    input.addEventListener("input", render);
+    input.addEventListener("blur", close);
+    input.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (box.hidden) render();
+        if (!shown.length) return;
+        setActive(e.key === "ArrowDown" ? (active + 1) % shown.length : (active - 1 + shown.length) % shown.length);
+      } else if (e.key === "Enter" && !box.hidden && active >= 0) {
+        e.preventDefault();
+        pick(shown[active]);
+      } else if (e.key === "Escape" && !box.hidden) {
+        e.preventDefault(); // 先關建議清單，不要連視窗一起關
+        e.stopPropagation();
+        close();
+      }
+    });
+  }
+  $$("[data-suggest]").forEach(i => suggest(i, LISTS[i.dataset.suggest] || []));
 
   /* ───── 讀取員工履歷資料（data/resume.json）─────
      讀不到時（例如直接用 file:// 開啟）就沿用頁面上的範例內容 */
@@ -758,7 +980,7 @@
     [pf.gender, pf.age != null ? pf.age + "歲" : "", pf.employmentStatus].forEach((v, i) => meta[i] && v && (meta[i].textContent = v));
     if (d.lastUpdated) {
       const t = new Date(d.lastUpdated);
-      if (!isNaN(t)) text(".rs-profile__update span", `最後更新：${t.getFullYear()}/${pad(t.getMonth() + 1)}/${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`);
+      if (!isNaN(t)) text(".rs-profile__update span", fmtTime(t));
     }
 
     // 基本資料
@@ -826,7 +1048,7 @@
     if (d.education) {
       edus.splice(0, edus.length, ...d.education.map(e => {
         const [y1, m1] = sp(e.startDate), [y2, m2] = sp(e.endDate);
-        return { school: e.school, major: e.major || "", level: e.level || "", state: e.status || "", y1, m1, y2, m2 };
+        return { school: e.school, major: e.major || "", level: e.level || "", state: e.status || "", region: e.region || "", inService: !!e.inService, y1, m1, y2, m2 };
       }));
     }
     if (d.certificates) {
@@ -842,26 +1064,7 @@
     renderEdus();
     renderCerts();
 
-    // 履歷完成度
-    const cp = d.completion;
-    if (cp) {
-      if (cp.percent != null) {
-        text("#rs-pct", cp.percent);
-        $("#rs-bar").style.width = cp.percent + "%";
-        $(".rs-bar").setAttribute("aria-valuenow", cp.percent);
-      }
-      const sec = cp.sections || {};
-      $$(".rs-done__list li[data-sec]").forEach(li => {
-        const done = sec[li.dataset.sec];
-        let tag = $(".rs-tag", li);
-        if (done === undefined) return;
-        if (done && tag) tag.remove();
-        if (!done && !tag) li.append(mkText("em", "rs-tag", "未完成"));
-      });
-      $$("[data-tag]").forEach(t => {
-        if (sec[t.dataset.tag] !== undefined) t.hidden = !!sec[t.dataset.tag];
-      });
-    }
+    updateCompletion();
   }
 
   fetch(DATA_URL, { cache: "no-cache" })
