@@ -1,5 +1,5 @@
 {
-  "_comment": "員工履歷資料（我的履歷 resume.html 載入時讀取）。日期一律 YYYY-MM 或 YYYY-MM-DD；沒有的欄位用 null 或空陣列。履歷完成度由頁面依各區塊是否填寫自動計算，不需記錄在這裡。education 每筆欄位：school、major、level、status（畢業/肄業/就學中）、region（台灣/國外）、inService（是否為在職專班，true/false）、startDate、endDate。",
+  "_comment": "已面談員工（帳號 u-staff）的履歷：各區塊皆已填寫＝履歷完成度 100%。我的履歷 resume.html 依登入帳號（data/accounts.json 的 resume 欄位）載入。日期一律 YYYY-MM 或 YYYY-MM-DD；沒有的欄位用 null 或空陣列。履歷完成度由頁面依各區塊是否填寫自動計算，不需記錄在這裡。education 每筆欄位：school、major、level、status（畢業/肄業/就學中）、region（台灣/國外）、inService（是否為在職專班，true/false）、startDate、endDate。",
   "employeeId": "E000123",
   "lastUpdated": "2026-12-16T14:20:00",
 
@@ -60,7 +60,18 @@
     }
   ],
 
-  "education": [],
+  "education": [
+    {
+      "school": "國立臺北科技大學",
+      "major": "工業工程與管理系",
+      "level": "大學",
+      "status": "畢業",
+      "region": "台灣",
+      "inService": false,
+      "startDate": "2005-09",
+      "endDate": "2009-06"
+    }
+  ],
 
   "certificates": [
     {

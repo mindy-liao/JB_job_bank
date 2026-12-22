@@ -1,0 +1,47 @@
+{
+  "_comment": "示範帳號（偽資料庫，尚未串接後端）。正式上線時帳號、密碼驗證與面談狀態都由後端處理，不可把密碼放在前端。欄位說明見 data/README-accounts.md",
+  "accounts": [
+    {
+      "id": "u-member",
+      "login": ["0912345678", "member.demo@example.com"],
+      "password": "demo1234",
+      "name": "林小美",
+      "email": "member.demo@example.com",
+      "phone": "0912345678",
+      "gender": "女",
+      "birthday": "1999-05-14",
+      "resumeNo": "2026120501",
+      "resume": "data/resumes/u-member.json",
+      "registeredAt": "2026-12-05",
+      "employeeId": null,
+      "interview": {
+        "status": "none",
+        "scheduledAt": null,
+        "branch": null,
+        "passedAt": null,
+        "note": null
+      }
+    },
+    {
+      "id": "u-staff",
+      "login": ["0987654321", "tete@jbjob.com.tw"],
+      "password": "demo1234",
+      "name": "王小明",
+      "email": "tete@jbjob.com.tw",
+      "phone": "0987654321",
+      "gender": "男",
+      "birthday": "1987-03-05",
+      "resumeNo": "2025110282",
+      "resume": "data/resumes/u-staff.json",
+      "registeredAt": "2025-11-02",
+      "employeeId": "E000123",
+      "interview": {
+        "status": "passed",
+        "scheduledAt": "2025-11-20T14:00:00",
+        "branch": "桃園分公司",
+        "passedAt": "2025-11-20",
+        "note": null
+      }
+    }
+  ]
+}

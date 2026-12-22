@@ -206,6 +206,150 @@ input {
   filter: brightness(0.94);
 }
 
+/* 身分標籤（姓名旁）：已面談員工＝藍、未面談＝灰 */
+.profile__name-row {
+  flex-wrap: wrap;
+}
+.role-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.role-badge--staff {
+  background: var(--color-blue-3);
+  color: var(--color-primary);
+}
+.role-badge--member {
+  background: var(--color-gray-3);
+  color: var(--color-gray-1);
+}
+
+/* 會員身分卡：開通員工功能的步驟（註冊 → 履歷 → 面談 → 開通） */
+#card-status[hidden] {
+  display: none;
+}
+.status-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.status-body > .card__sub {
+  margin-top: -8px;
+}
+.steps {
+  display: flex;
+  flex-direction: column;
+  padding: 0 8px;
+}
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 12px;
+  padding-bottom: 20px;
+}
+.step:last-child {
+  padding-bottom: 0;
+}
+/* 步驟之間的連接線（已完成＝主色） */
+.step::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: 2px;
+  left: 15px;
+  width: 2px;
+  background: var(--color-divider);
+}
+.step:last-child::before {
+  display: none;
+}
+.step.is-done::before {
+  background: var(--color-primary);
+}
+.step__dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--color-divider);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-gray-2);
+  font-weight: 700;
+}
+.step.is-done .step__dot {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+.step.is-current .step__dot {
+  border-color: var(--color-yellow-1);
+  background: var(--color-yellow-2);
+  color: var(--color-black);
+}
+.step__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding-top: 4px;
+  min-width: 0;
+}
+.step__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-black);
+  font-weight: 500;
+}
+.step.is-todo .step__title {
+  color: var(--color-gray-2);
+}
+.step__state {
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--color-gray-3);
+  color: var(--color-gray-1);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+}
+.step.is-done .step__state {
+  background: var(--color-blue-3);
+  color: var(--color-primary);
+}
+.step.is-current .step__state {
+  background: var(--color-yellow-2);
+  color: var(--color-black);
+}
+.step__desc {
+  color: var(--color-gray-1);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.step__bar {
+  width: min(100%, 320px);
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 8px;
+  background: var(--color-gray-3);
+  overflow: hidden;
+}
+.step__bar span {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--color-yellow-1);
+}
+.step__action {
+  margin-top: 8px;
+}
+
 /* 兩張卡片之間 20px（檔頭與卡片 16px） */
 .card + .card {
   margin-top: 4px;

@@ -32,11 +32,10 @@
   };
   const writeLetters = list => store.set(LETTER_KEY, JSON.stringify(list));
 
-  // 系統預設推薦信帶入履歷姓名（data/resume.json；讀不到就不帶名字）
+  // 系統預設推薦信帶入目前帳號的履歷姓名（js/user.js；讀不到就用帳號姓名，再沒有就不帶名字）
   let userName = "";
-  const nameReady = fetch("data/resume.json")
-    .then(r => (r.ok ? r.json() : null))
-    .then(d => { userName = (d && d.profile && d.profile.name) || ""; })
+  const nameReady = (window.JBUser ? JBUser.loadResume() : Promise.resolve(null))
+    .then(d => { userName = (d && d.profile && d.profile.name) || (window.JBUser && JBUser.current() || {}).name || ""; })
     .catch(() => {});
   const systemText = () =>
     `您好，${userName ? `我叫${userName}，` : ""}近日得知貴公司在徵人，希望能有參加面試的機會，謝謝！`;

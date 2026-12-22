@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>傑報人力銀行｜員工專區・員工公告</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/announcements.css" />
+  </head>
+  <body data-require-staff>
+    <!-- 共用頁首（partials/header.html） -->
+    <div data-include="partials/header.html"></div>
+
+    <!-- 員工公告（Figma：員工公告 ≥1200 / ≥768 / 手機）
+         公告清單來自 data/notices.json；限已面談員工（staff），其他狀態導回 -->
+    <main class="notice">
+      <h1 class="notice__title">員工公告</h1>
+      <section class="notice-card" aria-label="公告文件">
+        <ul class="notice-list" id="notice-list" aria-live="polite"></ul>
+      </section>
+      <div class="notice__mascot" aria-hidden="true">
+        <img src="assets/images/notice/mascot-megaphone.webp" alt="" width="600" height="480" />
+      </div>
+    </main>
+
+    <!-- 共用頁尾（partials/footer.html） -->
+    <div data-include="partials/footer.html"></div>
+
+    <script src="js/user.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/include.js"></script>
+    <script src="js/announcements.js"></script>
+  </body>
+</html>

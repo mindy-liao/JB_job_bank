@@ -962,9 +962,8 @@
   }
   $$("[data-suggest]").forEach(i => suggest(i, LISTS[i.dataset.suggest] || []));
 
-  /* ───── 讀取員工履歷資料（data/resume.json）─────
+  /* ───── 讀取目前登入帳號的履歷（data/accounts.json 的 resume 欄位，例如 data/resumes/u-staff.json）─────
      讀不到時（例如直接用 file:// 開啟）就沿用頁面上的範例內容 */
-  const DATA_URL = "data/resume.json";
   const sp = v => {
     const [y = "", m = ""] = (v || "").split("-");
     return [y, m];
@@ -1032,8 +1031,8 @@
       const f = $("#m-wish form");
       setChecks("v-status", [w.employmentStatus]);
       setVal("w-salary", w.expectedSalary);
-      setChecks("v-stay", [yn(w.needLodging)]);
-      setChecks("v-study", [yn(w.planFurtherStudy)]);
+      setChecks("v-stay", w.needLodging == null ? [] : [yn(w.needLodging)]); // null＝尚未填寫
+      setChecks("v-study", w.planFurtherStudy == null ? [] : [yn(w.planFurtherStudy)]);
       setChecks("v-hours", w.workHours || []);
       setChecks("v-shift", w.shifts || []);
       setChecks("v-ot", w.overtime || []);
@@ -1078,9 +1077,8 @@
     updateCompletion();
   }
 
-  fetch(DATA_URL, { cache: "no-cache" })
-    .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then(applyData)
+  (window.JBUser ? JBUser.loadResume() : Promise.resolve(null))
+    .then(d => (d ? applyData(d) : Promise.reject("沒有登入帳號或履歷檔")))
     .catch(err => console.warn("履歷資料讀取失敗，改用頁面範例內容：", err));
 
 })();

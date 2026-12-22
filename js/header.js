@@ -11,11 +11,15 @@ window.initHeader = function () {
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
   };
 
-  /* ── 登入狀態：guest 登入前 / member 已登入未面談 / staff 已登入已面談 ── */
+  /* ── 登入狀態：guest 登入前 / member 已登入未面談 / staff 已登入已面談
+     目前帳號由 js/user.js（JBUser）提供：姓名、面談與履歷進度 ── */
   const gated = [...document.querySelectorAll("[data-gate]")];
+  const User = window.JBUser;
   function setAuth(auth) {
     body.dataset.auth = auth;
     store.set(AUTH_KEY, auth);
+    const u = auth !== "guest" && User ? User.current() : null;
+    if (u) document.querySelectorAll(".hd-member__name").forEach(el => (el.textContent = u.name));
     // 未面談：員工專區、我要報班為鎖定（淺灰），點擊只跳提示
     gated.forEach(el => el.classList.toggle("is-locked", auth !== "staff"));
     document.querySelectorAll("#state-panel [data-auth]").forEach(b =>
@@ -61,18 +65,50 @@ window.initHeader = function () {
   }
   window.showToast = showToast; // 其他頁面（例如找工作列表）也可使用
 
-  /* ── 尚未開放的提示視窗（data-gate-popup，例如我要報班）── */
+  /* ── 尚未開放的提示視窗（員工專區、我要報班）
+     依目前帳號的進度顯示下一步：履歷未完成 → 前往填寫履歷；履歷完成 → 預約面談；已預約 → 面談資訊；未通過 → 聯絡客服 ── */
   const gatePop = document.getElementById("gate-pop");
+  const lineUrl = (User && User.lineUrl) || (document.querySelector(".line-float__link") || {}).href || "";
+  const fmtDate = iso => {
+    const d = new Date(iso);
+    return isNaN(d) ? "" : `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  };
+  function gateNext(st, feature) {
+    const iv = (st.account && st.account.interview) || {};
+    switch (st.step) {
+      case "resume":
+        return { msg: `完成履歷並通過面談後，即可使用${feature}。目前履歷完成度 ${st.progress.pct}%，請先補齊履歷。`, label: "前往填寫履歷", href: "resume.html" };
+      case "interview":
+        return { msg: `履歷已完成！下一步請加 LINE 預約面談，面談通過後即開放${feature}。`, label: "加 LINE 預約面談", href: lineUrl, blank: true };
+      case "scheduled":
+        return { msg: `已預約面談：${fmtDate(iv.scheduledAt)} ${iv.branch || ""}。面談通過後即開放${feature}。`, label: "查看面談資訊", href: "account.html#card-status" };
+      case "failed":
+        return { msg: `很抱歉，這次面談未通過，如有疑問請聯絡客服。`, label: "聯絡客服", href: lineUrl, blank: true };
+      default:
+        return null;
+    }
+  }
+  let statusP = null; // 帳號進度（第一次點到鎖定項目時讀取）
   function showGate(el) {
-    if (el.dataset.gatePopup === undefined || !gatePop || !gatePop.showModal) {
-      showToast(el.dataset.gateTitle || "尚未開放", el.dataset.gateMsg);
+    const title = el.dataset.gateTitle || "尚未開放";
+    if (!gatePop || !gatePop.showModal) {
+      showToast(title, el.dataset.gateMsg);
       return;
     }
     closeMenus();
     closeDrawer();
-    gatePop.querySelector("#gate-pop-title").textContent = el.dataset.gateTitle || "尚未開放";
-    gatePop.querySelector("#gate-pop-desc").textContent = el.dataset.gateMsg || "";
-    gatePop.showModal();
+    statusP = statusP || (User ? User.loadStatus() : Promise.resolve(null));
+    statusP.then(st => {
+      const next = st && st.account ? gateNext(st, title.replace("尚未開放", "")) : null;
+      const go = gatePop.querySelector("#gate-pop-go");
+      gatePop.querySelector("#gate-pop-title").textContent = title;
+      gatePop.querySelector("#gate-pop-desc").textContent = next ? next.msg : el.dataset.gateMsg || "";
+      go.textContent = next ? next.label : "前往填寫履歷";
+      go.href = next ? next.href : "resume.html";
+      if (next && next.blank) { go.target = "_blank"; go.rel = "noopener"; }
+      else { go.removeAttribute("target"); go.removeAttribute("rel"); }
+      if (!gatePop.open) gatePop.showModal();
+    });
   }
   if (gatePop) {
     document.getElementById("gate-pop-close").addEventListener("click", () => gatePop.close());
@@ -110,7 +146,10 @@ window.initHeader = function () {
 
   /* 登出：回到登入前狀態 */
   const logout = document.getElementById("hd-logout");
-  if (logout) logout.addEventListener("click", () => setAuth("guest"));
+  if (logout) logout.addEventListener("click", () => {
+    if (User) User.logout();
+    setAuth("guest");
+  });
 
   /* ── 手機 / 平板：左側滑出選單 ── */
   const burger = document.getElementById("hd-burger");
@@ -157,7 +196,11 @@ window.initHeader = function () {
 
   /* ── 預覽狀態面板 ── */
   const panel = document.getElementById("state-panel");
-  panel.querySelectorAll("[data-auth]").forEach(b => b.addEventListener("click", () => setAuth(b.dataset.auth)));
+  // 切換示範帳號（member＝林小美 未面談、staff＝王小明 已面談），重新整理讓頁面內容換成該帳號
+  panel.querySelectorAll("[data-auth]").forEach(b => b.addEventListener("click", () => {
+    if (!User) return setAuth(b.dataset.auth);
+    User.loginDemo(b.dataset.auth).then(() => location.reload());
+  }));
   const toggle = panel.querySelector(".state-panel__toggle");
   function setMin(min) {
     panel.classList.toggle("is-min", min);

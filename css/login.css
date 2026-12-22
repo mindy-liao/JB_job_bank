@@ -252,6 +252,17 @@ body:has(.login-wrap) {
 .login-input--pw {
   padding-right: 8px;
 }
+/* 登入錯誤（帳號或密碼錯誤、未填寫） */
+.login-input.is-error {
+  border-color: var(--color-danger-main);
+}
+.login-error {
+  color: var(--color-danger-main);
+  font-size: 14px;
+}
+.login-error[hidden] {
+  display: none;
+}
 
 /* 忘記密碼：純文字按鈕（藍 blue1 14px，hover 底線） */
 .login-forgot {

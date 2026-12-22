@@ -20,13 +20,13 @@
         <li><a class="nav-li" href="jobs.html">找工作</a></li>
         <li><a class="nav-li" href="https://job.jbjob.com.tw/sub-pages/faq" target="_blank" rel="noopener">新手/員工須知</a></li>
         <!-- 員工專區：需線下面談後開放 -->
-        <li class="hd-has-menu only-user" data-gate="staff" data-gate-title="員工專區尚未開放" data-gate-msg="需經過線下面談後才會開放">
+        <li class="hd-has-menu only-user" data-gate="staff" data-gate-title="員工專區尚未開放" data-gate-msg="需經過線下面談後才會開放" data-gate-popup>
           <button class="nav-li nav-li--menu" type="button" aria-haspopup="true" aria-expanded="false">
             員工專區<span class="nav-li__chev" aria-hidden="true"></span>
           </button>
           <ul class="hd-menu" role="menu">
             <li role="none"><a role="menuitem" href="#">薪資查詢</a></li>
-            <li role="none"><a role="menuitem" href="#">員工公告</a></li>
+            <li role="none"><a role="menuitem" href="announcements.html">員工公告</a></li>
           </ul>
         </li>
         <!-- 我要報班：需完成履歷後開放 -->
@@ -93,11 +93,11 @@
   <ul class="drawer__nav">
     <li><a class="drawer-li" href="jobs.html">找工作</a></li>
     <li><a class="drawer-li" href="https://job.jbjob.com.tw/sub-pages/faq" target="_blank" rel="noopener">新手/員工須知</a></li>
-    <li class="drawer-has-sub only-user" data-gate="staff" data-gate-title="員工專區尚未開放" data-gate-msg="需經過線下面談後才會開放">
+    <li class="drawer-has-sub only-user" data-gate="staff" data-gate-title="員工專區尚未開放" data-gate-msg="需經過線下面談後才會開放" data-gate-popup>
       <button class="drawer-li" type="button" aria-expanded="false">員工專區<span class="drawer-li__chev" aria-hidden="true"></span></button>
       <ul class="drawer-sub">
         <li><a href="#">薪資查詢</a></li>
-        <li><a href="#">員工公告</a></li>
+        <li><a href="announcements.html">員工公告</a></li>
       </ul>
     </li>
     <li class="drawer-has-sub only-user" data-gate="staff" data-gate-title="我要報班尚未開放" data-gate-msg="請先完成履歷與面談後再使用" data-gate-popup>
@@ -139,7 +139,7 @@
   <button class="jb-toast__action" type="button" hidden></button>
 </div>
 
-<!-- 尚未開放的提示視窗（我要報班：引導先填寫履歷）-->
+<!-- 尚未開放的提示視窗（員工專區、我要報班）：內容與按鈕依帳號進度由 js/header.js 帶入 -->
 <dialog class="jb-modal jb-modal--pop" id="gate-pop" aria-labelledby="gate-pop-title" aria-describedby="gate-pop-desc">
   <div class="jb-pop">
     <img class="jb-pop__icon" src="assets/icons/resume/warning-triangle.svg" alt="" width="64" height="64" />
@@ -149,16 +149,16 @@
     </div>
     <div class="jb-pop__actions">
       <button class="jb-btn jb-btn--outline" type="button" id="gate-pop-close">取消</button>
-      <a class="jb-btn jb-btn--primary" href="resume.html">前往填寫履歷</a>
+      <a class="jb-btn jb-btn--primary" id="gate-pop-go" href="resume.html">前往填寫履歷</a>
     </div>
   </div>
 </dialog>
 
-<!-- 預覽狀態面板（尚未串接後端時，用來切換登入狀態；正式串接後移除） -->
+<!-- 預覽狀態面板（尚未串接後端時，用來切換示範帳號 data/accounts.json；正式串接後移除） -->
 <div class="state-panel" id="state-panel">
   <button class="state-panel__toggle" type="button" aria-expanded="true">預覽狀態</button>
   <div class="state-panel__body">
-    <button type="button" data-auth="member">已登入・未面談</button>
-    <button type="button" data-auth="staff">已登入・已面談</button>
+    <button type="button" data-auth="member" title="示範帳號：林小美（履歷未完成、未面談）">已登入・未面談</button>
+    <button type="button" data-auth="staff" title="示範帳號：王小明（履歷完成、已面談）">已登入・已面談</button>
   </div>
 </div>

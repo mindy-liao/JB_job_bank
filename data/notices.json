@@ -1,0 +1,9 @@
+{
+  "_comment": "員工公告（announcements.html）。title＝文件名稱；pdf＝PDF 路徑或網址（空字串＝尚未上傳，點該列會顯示提示條）；enabled=false 可下架；依陣列順序顯示。",
+  "notices": [
+    { "id": "workplace-violence", "title": "預防職場不法侵害之書面聲明與申訴管道公告", "pdf": "https://job.jbjob.com.tw/assets/employee-announcement/%E9%A0%90%E9%98%B2%E8%81%B7%E5%A0%B4%E4%B8%8D%E6%B3%95%E4%BE%B5%E5%AE%B3%E4%B9%8B%E6%9B%B8%E9%9D%A2%E8%81%B2%E6%98%8E%E8%88%87%E7%94%B3%E8%A8%B4%E7%AE%A1%E9%81%93%E5%85%AC%E5%91%8A.pdf", "enabled": true },
+    { "id": "sexual-harassment", "title": "工作場所性騷擾防治措施申訴及懲戒規範", "pdf": "https://job.jbjob.com.tw/assets/employee-announcement/%E5%B7%A5%E4%BD%9C%E5%A0%B4%E6%89%80%E6%80%A7%E9%A8%B7%E6%93%BE%E9%98%B2%E6%B2%BB%E6%8E%AA%E6%96%BD%E7%94%B3%E8%A8%B4%E5%8F%8A%E6%87%B2%E6%88%92%E8%A6%8F%E7%AF%84.pdf", "enabled": true },
+    { "id": "work-rules", "title": "人力工作規則", "pdf": "https://job.jbjob.com.tw/assets/employee-announcement/%E4%BA%BA%E5%8A%9B%E5%B7%A5%E4%BD%9C%E8%A6%8F%E5%89%87.pdf", "enabled": true },
+    { "id": "bullying", "title": "職場霸凌防治措施、申訴及懲戒處理規範", "pdf": "https://job.jbjob.com.tw/assets/employee-announcement/%E5%82%91%E5%A0%B1%E4%BA%BA%E5%8A%9B%E8%B3%87%E6%BA%90%E9%A1%A7%E5%95%8F%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-%E8%81%B7%E5%A0%B4%E9%9C%B8%E5%87%8C%E9%98%B2%E6%B2%BB%E6%8E%AA%E6%96%BD%E3%80%81%E7%94%B3%E8%A8%B4%E5%8F%8A%E6%87%B2%E6%88%92%E8%99%95%E7%90%86%E8%A6%8F%E7%AF%84.pdf", "enabled": true }
+  ]
+}

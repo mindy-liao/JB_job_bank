@@ -62,6 +62,7 @@
                   <div class="profile__name-row">
                     <span class="profile__name">王小明</span>
                     <button class="profile__edit" id="profile-edit" type="button" aria-label="編輯姓名" aria-haspopup="dialog"></button>
+                    <span class="role-badge" id="role-badge" hidden></span>
                   </div>
                   <p class="profile__email">tete@jbjob.com.tw</p>
                 </div>
@@ -72,6 +73,13 @@
                 <span class="btn-line-link__txt">連結<br /> LINE 帳號</span>
               </button>
             </div>
+
+            <!-- 會員身分：已面談員工＝員工編號、面談資訊、已開通功能；未面談＝開通步驟（註冊 → 履歷 → 面談 → 開通）
+                 內容依帳號（data/accounts.json）與履歷完成度由 js/account.js 產生 -->
+            <section class="card" id="card-status" aria-labelledby="card-status-title" hidden>
+              <h3 class="card__title" id="card-status-title">會員身分</h3>
+              <div class="status-body" id="status-body"></div>
+            </section>
 
             <!-- 基本資料（檢視／編輯兩種狀態，點「編輯個人資料」切換） -->
             <section class="card" id="card-info" aria-labelledby="card-basic">
@@ -180,6 +188,7 @@
     <!-- 共用頁尾（partials/footer.html） -->
     <div data-include="partials/footer.html"></div>
 
+    <script src="js/user.js"></script>
     <script src="js/header.js"></script>
     <script src="js/include.js"></script>
     <script src="js/account.js"></script>

@@ -1,0 +1,154 @@
+/* ===== 員工專區・員工公告（announcements.html）=====
+   Figma：員工公告(≥1200px) / (≥768px) / 手機
+   斷點：<768 手機、768–1199 平板、≥1200 桌機 */
+@import url("reset.css");
+@import url("variables.css");
+@import url("font.css");
+@import url("layout.css");
+
+body {
+  min-width: 375px;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: "Noto Sans TC", "Noto Sans", sans-serif;
+}
+
+/* ───────── 版面 ───────── */
+.notice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+.notice__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: 0.05em;
+}
+
+/* 公告文件卡：白底、分隔線外框、圓角 16（平板以上加區塊陰影） */
+.notice-card {
+  padding: 16px;
+  background: var(--color-white);
+  border: 1px solid var(--color-divider);
+  border-radius: 16px;
+}
+
+/* 吉祥物（錢字豹大聲宣傳）：手機隱藏；平板以上壓在卡片右下角。依設計稿裁切比例 */
+.notice__mascot {
+  display: none;
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.notice__mascot img {
+  position: absolute;
+  top: -4.02%;
+  left: -8.28%;
+  width: 117.55%;
+  height: 107.4%;
+  max-width: none;
+}
+
+/* ───────── 公告列表項目（Figma：員工公告／列表項目）：整列可點開 PDF ───────── */
+.notice-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.notice-item {
+  border-bottom: 1px solid var(--color-divider);
+}
+.notice-item__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.notice-item__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+.notice-item__title {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px; /* 手機兩行時列高 57（同設計稿） */
+  overflow-wrap: anywhere;
+}
+/* 滑過／鍵盤聚焦：標題變主色並加底線，提示可點 */
+.notice-item__link:hover .notice-item__title,
+.notice-item__link:focus-visible .notice-item__title {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.notice-item__link:focus-visible {
+  outline: 2px solid var(--color-blue-1);
+  outline-offset: 2px;
+}
+
+/* 空狀態／讀取失敗 */
+.notice-empty {
+  padding: 32px 8px;
+  color: var(--color-gray-2);
+  text-align: center;
+}
+
+/* ───────── 平板（≥768） ───────── */
+@media (min-width: 768px) {
+  .notice {
+    gap: 24px;
+    padding: 32px 40px;
+  }
+  .notice__title {
+    padding: 8px 0;
+  }
+  .notice-card {
+    box-shadow: 5px 5px 10px rgba(189, 213, 234, 0.5);
+  }
+  .notice__mascot {
+    display: block;
+    right: 16px;
+    bottom: 0;
+    width: 160px;
+    height: 140px;
+  }
+  .notice-item__link {
+    padding: 12px 0;
+  }
+  .notice-item__title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* ───────── 桌機（≥1200）：內容寬 1000 置中 ───────── */
+@media (min-width: 1200px) {
+  .notice {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 100px;
+  }
+  .notice__mascot {
+    width: 236px;
+    height: 206px;
+  }
+}

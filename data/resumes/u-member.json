@@ -1,0 +1,54 @@
+{
+  "_comment": "未面談會員（帳號 u-member）的履歷：只完成基本資料，聯絡方式、期望職務填一半，工作經歷、學歷、證照尚未填寫（示範履歷未完成）。欄位格式同 u-staff.json；沒有的值用 null 或空陣列，每個區塊都要保留，頁面才不會顯示範例內容。",
+  "employeeId": null,
+  "lastUpdated": "2026-12-19T21:05:00",
+
+  "profile": {
+    "name": "林小美",
+    "gender": "女",
+    "age": 27,
+    "employmentStatus": "待業中",
+    "avatar": null
+  },
+
+  "basic": {
+    "nationality": "台灣",
+    "idNumber": "F234567890",
+    "birthday": "1999-05-14",
+    "transportation": ["機車"]
+  },
+
+  "contact": {
+    "landline": null,
+    "mobile": "0912345678",
+    "email": "member.demo@example.com",
+    "lineId": null,
+    "address": {
+      "zipCode": "320",
+      "city": "桃園市",
+      "district": "中壢區",
+      "detail": "中央西路二段100號"
+    }
+  },
+
+  "desiredJob": {
+    "employmentStatus": "待業中",
+    "expectedSalary": 30000,
+    "needLodging": false,
+    "planFurtherStudy": null,
+    "workHours": ["8H"],
+    "shifts": ["日班"],
+    "overtime": [],
+    "physicalWork": [],
+    "locations": [
+      { "city": "桃園市", "district": "中壢區" }
+    ],
+    "cleanroomWear": [],
+    "environment": [],
+    "tools": []
+  },
+
+  "workExperience": [],
+  "education": [],
+  "certificates": []
+}

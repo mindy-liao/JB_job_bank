@@ -169,6 +169,88 @@
       leave();
       toast("已儲存", "個人資料已更新", "success");
     });
+
+    // 帶入目前登入帳號的資料（data/accounts.json）
+    if (window.JBUser) JBUser.loadAccount().then(acc => {
+      if (!acc) return;
+      const [y, m, d] = String(acc.birthday || "").split("-").map(Number);
+      Object.assign(data, { phone: acc.phone || "", email: acc.email || "", gender: acc.gender || "" });
+      if (y) Object.assign(data, { y, m, d });
+      $i("v-phone").textContent = data.phone;
+      $i("v-email").textContent = data.email;
+      $i("v-gender").textContent = data.gender;
+      $i("v-birth").textContent = `${data.y} 年 ${data.m} 月 ${data.d} 日`;
+      if (acc.resumeNo) document.querySelectorAll("#card-info .info-row__link").forEach(a => (a.textContent = acc.resumeNo));
+    });
+  }
+
+  /* ───── 帳號管理：姓名、信箱、身分標籤、會員身分卡（依目前登入帳號）───── */
+  const statusCard = document.getElementById("card-status");
+  if (statusCard && window.JBUser) {
+    const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const ymd = iso => (iso ? String(iso).slice(0, 10).replace(/-/g, "/") : "");
+    const md = iso => {
+      const t = new Date(iso);
+      return isNaN(t) ? "" : `${t.getMonth() + 1}/${t.getDate()} ${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`;
+    };
+    const lineBtn = label => `<a class="btn-line-link step__action" href="${esc(JBUser.lineUrl)}" target="_blank" rel="noopener"><span class="btn-line-link__icon" aria-hidden="true"></span><span>${label}</span></a>`;
+    const check = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    // 一個步驟：state＝done 已完成／current 進行中／todo 未開始
+    const step = (n, state, title, desc, extra = "") => `
+      <li class="step is-${state}"${state === "current" ? ' aria-current="step"' : ""}>
+        <span class="step__dot">${state === "done" ? check : n}</span>
+        <div class="step__body">
+          <p class="step__title">${title}<span class="step__state">${{ done: "已完成", current: "進行中", todo: "未開始" }[state]}</span></p>
+          <p class="step__desc">${desc}</p>${extra}
+        </div>
+      </li>`;
+
+    function renderStaff(acc) {
+      const iv = acc.interview || {};
+      return `<dl class="info-list">
+        <div class="info-row"><dt>員工編號</dt><dd>${esc(acc.employeeId || "—")}</dd></div>
+        <div class="info-row"><dt>面談通過</dt><dd>${esc(ymd(iv.passedAt))}${iv.branch ? "・" + esc(iv.branch) : ""}</dd></div>
+        <div class="info-row"><dt>已開通功能</dt><dd>員工專區、我要報班</dd></div>
+      </dl>`;
+    }
+
+    function renderSteps(st) {
+      const { account: acc, progress: p, step: now } = st;
+      const iv = acc.interview || {};
+      const resumeDone = p.complete;
+      const bar = `<div class="step__bar" role="progressbar" aria-label="履歷完成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p.pct}"><span style="width:${p.pct}%"></span></div>`;
+      const ivStep = {
+        resume: ["todo", "履歷完成後，即可預約面談。", ""],
+        interview: ["current", "請加 LINE 預約面談，由專人與你約定時間與地點。", lineBtn("加 LINE 預約面談")],
+        scheduled: ["current", `已預約：${esc(md(iv.scheduledAt))}${iv.branch ? "・" + esc(iv.branch) : ""}，請準時出席並攜帶身分證件。`, lineBtn("更改面談時間")],
+        failed: ["current", "很抱歉，這次面談未通過，如有疑問請聯絡客服。", lineBtn("聯絡客服")]
+      }[now];
+      return `<p class="card__sub">完成以下步驟，即可開通「員工專區」與「我要報班」。</p>
+        <ol class="steps">
+          ${step(1, "done", "註冊會員", `${esc(ymd(acc.registeredAt))} 完成註冊`)}
+          ${step(2, resumeDone ? "done" : "current", "完成履歷",
+            resumeDone ? "履歷六個區塊皆已填寫" : `目前完成度 ${p.pct}%（已完成 ${p.done}/${p.total} 個區塊）`,
+            resumeDone ? "" : bar + '<a class="btn btn--yellow step__action" href="resume.html">前往填寫履歷</a>')}
+          ${step(3, ivStep[0], "預約並完成面談", ivStep[1], ivStep[2])}
+          ${step(4, "todo", "開通員工功能", "面談通過後，由專人為你開通員工專區與我要報班。")}
+        </ol>`;
+    }
+
+    JBUser.loadStatus().then(st => {
+      const acc = st.account;
+      if (!acc) return;
+      document.querySelectorAll(".profile__name").forEach(el => (el.textContent = acc.name));
+      document.querySelectorAll(".profile__email").forEach(el => (el.textContent = acc.email));
+      const badge = document.getElementById("role-badge");
+      const staff = st.role === "staff";
+      badge.textContent = staff ? "已面談員工" : st.step === "scheduled" ? "已預約面談" : "未面談";
+      badge.className = "role-badge role-badge--" + (staff ? "staff" : "member");
+      badge.hidden = false;
+      document.getElementById("status-body").innerHTML = staff ? renderStaff(acc) : renderSteps(st);
+      statusCard.hidden = false;
+      if (location.hash === "#card-status") statusCard.scrollIntoView({ block: "start" });
+    });
   }
 
   // 變更密碼
