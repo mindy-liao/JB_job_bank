@@ -67,10 +67,11 @@
   outline: 3px solid var(--color-blue-1);
   outline-offset: -3px;
 }
-/* 下載 APP 橫幅（1920×410）：裁成 16:9 時只留右側主體（手機＋吉祥物）*/
-.slide-img--app {
-  object-position: 70% 50%;
-}
+/* 圖片裁切位置由 data/banners.json 的 focus 設定（inline object-position） */
+/* 沒有可顯示的輪播圖：整區隱藏；只有一張：不顯示箭頭與圓點 */
+.carousel-section[hidden] { display: none; }
+.carousel-section.is-single .arrow,
+.carousel-section.is-single .carousel-dots { visibility: hidden; }
 .slide[data-pos="center"] {
   transform: translateX(0);
   opacity: 1;

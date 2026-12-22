@@ -6,11 +6,7 @@ window.scrollTo(0, 0);
    資料來源：https://job.jbjob.com.tw（一頁 30 筆，共 12 頁；需用本機伺服器開啟，例如 VS Code Live Server） */
 const PAGE_SIZE = 30;
 
-// 下拉選單選項（給 js/dropdown.js 用，樣式與首頁相同）
-const searchOptions = {
-  location: ["全部地區", "桃園市", "台北市", "新北市", "新竹市", "新竹縣", "苗栗縣", "台中市", "台南市", "嘉義縣", "高雄市", "基隆市"],
-  time: ["全部時段", "日班", "中班", "夜班"],
-};
+// 下拉選單選項：js/options.js（data/options.json，與首頁共用）
 
 const ICON = "assets/icons/list/";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -163,6 +159,7 @@ async function init() {
     const data = await res.json();
     allJobs = data.pages.flatMap((p) => p.jobs);
     results = allJobs;
+    await window.dropdownReady; // 下拉選單產生後才能帶入網址上的條件
     if (applyUrl()) search(); // 從首頁搜尋過來：直接顯示篩選好的結果
     else render();
   } catch (err) {

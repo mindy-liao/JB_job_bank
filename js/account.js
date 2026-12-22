@@ -87,7 +87,8 @@
     const $i = id => document.getElementById(id);
     const phone = $i("f-phone"), email = $i("f-email");
     const yearSel = $i("f-year"), monthSel = $i("f-month"), daySel = $i("f-day");
-    const data = { phone: "0987654321", email: "tete@jbjob.com.tw", y: 1987, m: 6, d: 10 };
+    const data = { phone: "0987654321", email: "tete@jbjob.com.tw", y: 1987, m: 6, d: 10, gender: "男" };
+    const genders = [...infoForm.querySelectorAll('input[name="gender"]')];
     const pad = n => String(n).padStart(2, "0");
     const thisYear = new Date().getFullYear();
 
@@ -119,6 +120,7 @@
     const clearErrs = () => Object.keys(rows).forEach(k => setErr(k, ""));
     phone.addEventListener("input", () => setErr("phone", ""));
     email.addEventListener("input", () => setErr("email", ""));
+    genders.forEach(r => r.addEventListener("change", () => setErr("gender", "")));
 
     function enter() {
       phone.value = data.phone;
@@ -127,6 +129,7 @@
       monthSel.value = String(data.m);
       syncDays();
       daySel.value = String(data.d);
+      genders.forEach(r => (r.checked = r.value === data.gender));
       clearErrs();
       view.hidden = true;
       infoForm.hidden = false;
@@ -147,6 +150,8 @@
       if (!/^09\d{8}$/.test(phone.value.trim())) fail("phone", "請輸入正確的手機號碼（09 開頭共 10 碼）", phone);
       const y = Number(yearSel.value), m = Number(monthSel.value), d = Number(daySel.value);
       if (new Date(y, m - 1, d) > new Date()) fail("birth", "生日不可晚於今天", yearSel);
+      const gender = (genders.find(r => r.checked) || {}).value;
+      if (!gender) fail("gender", "請選擇性別", genders[0]);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) fail("email", "請輸入正確的信箱格式", email);
       if (bad) { bad.focus(); return; }
 
@@ -154,8 +159,10 @@
       data.phone = phone.value.trim();
       data.email = email.value.trim();
       data.y = y; data.m = m; data.d = d;
+      data.gender = gender;
       $i("v-phone").textContent = data.phone;
       $i("v-birth").textContent = `${y} 年 ${m} 月 ${d} 日`;
+      $i("v-gender").textContent = data.gender;
       $i("v-email").textContent = data.email;
       const top = document.querySelector(".profile__email");
       if (top) top.textContent = data.email;

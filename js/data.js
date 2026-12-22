@@ -12,8 +12,25 @@ const hotJobs = Array.from({ length: 6 }, () => ({
   city: "桃園市"
 }));
 
-/* 搜尋下拉選單選項 */
-const searchOptions = {
-  location: ["全部地區", "台北市", "新北市", "桃園市", "新竹市", "新竹縣", "苗栗縣", "台中市", "台南市"],
-  time: ["全部時段", "日班", "中班", "夜班"]
+/* 首頁 banner 備用資料：只在讀不到 data/banners.json（例如直接用 file:// 開啟）時使用。
+   正式內容請改 data/banners.json，這裡只放長期不變的下載 APP 圖與宣導橫幅 */
+const fallbackBanners = {
+  carousel: [
+    {
+      id: "app-download",
+      image: "assets/images/banner/639031ea630b9de8657ab37d474cc8d8175372a922302b1f97656210785f0082.jpg",
+      alt: "傑報人力銀行 APP：手機就能查詢職缺、我要報班",
+      link: "https://hr.jbjob.com.tw/jobapp1",
+      newTab: true,
+      focus: "70% 50%"
+    }
+  ],
+  notice: {
+    desktop: "assets/images/banner/banner-desktop.png",
+    tablet: "assets/images/banner/banner-tablet.png",
+    mobile: "assets/images/banner/banner-mobile.png",
+    alt: "不會要求繳聘任合約、支付保證金、交證件資料"
+  }
 };
+
+/* 搜尋下拉選單選項：已移到 js/options.js（data/options.json） */

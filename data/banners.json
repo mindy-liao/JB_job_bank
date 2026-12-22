@@ -1,0 +1,79 @@
+{
+  "_comment": "首頁 banner（偽資料庫）。carousel＝輪播圖，依陣列順序顯示；notice＝輪播下方的宣導橫幅。欄位說明見 data/README-banners.md",
+  "carousel": [
+    {
+      "id": "app-download",
+      "image": "assets/images/banner/639031ea630b9de8657ab37d474cc8d8175372a922302b1f97656210785f0082.jpg",
+      "alt": "傑報人力銀行 APP：手機就能查詢職缺、我要報班",
+      "link": "https://hr.jbjob.com.tw/jobapp1",
+      "newTab": true,
+      "focus": "70% 50%",
+      "enabled": true,
+      "startAt": null,
+      "endAt": null
+    },
+    {
+      "id": "find-jobs",
+      "image": "assets/images/banner/藍橙職缺招募，等你加入！-2.png",
+      "alt": "好工作，等你加入！日班、夜班、長短期派遣，多元職缺任你選（前往找工作）",
+      "link": "jobs.html",
+      "newTab": false,
+      "focus": null,
+      "enabled": true,
+      "startAt": null,
+      "endAt": null
+    },
+    {
+      "id": "employer-recruit",
+      "image": "assets/images/banner/藍橙企業招募人才集結號-3.png",
+      "alt": "找人才，就找對的人！企業招募、彈性派遣、專業媒合",
+      "link": null,
+      "newTab": false,
+      "focus": null,
+      "enabled": true,
+      "startAt": null,
+      "endAt": null
+    },
+    {
+      "id": "job-4770",
+      "image": "assets/images/banner/電子廠品檢員招募海報-1.png",
+      "alt": "電子廠品檢作業員，月薪 32,000 起，週休二日、提供制服（查看職缺）",
+      "link": "detail.html?id=4770",
+      "newTab": false,
+      "focus": null,
+      "enabled": true,
+      "startAt": null,
+      "endAt": null
+    },
+    {
+      "id": "job-98",
+      "image": "assets/images/banner/運動美妝理貨員招募廣告.png",
+      "alt": "徵才中！運動品牌×美妝理貨員，時薪 210 元，週休二日、可日領（查看職缺）",
+      "link": "detail.html?id=98",
+      "newTab": false,
+      "focus": null,
+      "enabled": true,
+      "startAt": null,
+      "endAt": null
+    },
+    {
+      "id": "job-209",
+      "image": "assets/images/banner/蝦皮物流倉儲招募海報.png",
+      "alt": "蝦皮物流大園倉招募中！物流倉儲作業員，時薪 200~315 元，長派/臨派、可日領（查看職缺）",
+      "link": "detail.html?id=209",
+      "newTab": false,
+      "focus": null,
+      "enabled": true,
+      "startAt": null,
+      "endAt": null
+    }
+  ],
+  "notice": {
+    "desktop": "assets/images/banner/banner-desktop.png",
+    "tablet": "assets/images/banner/banner-tablet.png",
+    "mobile": "assets/images/banner/banner-mobile.png",
+    "alt": "不會要求繳聘任合約、支付保證金、交證件資料",
+    "link": null,
+    "newTab": false
+  }
+}

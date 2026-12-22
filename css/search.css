@@ -140,6 +140,7 @@ body.select-open { overflow: hidden; }
 
 /* 熱門搜尋標籤 */
 .hot-keywords { display: none; }
+.hot-keywords[hidden] { display: none !important; }
 
 /* 吉祥物（平板以上才顯示） */
 .mascot {

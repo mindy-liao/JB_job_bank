@@ -1,5 +1,6 @@
-/* 搜尋下拉選單：桌機/平板為浮動選單，手機為底部彈出 */
-(function () {
+/* 搜尋下拉選單：桌機/平板為浮動選單，手機為底部彈出
+   選項來自 js/options.js（data/options.json），讀完後才產生選單；完成後 window.dropdownReady 會 resolve */
+window.dropdownReady = (window.searchOptionsReady || Promise.resolve()).then(function () {
   const overlay = document.querySelector(".select-overlay");
   const selects = [...document.querySelectorAll("[data-select]")];
   let openSel = null;
@@ -112,4 +113,4 @@
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") close();
   });
-})();
+});

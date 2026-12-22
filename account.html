@@ -81,6 +81,7 @@
                 <dl class="info-list">
                   <div class="info-row"><dt>手機號碼</dt><dd id="v-phone">0987654321</dd></div>
                   <div class="info-row"><dt>生日</dt><dd id="v-birth">1987 年 6 月 10 日</dd></div>
+                  <div class="info-row"><dt>性別</dt><dd id="v-gender">男</dd></div>
                   <div class="info-row"><dt>信箱</dt><dd id="v-email">tete@jbjob.com.tw</dd></div>
                   <div class="info-row"><dt>履歷編號</dt><dd><a class="info-row__link" href="resume.html">2025110282</a></dd></div>
                 </dl>
@@ -105,6 +106,16 @@
                         <span class="birth__item"><select class="input input--select" id="f-year" aria-label="年"></select>年</span>
                         <span class="birth__item"><select class="input input--select" id="f-month" aria-label="月"></select>月</span>
                         <span class="birth__item"><select class="input input--select" id="f-day" aria-label="日"></select>日</span>
+                      </div>
+                      <p class="field__error" role="alert" hidden></p>
+                    </div>
+                  </div>
+                  <div class="info-row info-row--edit" data-field="gender">
+                    <span class="info-row__label" id="f-gender-label">性別</span>
+                    <div class="info-row__ctl">
+                      <div class="gender" role="radiogroup" aria-labelledby="f-gender-label">
+                        <label class="jb-radio"><input type="radio" name="gender" value="男" /><span>男</span></label>
+                        <label class="jb-radio"><input type="radio" name="gender" value="女" /><span>女</span></label>
                       </div>
                       <p class="field__error" role="alert" hidden></p>
                     </div>

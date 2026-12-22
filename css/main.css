@@ -21,6 +21,13 @@ body {
   justify-content: center;
   padding: 16px 40px;
 }
+.banner[hidden] { display: none; }
+/* 宣導橫幅有設連結時（data/banners.json 的 notice.link） */
+.banner__link {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
 .banner picture {
   display: block;
   width: 100%;
