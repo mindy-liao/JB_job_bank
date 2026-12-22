@@ -11,10 +11,16 @@ body {
   background: var(--color-white);
   color: var(--color-black);
   font-family: "Noto Sans TC", "Noto Sans", sans-serif;
+  /* 頁尾置底：內容不足一屏時，主內容撐滿剩餘高度 */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* ───────── 版面 ───────── */
 .notice {
+  flex: 1 0 auto;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -27,6 +33,11 @@ body {
   font-weight: 700;
   line-height: 26px;
   letter-spacing: 0.05em;
+}
+
+/* 卡片＋吉祥物的定位容器（吉祥物跟著卡片底部，不受頁面撐高影響） */
+.notice__body {
+  position: relative;
 }
 
 /* 公告文件卡：白底、分隔線外框、圓角 16（平板以上加區塊陰影） */
@@ -123,8 +134,9 @@ body {
   }
   .notice__mascot {
     display: block;
-    right: 16px;
-    bottom: 0;
+    /* 設計稿：貼齊內容區底部（卡片下方 32px）、距內容區右緣 16px */
+    right: -24px;
+    bottom: -32px;
     width: 160px;
     height: 140px;
   }
@@ -148,6 +160,7 @@ body {
     padding: 32px 100px;
   }
   .notice__mascot {
+    right: -84px;
     width: 236px;
     height: 206px;
   }
