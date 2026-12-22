@@ -62,7 +62,10 @@
       // 點擊（沒有拖曳）：正中間的圖有連結就開啟；點兩側的圖則切到那一張
       const i = slides.indexOf(downSlide);
       const link = downSlide.querySelector("a[href]");
-      if (i === current && link) window.open(link.href, link.target || "_self", "noopener");
+      if (i === current && link) {
+        if (link.target === "_blank") window.open(link.href, "_blank", "noopener");
+        else location.href = link.href;
+      }
       else if (i !== current && i >= 0) go(i);
     }
     downSlide = null;
