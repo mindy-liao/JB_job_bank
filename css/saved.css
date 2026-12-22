@@ -18,6 +18,39 @@
   }
 }
 
+/* 儲存工作卡片（Figma：儲存工作 8054:6892）：不顯示說明；標題在桌機可換行 */
+.saved-list .job-card__desc {
+  display: none;
+}
+.saved-list .job-card__info {
+  padding-bottom: 4px;
+}
+@media (min-width: 768px) {
+  .saved-list .job-card__title {
+    white-space: normal;
+  }
+}
+/* 滑過：灰底（桌機外框與陰影不變） */
+@media (hover: hover) {
+  .saved-list .job-card {
+    transition: background-color 0.2s;
+  }
+  .saved-list .job-card:hover {
+    background: var(--color-gray-3);
+  }
+}
+@media (hover: hover) and (min-width: 768px) {
+  .saved-list .job-card:hover {
+    border-color: var(--color-divider);
+    filter: drop-shadow(5px 5px 5px rgba(189, 213, 234, 0.5));
+  }
+}
+
+/* 頁碼（超過一頁才出現） */
+.acct-main .pagination {
+  padding: 8px 0;
+}
+
 /* 取消儲存時淡出 */
 .saved-list .job-card.is-leaving {
   opacity: 0;

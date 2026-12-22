@@ -147,21 +147,31 @@
   .btn-apply img { width: 24px; height: 24px; }
 }
 
-/* ───── 應徵紀錄卡片（.job-card--applied，Figma：會員管理 → 應徵紀錄）─────
-   手機：標題可換行、投遞日期移到左下、「再次應徵」按鈕在右下；≥768：投遞日期在右上、按鈕靠右 */
-.job-card--applied .job-card__title {
-  white-space: normal;
+/* 職缺已關閉：「我要應徵」變灰、不能按 */
+.btn-apply:disabled,
+.btn-apply:disabled:hover {
+  background: var(--color-disabled);
+  cursor: not-allowed;
 }
-.job-card--applied .job-card__date {
+
+/* ───── 應徵紀錄卡片（.job-card--applied，Figma：應徵紀錄 8055:7670）─────
+   不顯示說明與專員；右上投遞日期（手機只顯示月/日）；右下「再次應徵」或「已關閉」 */
+.job-card__date-long {
   display: none;
-  color: var(--color-gray-1);
+}
+.job-card--applied .job-card__info {
+  padding-bottom: 4px;
+}
+.job-card--applied .job-card__tags {
+  padding-bottom: 0;
 }
 .job-card--applied .job-card__foot {
-  align-items: flex-end;
+  justify-content: flex-end;
+  padding-top: 8px;
 }
-.job-card__applied {
-  color: var(--color-gray-1);
-  font-size: 14px;
+.job-card__closed {
+  color: var(--color-gray-2);
+  font-size: 16px;
 }
 .job-card--applied .btn-apply {
   display: inline-flex;
@@ -185,13 +195,16 @@
   height: 24px;
 }
 @media (min-width: 768px) {
-  .job-card--applied .job-card__date {
-    display: block;
+  .job-card__date-long {
+    display: inline;
   }
-  .job-card--applied .job-card__applied {
+  .job-card__date-short {
     display: none;
   }
+  .job-card--applied .job-card__title {
+    white-space: normal;
+  }
   .job-card--applied .job-card__foot {
-    justify-content: flex-end;
+    padding-top: 8px;
   }
 }

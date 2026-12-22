@@ -231,49 +231,7 @@ body.select-open .search-bar { z-index: 320; } /* 讓底部彈出選單蓋過遮
 /* ───────── 捲動特效：進場前先隱藏（js/scroll-anim.js + animate.css）───────── */
 .anim-ready [data-anim]:not(.is-in) { opacity: 0; }
 
-/* ───────── 頁碼（Figma：pagination / pagination page / pagination control）
-   全尺寸皆為 md：頁碼 36x36、圓角 8、元件間距 6；外框上下各 8（共 52 高），置中 ───────── */
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 8px 0;
-}
-.pagination:empty { display: none; }
-
-.page-btn,
-.page-ctl {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  min-width: 36px;
-  height: 36px;
-  padding: 8px 12px;
-  background: var(--color-white);
-  border: 0;
-  border-radius: 8px;
-  color: var(--color-black);
-  font-family: "Noto Sans", "Noto Sans TC", sans-serif;
-  font-size: 14px;
-  line-height: 22px;
-  letter-spacing: 0.7px;
-  cursor: pointer;
-}
-.page-btn { border: 1px solid var(--color-divider); }
-.page-ctl { min-width: 32px; padding: 8px; }
-.page-btn img, .page-ctl img { width: 16px; height: 16px; }
-
-.page-btn:hover:not(.is-active):not(.page-more),
-.page-ctl:hover:not(:disabled),
-.page-more:hover { background: var(--color-gray-3); }
-.page-btn.is-active { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-white); font-weight: 700; letter-spacing: 0; cursor: default; }
-.page-more { cursor: default; }
-.page-ctl:disabled { opacity: 0.3; cursor: not-allowed; }
-
+/* 頁碼 .pagination 的樣式在 components.css（共用），這裡只放找工作列表的外距 */
 @media (min-width: 768px) {
   .job-list { padding: 16px 16px 0; }
   .pagination { padding: 8px 16px 16px; }

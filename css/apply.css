@@ -1,0 +1,161 @@
+/* 應徵職缺彈出視窗（js/apply.js）：外框沿用 components.css 的 .jb-modal，這裡只放內容樣式
+   欄位：灰底無框；展開或聚焦時主色框；下拉選單選中項目淺藍底 */
+.ap-job {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: var(--color-gray-1);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.ap-job__title {
+  color: var(--color-black);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.ap-field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ap-label {
+  color: var(--color-black);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+/* 下拉選單 */
+.ap-select {
+  position: relative;
+}
+.ap-select__btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 54px;
+  padding: 0 44px 0 12px;
+  border: 1px solid var(--color-gray-3);
+  border-radius: 8px;
+  background: var(--color-gray-3) url("../assets/icons/resume/arrow-down.svg") right 16px center / 20px 20px no-repeat;
+  color: var(--color-black);
+  font-size: 16px;
+  text-align: left;
+  transition: border-color 0.2s;
+}
+.ap-select.is-system .ap-select__btn {
+  color: var(--color-gray-2);
+}
+.ap-select__btn:hover {
+  border-color: var(--color-blue-2);
+}
+.ap-select__btn:focus-visible,
+.ap-select.is-open .ap-select__btn {
+  border-color: var(--color-primary);
+  outline: 0;
+}
+.ap-select__val {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ap-select__menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  left: 0;
+  z-index: 5;
+  max-height: 240px;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  background: var(--color-white);
+  box-shadow: 0 8px 20px rgba(17, 24, 41, 0.12);
+  list-style: none;
+}
+.ap-select__menu[hidden] {
+  display: none;
+}
+.ap-select__menu [role="option"] {
+  padding: 16px;
+  color: var(--color-black);
+  font-size: 16px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.ap-select__menu [role="option"]:hover,
+.ap-select__menu [role="option"]:focus {
+  background: var(--color-gray-3);
+  outline: 0;
+}
+.ap-select__menu [aria-selected="true"],
+.ap-select__menu [aria-selected="true"]:hover,
+.ap-select__menu [aria-selected="true"]:focus {
+  background: var(--color-blue-3);
+}
+
+/* 推薦信內容＋字數 */
+.ap-text {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-gray-3);
+  border-radius: 8px;
+  background: var(--color-gray-3);
+  transition: border-color 0.2s;
+}
+.ap-text:hover {
+  border-color: var(--color-blue-2);
+}
+.ap-text:focus-within {
+  border-color: var(--color-primary);
+}
+.ap-text.is-error {
+  border-color: var(--color-danger-main);
+}
+.ap-text__input {
+  width: 100%;
+  min-height: 180px;
+  padding: 16px 16px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--color-black);
+  font-size: 16px;
+  line-height: 1.6;
+  resize: vertical;
+}
+.ap-text__input:focus {
+  outline: 0;
+}
+.ap-text__count {
+  align-self: flex-end;
+  padding: 0 16px 10px;
+  color: var(--color-gray-2);
+  font-size: 14px;
+}
+.ap-error {
+  color: var(--color-danger-main);
+  font-size: 14px;
+}
+.ap-error[hidden],
+.ap-hint[hidden] {
+  display: none;
+}
+
+.ap-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.ap-hint {
+  color: var(--color-gray-2);
+  font-size: 14px;
+}
+
+@media (max-width: 767px) {
+  .ap-text__input {
+    min-height: 220px;
+  }
+}

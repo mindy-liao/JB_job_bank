@@ -2,6 +2,7 @@
 @import url("header.css");
 @import url("components.css"); /* 勾選框、提示條、按鈕、彈出視窗 */
 @import url("login.css");
+@import url("apply.css"); /* 應徵職缺彈出視窗（js/apply.js） */
 
 /* ───────── 頁尾 ───────── */
 .site-footer { background: var(--color-primary); color: #fff; }

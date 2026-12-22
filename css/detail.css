@@ -237,6 +237,11 @@ body.header-hidden .d-head {
 .d-btn--apply:hover {
   background: var(--color-primary);
 }
+.d-btn--apply:disabled,
+.d-btn--apply:disabled:hover {
+  background: var(--color-disabled);
+  cursor: not-allowed;
+}
 .d-btn img {
   flex: none;
 }

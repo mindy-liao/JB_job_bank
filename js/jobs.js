@@ -76,30 +76,9 @@ mqPagerWide.addEventListener("change", () =>
   listEl.querySelectorAll(".job-group").forEach((g) => renderPager(g.querySelector(".pagination"), Number(g.dataset.page)))
 );
 
-function pageSlots(pages, page) {
-  const S = mqPagerWide.matches ? 7 : 5; // 頁碼格數（含「…」與最後一頁）
-  if (pages <= S) return Array.from({ length: pages }, (_, i) => i + 1);
-  const run = (from, n) => Array.from({ length: n }, (_, i) => from + i);
-  if (page <= S - 3) return [...run(1, S - 2), "…", pages];
-  if (page >= pages - (S - 4)) return [1, "…", ...run(pages - (S - 3), S - 2)];
-  const side = (S - 5) / 2; // 目前頁前後各顯示幾頁
-  return [1, "…", ...run(page - side, S - 4), "…", pages];
-}
-
 function renderPager(el, page) {
-  const pages = totalPages();
-  if (pages <= 1) { el.innerHTML = ""; return; }
-  const nums = pageSlots(pages, page);
-  const ctl = (to, label, icon, off) =>
-    `<button class="page-ctl" type="button" data-page="${to}" aria-label="${label}" ${off ? "disabled" : ""}><img src="${ICON}pg-${icon}.svg" alt="" /></button>`;
-  let html = ctl(1, "第一頁", "first", page === 1) + ctl(page - 1, "上一頁", "back", page === 1);
-  nums.forEach((n) => {
-    html += n === "…"
-      ? `<span class="page-btn page-more" aria-hidden="true"><img src="${ICON}pg-more.svg" alt="" /></span>`
-      : `<button class="page-btn${n === page ? " is-active" : ""}" type="button" data-page="${n}" aria-label="第 ${n} 頁" ${n === page ? 'aria-current="page"' : ""}>${n}</button>`;
-  });
-  html += ctl(page + 1, "下一頁", "next", page === pages) + ctl(pages, "最末頁", "last", page === pages);
-  el.innerHTML = html;
+  // 頁碼格數：手機 5、平板以上 7（共用 js/job-card.js 的 pagerHTML）
+  el.innerHTML = window.pagerHTML(totalPages(), page, mqPagerWide.matches ? 7 : 5);
 }
 
 // 點頁碼：該頁接在下面（已載入的頁就直接跳到那裡），原本的頁會保留

@@ -2,7 +2,7 @@
    （與 js/cards.js、js/jobs.js 相同，需用本機伺服器開啟，例如 VS Code Live Server）
    使用的欄位都在 data/jobs.json：title、salary、updated/date、tags、shifts、workLocations、workTitle、
    restPolicy、headcount、salaryFrom/salaryTo、payMethod、schedule、content、condition、welfare、
-   recruiter、lineId、lineUrl、remark、sourceUrl；有新欄位時加在 jobs.json 並在這裡顯示即可 */
+   recruiter、lineId、lineUrl、remark、sourceUrl、closed（已關閉）；有新欄位時加在 jobs.json 並在這裡顯示即可 */
 const ICON = "assets/icons/list/";
 const detailEl = document.getElementById("detail");
 const barEl = document.getElementById("d-bar");
@@ -15,6 +15,11 @@ const toast = (msg, type) => window.showToast?.(msg, "", type);
 
 // 薪資待遇文字：時薪200~315
 const payText = (j) => (j.salaryFrom === j.salaryTo ? `時薪${j.salaryFrom}` : `時薪${j.salaryFrom}~${j.salaryTo}`);
+
+// 我要應徵：職缺已關閉（closed）時變灰不能按
+const applyBtn = (j) => j.closed
+  ? `<button class="d-btn d-btn--apply" type="button" disabled title="此職缺已關閉"><img src="${ICON}envelope.svg" alt="" />我要應徵</button>`
+  : `<button class="d-btn d-btn--apply" type="button" data-apply="${j.id}" data-title="${esc(j.title)}"><img src="${ICON}envelope.svg" alt="" />我要應徵</button>`;
 
 const titleBlock = (text) => `<div class="d-title-wrap"><h2 class="d-title">${esc(text)}</h2></div>`;
 const row = (label, valueHTML, cls = "") =>
@@ -30,7 +35,7 @@ function headHTML(j) {
         <button class="d-btn d-btn--save" type="button" data-save><i class="ico ico-save"></i>儲存</button>
         <button class="d-btn d-btn--share" type="button" data-share><i class="ico ico-share"></i>分享</button>
         <a class="d-btn d-btn--line" href="${esc(j.lineUrl)}" target="_blank" rel="noopener"><img src="${ICON}line-green.svg" alt="" />詢問官方</a>
-        <a class="d-btn d-btn--apply" href="${esc(j.sourceUrl)}" target="_blank" rel="noopener"><img src="${ICON}envelope.svg" alt="" />我要應徵</a>
+        ${applyBtn(j)}
       </div>
     </div>
     <div class="d-head__meta">
@@ -75,7 +80,7 @@ function mainHTML(j) {
         ${row("薪資待遇", esc(payText(j)), "d-row__value--blue")}
         ${row("支薪方式", esc(j.payMethod))}
       </div>
-      <div class="d-apply-center"><a class="d-btn d-btn--apply" href="${esc(j.sourceUrl)}" target="_blank" rel="noopener"><img src="${ICON}envelope.svg" alt="" />我要應徵</a></div>
+      <div class="d-apply-center">${applyBtn(j)}</div>
     </section>`;
 
   const schedule = has(j.schedule)
@@ -117,7 +122,7 @@ function barHTML(j) {
     <button class="d-bar__btn" type="button" data-share><i class="ico ico-share"></i>分享</button>
     <button class="d-bar__btn" type="button" data-save><i class="ico ico-save"></i>儲存</button>
     <a class="d-bar__btn d-bar__btn--line" href="${esc(j.lineUrl)}" target="_blank" rel="noopener"><img src="${ICON}line-green.svg" alt="" />詢問</a>
-    <a class="d-btn d-btn--apply" href="${esc(j.sourceUrl)}" target="_blank" rel="noopener"><img src="${ICON}envelope.svg" alt="" />我要應徵</a>`;
+    ${applyBtn(j)}`;
 }
 
 // 抬頭捲到頁面頂端（header 已隱藏）時切成滿版樣式
