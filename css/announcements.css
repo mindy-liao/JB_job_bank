@@ -18,53 +18,58 @@ body {
   min-height: 100dvh;
 }
 
-/* ───────── 版面 ───────── */
 .notice {
   flex: 1 0 auto;
+}
+
+/* ───────── 頂部標題（Figma：頂部標題）─────────
+   背景：Figma 匯出的向量 SVG（已移除內嵌吉祥物），各斷點一張，cover 置中；
+   底色取 SVG 漸層兩端色，避免載入前閃白 */
+.notice-hero {
+  position: relative;
+  overflow: hidden;
+  height: 79px;
+  background: linear-gradient(90deg, #fdfaf5, #fef4db);
+  background: url("../assets/images/notice/hero-bg-375.svg") center / cover no-repeat,
+    linear-gradient(90deg, #fdfaf5, #fef4db);
+}
+.notice-hero__inner {
   position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 16px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin: 0 auto;
 }
-.notice__title {
+.notice-hero__title {
+  position: relative;
+  z-index: 1;
   margin: 0;
   font-size: 22px;
   font-weight: 700;
   line-height: 26px;
   letter-spacing: 0.05em;
 }
-
-/* 卡片＋吉祥物的定位容器（吉祥物跟著卡片底部，不受頁面撐高影響） */
-.notice__body {
-  position: relative;
-}
-
-/* 公告文件卡：白底、分隔線外框、圓角 16（平板以上加區塊陰影） */
-.notice-card {
-  padding: 16px;
-  background: var(--color-white);
-  border: 1px solid var(--color-divider);
-  border-radius: 16px;
-}
-
-/* 吉祥物（錢字豹大聲宣傳）：手機隱藏；平板以上壓在卡片右下角。依設計稿裁切比例 */
-.notice__mascot {
-  display: none;
+/* 吉祥物（錢字豹大聲宣傳）：底部略超出橫幅、被裁切（同設計稿） */
+.notice-hero__mascot {
   position: absolute;
-  overflow: hidden;
+  right: 35px;
+  bottom: -6px;
+  width: 84px;
+  height: 68px;
+  max-width: none;
   pointer-events: none;
 }
-.notice__mascot img {
-  position: absolute;
-  top: -4.02%;
-  left: -8.28%;
-  width: 117.55%;
-  height: 107.4%;
-  max-width: none;
+
+/* ───────── 公告清單 ───────── */
+.notice__body {
+  padding: 16px;
+}
+/* 手機：無外框、直接列表；平板以上為白底卡片 */
+.notice-card {
+  background: var(--color-white);
 }
 
-/* ───────── 公告列表項目（Figma：員工公告／列表項目）：整列可點開 PDF ───────── */
 .notice-list {
   display: flex;
   flex-direction: column;
@@ -75,6 +80,7 @@ body {
 .notice-item {
   border-bottom: 1px solid var(--color-divider);
 }
+/* 列表項目（Figma：員工公告／列表項目）：整列可點開 PDF */
 .notice-item__link {
   display: flex;
   align-items: center;
@@ -122,23 +128,34 @@ body {
 
 /* ───────── 平板（≥768） ───────── */
 @media (min-width: 768px) {
-  .notice {
-    gap: 24px;
+  .notice-hero {
+    height: 164px;
+    background-image: url("../assets/images/notice/hero-bg-768.svg"),
+      linear-gradient(90deg, #fdfaf5, #fef4db);
+  }
+  .notice-hero__inner {
+    padding: 0 40px;
+  }
+  .notice-hero__title {
+    padding: 8px 0;
+    font-size: 28px;
+    line-height: 34px;
+  }
+  .notice-hero__mascot {
+    right: 92px;
+    bottom: -12px;
+    width: 192px;
+    height: 154px;
+  }
+
+  .notice__body {
     padding: 32px 40px;
   }
-  .notice__title {
-    padding: 8px 0;
-  }
   .notice-card {
+    padding: 16px;
+    border: 1px solid var(--color-divider);
+    border-radius: 16px;
     box-shadow: 5px 5px 10px rgba(189, 213, 234, 0.5);
-  }
-  .notice__mascot {
-    display: block;
-    /* 設計稿：貼齊內容區底部（卡片下方 32px）、距內容區右緣 16px */
-    right: -24px;
-    bottom: -32px;
-    width: 160px;
-    height: 140px;
   }
   .notice-item__link {
     padding: 12px 0;
@@ -153,15 +170,21 @@ body {
 
 /* ───────── 桌機（≥1200）：內容寬 1000 置中 ───────── */
 @media (min-width: 1200px) {
-  .notice {
-    width: 100%;
+  .notice-hero {
+    background-image: url("../assets/images/notice/hero-bg-1200.svg"),
+      linear-gradient(90deg, #fdfaf5, #fef4db);
+  }
+  .notice-hero__inner {
+    max-width: 1200px;
+    padding: 0 100px;
+  }
+  /* 設計稿：吉祥物右緣對齊內容區右緣（距 1200 畫面右側 100） */
+  .notice-hero__mascot {
+    right: 100px;
+  }
+  .notice__body {
     max-width: 1200px;
     margin: 0 auto;
     padding: 32px 100px;
-  }
-  .notice__mascot {
-    right: -84px;
-    width: 236px;
-    height: 206px;
   }
 }

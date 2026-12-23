@@ -17,16 +17,20 @@
     <div data-include="partials/header.html"></div>
 
     <!-- 員工公告（Figma：員工公告 ≥1200 / ≥768 / 手機）
+         頂部標題背景為向量 SVG（assets/images/notice/hero-bg-*.svg，依斷點切換），吉祥物另以圖片疊上
          公告清單來自 data/notices.json；限已面談員工（staff），其他狀態導回 -->
     <main class="notice">
-      <h1 class="notice__title">員工公告</h1>
+      <header class="notice-hero">
+        <div class="notice-hero__inner">
+          <h1 class="notice-hero__title">員工公告</h1>
+          <img class="notice-hero__mascot" src="assets/images/notice/mascot-megaphone.webp" alt="" width="600" height="480" />
+        </div>
+      </header>
+
       <div class="notice__body">
         <section class="notice-card" aria-label="公告文件">
           <ul class="notice-list" id="notice-list" aria-live="polite"></ul>
         </section>
-        <div class="notice__mascot" aria-hidden="true">
-          <img src="assets/images/notice/mascot-megaphone.webp" alt="" width="600" height="480" />
-        </div>
       </div>
     </main>
 
