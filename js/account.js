@@ -85,9 +85,11 @@
   if (infoForm) {
     const view = document.getElementById("info-view");
     const $i = id => document.getElementById(id);
-    const phone = $i("f-phone"), email = $i("f-email");
+    const phone = $i("f-phone"), email = $i("f-email"), idno = $i("f-idno");
     const yearSel = $i("f-year"), monthSel = $i("f-month"), daySel = $i("f-day");
-    const data = { phone: "0987654321", email: "tete@jbjob.com.tw", y: 1987, m: 6, d: 10, gender: "男" };
+    const data = { phone: "0987654321", email: "tete@jbjob.com.tw", y: 1987, m: 6, d: 10, gender: "男", idNumber: "A123456789" };
+    // 身分證字號：英文字母＋1/2 開頭 9 碼；居留證號：新式（8/9 開頭）或舊式（第 2 碼 A–D）
+    const ID_RE = /^[A-Z]([12]\d{8}|[89]\d{8}|[A-D]\d{8})$/;
     const genders = [...infoForm.querySelectorAll('input[name="gender"]')];
     const pad = n => String(n).padStart(2, "0");
     const thisYear = new Date().getFullYear();
@@ -120,6 +122,12 @@
     const clearErrs = () => Object.keys(rows).forEach(k => setErr(k, ""));
     phone.addEventListener("input", () => setErr("phone", ""));
     email.addEventListener("input", () => setErr("email", ""));
+    // 自動轉大寫、去空白
+    idno.addEventListener("input", () => {
+      const v = idno.value.toUpperCase().replace(/\s/g, "");
+      if (v !== idno.value) idno.value = v;
+      setErr("idno", "");
+    });
     genders.forEach(r => r.addEventListener("change", () => setErr("gender", "")));
 
     function enter() {
@@ -130,6 +138,7 @@
       syncDays();
       daySel.value = String(data.d);
       genders.forEach(r => (r.checked = r.value === data.gender));
+      idno.value = data.idNumber;
       clearErrs();
       view.hidden = true;
       infoForm.hidden = false;
@@ -152,6 +161,9 @@
       if (new Date(y, m - 1, d) > new Date()) fail("birth", "生日不可晚於今天", yearSel);
       const gender = (genders.find(r => r.checked) || {}).value;
       if (!gender) fail("gender", "請選擇性別", genders[0]);
+      const idv = idno.value.trim().toUpperCase();
+      if (!idv) fail("idno", "請輸入身分證字號", idno);
+      else if (!ID_RE.test(idv)) fail("idno", "請輸入正確的身分證字號或居留證號（英文字母＋9 碼數字）", idno);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) fail("email", "請輸入正確的信箱格式", email);
       if (bad) { bad.focus(); return; }
 
@@ -160,9 +172,11 @@
       data.email = email.value.trim();
       data.y = y; data.m = m; data.d = d;
       data.gender = gender;
+      data.idNumber = idv;
       $i("v-phone").textContent = data.phone;
       $i("v-birth").textContent = `${y} 年 ${m} 月 ${d} 日`;
       $i("v-gender").textContent = data.gender;
+      $i("v-idno").textContent = data.idNumber;
       $i("v-email").textContent = data.email;
       const top = document.querySelector(".profile__email");
       if (top) top.textContent = data.email;
@@ -174,11 +188,12 @@
     if (window.JBUser) JBUser.loadAccount().then(acc => {
       if (!acc) return;
       const [y, m, d] = String(acc.birthday || "").split("-").map(Number);
-      Object.assign(data, { phone: acc.phone || "", email: acc.email || "", gender: acc.gender || "" });
+      Object.assign(data, { phone: acc.phone || "", email: acc.email || "", gender: acc.gender || "", idNumber: acc.idNumber || "" });
       if (y) Object.assign(data, { y, m, d });
       $i("v-phone").textContent = data.phone;
       $i("v-email").textContent = data.email;
       $i("v-gender").textContent = data.gender;
+      $i("v-idno").textContent = data.idNumber || "未填寫";
       $i("v-birth").textContent = `${data.y} 年 ${data.m} 月 ${data.d} 日`;
       if (acc.resumeNo) document.querySelectorAll("#card-info .info-row__link").forEach(a => (a.textContent = acc.resumeNo));
     });

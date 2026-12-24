@@ -558,6 +558,11 @@ input {
   min-height: 45px;
 }
 .field__error[hidden] { display: none; }
+/* 欄位下方灰色小提示（身分證字號） */
+.field__note {
+  color: var(--color-gray-2);
+  font-size: 12px;
+}
 .info-row--edit.is-error .input { border-color: var(--color-danger-main); }
 .card__actions--row {
   flex-direction: row;

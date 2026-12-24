@@ -57,11 +57,16 @@
   }
 
   // 目前帳號的履歷（帳號的 resume 欄位）；讀不到為 null
+  // 身分證字號只存在帳號（帳號管理編輯），讀入時帶進履歷的 basic.idNumber
   function loadResume() {
     return loadAccount().then(acc => {
       if (!acc || !acc.resume) return null;
       return fetch(acc.resume, { cache: "no-cache" })
         .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then(r => {
+          r.basic = Object.assign({}, r.basic, { idNumber: acc.idNumber || "" });
+          return r;
+        })
         .catch(err => { console.warn("無法讀取履歷 " + acc.resume, err); return null; });
     });
   }

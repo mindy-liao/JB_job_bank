@@ -998,7 +998,8 @@
     if (b) {
       const f = $("#m-basic form");
       setVal("b-nation", b.nationality);
-      setVal("b-id", b.idNumber);
+      // 身分證字號：純檢視（來自帳號管理），不在彈窗編輯
+      $("#v-id").textContent = b.idNumber || "未填寫";
       setChecks("v-vehicle", b.transportation || []);
       applyBind(f);
       commit(f);

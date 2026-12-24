@@ -90,6 +90,7 @@
                   <div class="info-row"><dt>手機號碼</dt><dd id="v-phone">0987654321</dd></div>
                   <div class="info-row"><dt>生日</dt><dd id="v-birth">1987 年 6 月 10 日</dd></div>
                   <div class="info-row"><dt>性別</dt><dd id="v-gender">男</dd></div>
+                  <div class="info-row"><dt>身分證字號</dt><dd id="v-idno">A123456789</dd></div>
                   <div class="info-row"><dt>信箱</dt><dd id="v-email">tete@jbjob.com.tw</dd></div>
                   <div class="info-row"><dt>履歷編號</dt><dd><a class="info-row__link" href="resume.html">2025110282</a></dd></div>
                 </dl>
@@ -125,6 +126,14 @@
                         <label class="jb-radio"><input type="radio" name="gender" value="男" /><span>男</span></label>
                         <label class="jb-radio"><input type="radio" name="gender" value="女" /><span>女</span></label>
                       </div>
+                      <p class="field__error" role="alert" hidden></p>
+                    </div>
+                  </div>
+                  <div class="info-row info-row--edit" data-field="idno">
+                    <label class="info-row__label" for="f-idno">身分證字號</label>
+                    <div class="info-row__ctl">
+                      <input class="input" id="f-idno" type="text" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：A123456789" aria-describedby="f-idno-hint" />
+                      <p class="field__note" id="f-idno-hint">外籍人士請填居留證號</p>
                       <p class="field__error" role="alert" hidden></p>
                     </div>
                   </div>

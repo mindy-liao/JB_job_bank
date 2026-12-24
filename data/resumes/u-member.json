@@ -13,7 +13,6 @@
 
   "basic": {
     "nationality": "台灣",
-    "idNumber": "F234567890",
     "birthday": "1999-05-14",
     "transportation": ["機車"]
   },
